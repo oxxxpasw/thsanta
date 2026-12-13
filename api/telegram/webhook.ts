@@ -84,13 +84,26 @@ export function createWebhookHandler(overrides: WebhookHandlerDeps = {}) {
       return;
     }
 
+    const isVercelProduction =
+      process.env.VERCEL_ENV === 'production' || process.env.VERCEL === '1';
+    const supabaseUrl = (process.env.SUPABASE_URL ?? '').trim();
+    const serviceRoleKey = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? '').trim();
+
+    if (!overrides.deduplicator && isVercelProduction && (!supabaseUrl || !serviceRoleKey)) {
+      sendJson(res, 503, {
+        error: 'Persistent deduplication requires SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY',
+      });
+      return;
+    }
+
     const rateLimiter = overrides.rateLimiter ?? defaultRateLimiter;
     const deduplicator =
       overrides.deduplicator ??
       new SupabaseUpdateDeduplicator({
-        supabaseUrl: process.env.SUPABASE_URL,
-        serviceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+        supabaseUrl,
+        serviceRoleKey,
         fetchImpl: overrides.fetchImpl,
+        requirePersistent: isVercelProduction,
       });
 
     try {

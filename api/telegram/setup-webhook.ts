@@ -46,6 +46,13 @@ export function createSetupWebhookHandler(overrides: SetupWebhookDeps = {}) {
       return;
     }
 
+    if (!miniAppUrl.startsWith('https://')) {
+      sendJson(res, 400, {
+        error: 'MINI_APP_URL must start with https:// for Telegram setWebhook',
+      });
+      return;
+    }
+
     const webhookUrl = `${miniAppUrl}/api/telegram/webhook`;
     const fetchImpl = overrides.fetchImpl ?? fetch;
 

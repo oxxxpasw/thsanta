@@ -77,40 +77,41 @@ export class SupabaseUpdateDeduplicator implements UpdateDeduplicator {
   private readonly supabaseUrl: string;
   private readonly serviceRoleKey: string;
   private readonly fetchImpl: typeof fetch;
+  private readonly requirePersistent: boolean;
 
   constructor(options: {
     supabaseUrl?: string;
     serviceRoleKey?: string;
     fetchImpl?: typeof fetch;
+    requirePersistent?: boolean;
   }) {
     this.supabaseUrl = (options.supabaseUrl ?? '').trim().replace(/\/$/, '');
     this.serviceRoleKey = (options.serviceRoleKey ?? '').trim();
     this.fetchImpl = options.fetchImpl ?? fetch;
+    this.requirePersistent = Boolean(options.requirePersistent);
   }
 
   async markIfNew(updateId: number): Promise<boolean> {
     if (!this.supabaseUrl || !this.serviceRoleKey) {
+      if (this.requirePersistent) {
+        throw new Error('PERSISTENT_DEDUP_NOT_CONFIGURED');
+      }
       return this.fallback.markIfNew(updateId);
     }
 
-    try {
-      const res = await this.fetchImpl(`${this.supabaseUrl}/rest/v1/bot_updates`, {
-        method: 'POST',
-        headers: {
-          apikey: this.serviceRoleKey,
-          Authorization: `Bearer ${this.serviceRoleKey}`,
-          'Content-Type': 'application/json',
-          Prefer: 'return=minimal',
-        },
-        body: JSON.stringify({ update_id: updateId }),
-      });
+    const res = await this.fetchImpl(`${this.supabaseUrl}/rest/v1/bot_updates`, {
+      method: 'POST',
+      headers: {
+        apikey: this.serviceRoleKey,
+        Authorization: `Bearer ${this.serviceRoleKey}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify({ update_id: updateId }),
+    });
 
-      if (res.status === 409) return false;
-      if (res.ok) return true;
-    } catch {
-      // Fallback safely to in-memory dedup on transient network failure
-    }
-
-    return this.fallback.markIfNew(updateId);
+    if (res.status === 409) return false;
+    if (res.ok) return true;
+    throw new Error(`DEDUP_STORAGE_ERROR_${res.status}`);
   }
 }

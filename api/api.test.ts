@@ -1,7 +1,10 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { describe, expect, it, vi } from 'vitest';
 import { InMemoryDeduplicator } from '../bot/webhook/handleUpdate.js';
-import { SlidingWindowRateLimiter } from './_lib/security.js';
+import {
+  SlidingWindowRateLimiter,
+  SupabaseUpdateDeduplicator,
+} from './_lib/security.js';
 import { createCronNotificationsHandler } from './cron/notifications.js';
 import { createSetupWebhookHandler } from './telegram/setup-webhook.js';
 import { createWebhookHandler } from './telegram/webhook.js';
@@ -273,5 +276,38 @@ describe('Vercel Serverless API (/api)', () => {
     expect(json.username).toBe('usemikehelp');
     expect(json.displayName).toBe('Mike');
     expect(String(json.avatar)).toContain('/api/threads/avatar?proxy=1&url=');
+  });
+
+  it('uses persistent Supabase bot_updates deduplication and rejects non-HTTPS setup-webhook', async () => {
+    const fetchDedup = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: true, status: 201 })
+      .mockResolvedValueOnce({ ok: false, status: 409 });
+
+    const dedup = new SupabaseUpdateDeduplicator({
+      supabaseUrl: 'https://qpbxrmfxvoffnvzdkcuq.supabase.co',
+      serviceRoleKey: 'test-service-key',
+      fetchImpl: fetchDedup as unknown as typeof fetch,
+      requirePersistent: true,
+    });
+
+    await expect(dedup.markIfNew(9001)).resolves.toBe(true);
+    await expect(dedup.markIfNew(9001)).resolves.toBe(false);
+
+    const strictMissing = new SupabaseUpdateDeduplicator({ requirePersistent: true });
+    await expect(strictMissing.markIfNew(9002)).rejects.toThrow('PERSISTENT_DEDUP_NOT_CONFIGURED');
+
+    const setupHandler = createSetupWebhookHandler({
+      cronSecret,
+      botToken,
+      webhookSecret,
+      miniAppUrl: 'http://insecure.example.com',
+    });
+    const badProto = createMockReqRes({
+      method: 'POST',
+      headers: { authorization: `Bearer ${cronSecret}` },
+    });
+    await setupHandler(badProto.req, badProto.res);
+    expect(badProto.getResult().status).toBe(400);
   });
 });
