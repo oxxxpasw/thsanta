@@ -96,6 +96,21 @@ export interface GiftItem {
   createdAt: string;
 }
 
+export interface FeedGiftItem {
+  id: string;
+  giftSlug: string;
+  giftTitle: string;
+  giftAccentColor: string;
+  recipientLabel: string;
+  recipientThreadsUsername: string | null;
+  recipientAvatarUrl: string | null;
+  senderDisplayName: string;
+  isAnonymous: boolean;
+  message: string | null;
+  isSealed: boolean;
+  createdAt: string;
+}
+
 export interface AppSettings {
   openingAt: string;
   submissionClosesAt: string;

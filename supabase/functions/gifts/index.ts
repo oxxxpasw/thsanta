@@ -1,5 +1,10 @@
 import { corsHeaders, errorResponse, jsonResponse, mapErrorStatus } from '../_shared/http.ts';
-import { mapGiftForRecipient, type RawGiftRow } from '../_shared/mappers.ts';
+import {
+  mapGiftForPublicFeed,
+  mapGiftForRecipient,
+  type RawFeedGiftRow,
+  type RawGiftRow,
+} from '../_shared/mappers.ts';
 import { getServiceClient, requireAuthenticatedContext } from '../_shared/supabaseAdmin.ts';
 
 function sanitizeWishText(input: string): string {
@@ -49,6 +54,50 @@ Deno.serve(async (req: Request) => {
             sortOrder: item.sort_order,
             isActive: item.is_active,
           })),
+        });
+      }
+
+      if (mode === 'feed') {
+        const now = new Date();
+        const openingAt = String(settingsRow.opening_at);
+        const isOpenedPeriod = now.getTime() >= Date.parse(openingAt);
+
+        const { count: totalCount } = await supabase
+          .from('gifts')
+          .select('id', { count: 'exact', head: true })
+          .eq('is_hidden', false);
+
+        const { data: feedRows, error: feedErr } = await supabase
+          .from('gifts')
+          .select(
+            `
+            id,
+            message,
+            is_anonymous,
+            is_hidden,
+            created_at,
+            recipient_threads_username,
+            recipient_threads_avatar,
+            gift_catalog:gift_catalog_id ( slug, title, accent_color ),
+            recipient:recipient_user_id ( display_name, show_recipient_name, avatar_url, threads_username ),
+            sender:sender_id ( display_name )
+          `,
+          )
+          .eq('is_hidden', false)
+          .order('created_at', { ascending: false })
+          .limit(60);
+
+        if (feedErr) throw feedErr;
+
+        const items = (feedRows ?? []).map((row) =>
+          mapGiftForPublicFeed(row as unknown as RawFeedGiftRow, openingAt, now),
+        );
+
+        return jsonResponse({
+          items,
+          totalCount: totalCount ?? items.length,
+          isOpenedPeriod,
+          openingAt,
         });
       }
 

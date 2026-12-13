@@ -308,3 +308,15 @@ export const IconAtelierUpload: React.FC<IconProps> = ({
     <path d="M4.5 16.5V19C4.5 19.83 5.17 20.5 6 20.5H18C18.83 20.5 19.5 19.83 19.5 19V16.5" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 );
+
+export const IconAtelierFeed: React.FC<IconProps> = ({
+  className = '',
+  size = defaults.size,
+  strokeWidth = defaults.strokeWidth,
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <rect x="4" y="4.5" width="16" height="6" rx="2" stroke="currentColor" strokeWidth={strokeWidth} />
+    <rect x="4" y="13.5" width="16" height="6" rx="2" stroke="currentColor" strokeWidth={strokeWidth} />
+    <path d="M7.5 7.5H12.5M7.5 16.5H14.5" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" />
+  </svg>
+);

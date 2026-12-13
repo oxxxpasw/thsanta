@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  IconAtelierCard,
+  IconAtelierFeed,
   IconAtelierGift,
   IconAtelierHome,
   IconAtelierUser,
@@ -17,13 +17,13 @@ interface BottomNavProps {
 }
 
 const NAV_ITEMS: Array<{
-  id: Extract<AppScreen, 'home' | 'gifts' | 'cards' | 'profile'>;
+  id: Extract<AppScreen, 'home' | 'feed' | 'gifts' | 'profile'>;
   label: string;
   Icon: React.FC<{ className?: string; size?: number; strokeWidth?: number }>;
 }> = [
   { id: 'home', label: 'Главная', Icon: IconAtelierHome },
+  { id: 'feed', label: 'Лента', Icon: IconAtelierFeed },
   { id: 'gifts', label: 'Подарки', Icon: IconAtelierGift },
-  { id: 'cards', label: 'Открытка', Icon: IconAtelierCard },
   { id: 'profile', label: 'Профиль', Icon: IconAtelierUser },
 ];
 
@@ -41,7 +41,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
         {NAV_ITEMS.map(({ id, label, Icon }) => {
           const active =
             currentScreen === id ||
-            (id === 'profile' && currentScreen === 'settings') ||
+            ((id === 'profile') && (currentScreen === 'settings' || currentScreen === 'cards')) ||
             (id === 'gifts' && currentScreen === 'opening');
 
           return (

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   APP_NAME,
@@ -7,13 +7,16 @@ import {
   isSubmissionOpen,
   normalizeThreadsUsername,
 } from '@shared/constants/index.js';
-import type { AppSettings, Stocking, UserProfile } from '@shared/types/index.js';
+import type { AppSettings, FeedGiftItem, Stocking, UserProfile } from '@shared/types/index.js';
+import { GiftFeedList } from '@/components/feed/GiftFeedList';
 import { AtelierHeroComposition } from '@/components/illustrations/ChristmasArt';
 import { CountdownCard } from '@/components/ui/CountdownCard';
-import { AtelierDivider, CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
+import { CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
 import {
+  IconAtelierArrowRight,
   IconAtelierAt,
   IconAtelierCard,
+  IconAtelierFeed,
   IconAtelierGift,
   IconAtelierLock,
   IconAtelierSearch,
@@ -21,6 +24,7 @@ import {
   IconAtelierSpark,
 } from '@/design-system/icons/AtelierIcons';
 import { atelierItemVariants, atelierStaggerContainer } from '@/design-system/tokens';
+import { api } from '@/services/api';
 import { pluralizeGifts } from '@/services/cardGenerator';
 import type { AppScreen } from '@/types';
 
@@ -43,12 +47,30 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const [threadsInput, setThreadsInput] = useState('');
   const [threadsError, setThreadsError] = useState<string | null>(null);
+  const [feedItems, setFeedItems] = useState<FeedGiftItem[]>([]);
+  const [feedTotalCount, setFeedTotalCount] = useState<number>(0);
 
   const openingReached = isOpeningReached(appSettings.openingAt);
   const submissionsActive =
     stocking.isAcceptingGifts &&
     appSettings.globalAcceptingGifts &&
     isSubmissionOpen(appSettings.submissionClosesAt, appSettings.openingAt);
+
+  useEffect(() => {
+    if (!api.getSessionToken()) return;
+    let active = true;
+    void api
+      .getGiftFeed()
+      .then((res) => {
+        if (!active) return;
+        setFeedItems(res.items.slice(0, 4));
+        setFeedTotalCount(res.totalCount);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [stocking.giftCount]);
 
   const handleThreadsSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,7 +105,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
           <div className="min-w-0">
             <p className="text-[11px] font-bold tracking-wide text-[#7C625D]">
-              Тёплый новогодний носок
+              {openingReached ? 'Общая лента открыта' : 'Откроется 31 декабря'}
             </p>
             <h1 className="font-editorial font-extrabold text-2xl text-[#392B2A] leading-tight truncate">
               Привет, {user.displayName}!
@@ -118,7 +140,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h2>
             </div>
             <p className="text-xs text-[#7C625D] leading-relaxed">
-              Введи @username из Threads — мы найдём профиль и сохраним подарок в его носке.
+              До 31 декабря можно отправить подарок любому пользователю по @username из Threads.
             </p>
             <form onSubmit={handleThreadsSearch} className="flex gap-2">
               <input
@@ -146,7 +168,37 @@ export const HomePage: React.FC<HomePageProps> = ({
         <CountdownCard openingAt={appSettings.openingAt} />
       </motion.section>
 
-      {/* 3. Scenic Hero Stocking Stage */}
+      {/* 3. Shared Public Feed Preview */}
+      <motion.section variants={atelierItemVariants} className="space-y-2.5">
+        <div className="flex items-center justify-between px-1">
+          <div className="flex items-center gap-2">
+            <IconAtelierFeed size={16} className="text-[#B82E36]" />
+            <h2 className="font-editorial font-black text-lg text-[#392B2A]">
+              Общая лента{feedTotalCount > 0 ? ` (${feedTotalCount})` : ''}
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('feed')}
+            className="inline-flex items-center gap-1 text-xs font-extrabold text-[#B82E36] hover:underline cursor-pointer"
+          >
+            Вся лента
+            <IconAtelierArrowRight size={13} />
+          </button>
+        </div>
+
+        <GiftFeedList
+          items={feedItems}
+          onSendToThreads={onSendToThreads}
+          emptyText={
+            openingReached
+              ? 'В общей ленте появятся все новогодние поздравления.'
+              : 'Отправляй подарки друзьям — 31 декабря вся общая лента откроется для всех!'
+          }
+        />
+      </motion.section>
+
+      {/* 4. Scenic Hero Stocking Stage */}
       <motion.section variants={atelierItemVariants}>
         <CozyCard className="relative overflow-hidden text-center pt-5 pb-6">
           <AtelierHeroComposition
@@ -200,19 +252,6 @@ export const HomePage: React.FC<HomePageProps> = ({
               Создать открытку
             </FestiveButton>
           </div>
-        </CozyCard>
-      </motion.section>
-
-      <motion.section variants={atelierItemVariants}>
-        <AtelierDivider label="Уютный секрет" />
-        <CozyCard className="mt-3">
-          <p className="font-editorial font-extrabold text-lg text-[#392B2A]">
-            Традиция 31 декабря
-          </p>
-          <p className="mt-1 text-xs text-[#7C625D] leading-relaxed">
-            Поделись персональной ссылкой в Telegram или Threads. Каждое пожелание бережно
-            спрятано в носке до самого праздника.
-          </p>
         </CozyCard>
       </motion.section>
     </motion.div>

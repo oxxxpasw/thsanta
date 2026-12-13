@@ -3,6 +3,7 @@ export * from '@shared/types/index';
 export type AppScreen =
   | 'splash'
   | 'home'
+  | 'feed'
   | 'send'
   | 'gifts'
   | 'opening'

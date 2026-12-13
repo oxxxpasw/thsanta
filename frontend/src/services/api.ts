@@ -7,6 +7,7 @@ import type {
   AuthSessionResponse,
   CardFormat,
   CardTemplate,
+  FeedGiftItem,
   GiftCatalogItem,
   GiftItem,
   ModerationReportItem,
@@ -244,6 +245,15 @@ class SecretStockingApiClient {
 
   async getGiftCatalog(): Promise<{ catalog: GiftCatalogItem[] }> {
     return this.request('gifts', { method: 'GET', query: { mode: 'catalog' } });
+  }
+
+  async getGiftFeed(): Promise<{
+    items: FeedGiftItem[];
+    totalCount: number;
+    isOpenedPeriod: boolean;
+    openingAt: string;
+  }> {
+    return this.request('gifts', { method: 'GET', query: { mode: 'feed' } });
   }
 
   async getMyGifts(): Promise<{

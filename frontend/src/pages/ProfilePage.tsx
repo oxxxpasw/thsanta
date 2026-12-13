@@ -6,11 +6,11 @@ import { StockingIllustration } from '@/components/illustrations/ChristmasArt';
 import { CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
 import {
   IconAtelierAt,
+  IconAtelierCard,
   IconAtelierCopy,
   IconAtelierRefresh,
   IconAtelierSettings,
   IconAtelierShield,
-  IconAtelierUser,
 } from '@/design-system/icons/AtelierIcons';
 import { atelierSmooth } from '@/design-system/tokens';
 import { api } from '@/services/api';
@@ -26,6 +26,7 @@ interface ProfilePageProps {
   onPreferencesUpdated: (prefs: NotificationPreferences) => void;
   onRefreshStocking?: () => void;
   onOpenSettings: () => void;
+  onOpenCards?: () => void;
   onOpenAdmin: () => void;
   onNotify: (msg: string, tone?: 'success' | 'error' | 'info') => void;
 }
@@ -50,6 +51,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   onPreferencesUpdated,
   onRefreshStocking,
   onOpenSettings,
+  onOpenCards,
   onOpenAdmin,
   onNotify,
 }) => {
@@ -355,6 +357,13 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
           onChange={() => void handleToggleNotification('notifyNewGift')}
         />
       </CozyCard>
+
+      {onOpenCards && (
+        <FestiveButton variant="outline" fullWidth onClick={onOpenCards}>
+          <IconAtelierCard size={17} />
+          Генератор открыток
+        </FestiveButton>
+      )}
 
       {user.isAdmin && (
         <FestiveButton variant="secondary" fullWidth onClick={onOpenAdmin}>

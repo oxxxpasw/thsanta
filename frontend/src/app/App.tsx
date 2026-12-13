@@ -14,6 +14,7 @@ import { BottomNav } from '@/components/ui/BottomNav';
 import { ShareSheet } from '@/components/ui/ShareSheet';
 import { ToastBanner } from '@/components/ui/UiPrimitives';
 import { CardGeneratorPage } from '@/pages/CardGeneratorPage';
+import { FeedPage } from '@/pages/FeedPage';
 import { HomePage } from '@/pages/HomePage';
 import { MyGiftsPage } from '@/pages/MyGiftsPage';
 import { OpeningCeremonyPage } from '@/pages/OpeningCeremonyPage';
@@ -258,6 +259,18 @@ export function App() {
             />
           )}
 
+          {screen === 'feed' && (
+            <FeedPage
+              appSettings={appSettings}
+              onSendToThreads={(username) => {
+                setRecipientToken(null);
+                setRecipientThreadsUsername(username);
+                setScreen('send');
+              }}
+              onNotify={showToast}
+            />
+          )}
+
           {screen === 'send' && (recipientToken || recipientThreadsUsername) && (
             <SendGiftPage
               recipientToken={recipientToken ?? undefined}
@@ -310,6 +323,7 @@ export function App() {
               onPreferencesUpdated={setPreferences}
               onRefreshStocking={() => void refreshStocking()}
               onOpenSettings={() => navigate('settings')}
+              onOpenCards={() => navigate('cards')}
               onOpenAdmin={() => navigate('admin')}
               onNotify={showToast}
             />

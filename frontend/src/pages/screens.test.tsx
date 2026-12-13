@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { STARTER_GIFT_CATALOG } from '@shared/constants/index.js';
+import { FeedPage } from '@/pages/FeedPage';
 import { HomePage } from '@/pages/HomePage';
 import { MyGiftsPage } from '@/pages/MyGiftsPage';
 import { OpeningCeremonyPage } from '@/pages/OpeningCeremonyPage';
@@ -315,5 +316,72 @@ describe('Secret Stocking UI screens', () => {
       );
     });
     expect(await screen.findByText(/Подарок запечатан и доставлен/i)).toBeInTheDocument();
+  });
+
+  it('renders FeedPage sealed before Dec 31 and revealed after opening date', async () => {
+    vi.spyOn(api, 'getGiftFeed').mockResolvedValueOnce({
+      totalCount: 2,
+      isOpenedPeriod: false,
+      openingAt: '2026-12-31T12:00:00Z',
+      items: [
+        {
+          id: 'f1',
+          giftSlug: 'warmth',
+          giftTitle: 'Тепло',
+          giftAccentColor: '#B82E36',
+          recipientLabel: '@usemikehelp',
+          recipientThreadsUsername: 'usemikehelp',
+          recipientAvatarUrl: null,
+          senderDisplayName: 'Запечатано',
+          isAnonymous: true,
+          message: null,
+          isSealed: true,
+          createdAt: '2026-12-20T10:00:00Z',
+        },
+      ],
+    });
+
+    const { unmount } = render(
+      <FeedPage
+        appSettings={sampleSettings}
+        onSendToThreads={vi.fn()}
+        onNotify={vi.fn()}
+      />,
+    );
+    expect(await screen.findByText(/Для @usemikehelp/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Откроется 31 декабря/i).length).toBeGreaterThan(0);
+    unmount();
+
+    vi.spyOn(api, 'getGiftFeed').mockResolvedValueOnce({
+      totalCount: 1,
+      isOpenedPeriod: true,
+      openingAt: '2026-12-10T12:00:00Z',
+      items: [
+        {
+          id: 'f2',
+          giftSlug: 'snowflake',
+          giftTitle: 'Снежинка',
+          giftAccentColor: '#36704B',
+          recipientLabel: 'Алиса',
+          recipientThreadsUsername: null,
+          recipientAvatarUrl: null,
+          senderDisplayName: 'Тайный Санта',
+          isAnonymous: true,
+          message: 'Счастья в новом году!',
+          isSealed: false,
+          createdAt: '2026-12-20T10:00:00Z',
+        },
+      ],
+    });
+
+    render(
+      <FeedPage
+        appSettings={sampleSettings}
+        onSendToThreads={vi.fn()}
+        onNotify={vi.fn()}
+      />,
+    );
+    expect(await screen.findByText('Счастья в новом году!')).toBeInTheDocument();
+    expect(screen.getByText(/От: Тайный Санта/i)).toBeInTheDocument();
   });
 });
