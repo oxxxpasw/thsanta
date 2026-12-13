@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Gift, Image as ImageIcon, Lock, Share2, Sparkles } from 'lucide-react';
-import { isOpeningReached, isSubmissionOpen } from '@shared/constants/index.js';
+import { AtSign, Gift, Image as ImageIcon, Lock, Search, Share2, Sparkles } from 'lucide-react';
+import { isOpeningReached, isSubmissionOpen, normalizeThreadsUsername } from '@shared/constants/index.js';
 import type { AppSettings, Stocking, UserProfile } from '@shared/types/index.js';
 import { StockingIllustration } from '@/components/illustrations/ChristmasArt';
 import { CountdownCard } from '@/components/ui/CountdownCard';
@@ -15,6 +15,7 @@ interface HomePageProps {
   appSettings: AppSettings;
   onShare: () => void;
   onNavigate: (screen: AppScreen) => void;
+  onSendToThreads?: (username: string) => void;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
@@ -23,12 +24,27 @@ export const HomePage: React.FC<HomePageProps> = ({
   appSettings,
   onShare,
   onNavigate,
+  onSendToThreads,
 }) => {
+  const [threadsInput, setThreadsInput] = useState('');
+  const [threadsError, setThreadsError] = useState<string | null>(null);
+
   const openingReached = isOpeningReached(appSettings.openingAt);
   const submissionsActive =
     stocking.isAcceptingGifts &&
     appSettings.globalAcceptingGifts &&
     isSubmissionOpen(appSettings.submissionClosesAt, appSettings.openingAt);
+
+  const handleThreadsSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const clean = normalizeThreadsUsername(threadsInput);
+    if (!clean) {
+      setThreadsError('Введи корректный @username из Threads (латиница, цифры, . или _)');
+      return;
+    }
+    setThreadsError(null);
+    onSendToThreads?.(clean);
+  };
 
   return (
     <motion.div
@@ -118,6 +134,37 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* Countdown */}
       <CountdownCard openingAt={appSettings.openingAt} />
+
+      {/* Send directly to any Threads user */}
+      {onSendToThreads && (
+        <CozyCard className="space-y-2.5 bg-gradient-to-br from-[#FFF7EF] to-[#F8EDE5]">
+          <div className="flex items-center gap-2">
+            <AtSign className="h-4 w-4 text-[#D94B55]" />
+            <p className="font-display font-extrabold text-sm text-[#853D50]">
+              Подарить человеку из Threads
+            </p>
+          </div>
+          <p className="text-xs text-[#45363A]/75 leading-relaxed">
+            Введи @username любого пользователя Threads — найдём профиль и сразу положим подарок в
+            его носок, даже если он ещё не заходил сюда.
+          </p>
+          <form onSubmit={handleThreadsSearch} className="flex gap-2">
+            <input
+              type="text"
+              value={threadsInput}
+              onChange={(e) => setThreadsInput(e.target.value)}
+              placeholder="@username"
+              aria-label="Username в Threads"
+              className="flex-1 rounded-2xl bg-[#FFF7EF] border border-[#853D50]/15 px-3.5 py-2.5 text-sm text-[#45363A] focus:outline-none focus:border-[#D94B55]"
+            />
+            <FestiveButton type="submit" className="px-4 py-2.5 text-xs shrink-0">
+              <Search className="h-3.5 w-3.5" />
+              Найти
+            </FestiveButton>
+          </form>
+          {threadsError && <p className="text-[11px] font-bold text-[#D94B55]">{threadsError}</p>}
+        </CozyCard>
+      )}
 
       {/* Quick hint */}
       <CozyCard className="bg-[#FFE7C7]/45 border-[#E9B85F]/35">

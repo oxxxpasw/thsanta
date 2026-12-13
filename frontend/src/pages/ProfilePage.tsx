@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Copy, RefreshCw, Settings, ShieldCheck, Sparkles, User as UserIcon } from 'lucide-react';
+import { AtSign, Copy, RefreshCw, Settings, ShieldCheck, Sparkles, User as UserIcon } from 'lucide-react';
+import { normalizeThreadsUsername } from '@shared/constants/index.js';
 import type { NotificationPreferences, Stocking, UserProfile } from '@shared/types/index.js';
 import { CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
 import { api } from '@/services/api';
@@ -14,6 +15,7 @@ interface ProfilePageProps {
   onUserUpdated: (user: UserProfile) => void;
   onStockingUpdated: (stocking: Stocking) => void;
   onPreferencesUpdated: (prefs: NotificationPreferences) => void;
+  onRefreshStocking?: () => void;
   onOpenSettings: () => void;
   onOpenAdmin: () => void;
   onNotify: (msg: string, tone?: 'success' | 'error' | 'info') => void;
@@ -33,6 +35,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   onUserUpdated,
   onStockingUpdated,
   onPreferencesUpdated,
+  onRefreshStocking,
   onOpenSettings,
   onOpenAdmin,
   onNotify,
@@ -40,6 +43,41 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   const [rotating, setRotating] = useState(false);
   const [confirmRotate, setConfirmRotate] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [threadsInput, setThreadsInput] = useState(user.threadsUsername ?? '');
+  const [claimingThreads, setClaimingThreads] = useState(false);
+
+  const handleClaimThreads = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = threadsInput.trim();
+    const normalized = trimmed ? normalizeThreadsUsername(trimmed) : null;
+    if (trimmed && !normalized) {
+      onNotify('Некорректный @username из Threads (латиница, цифры, . или _)', 'error');
+      return;
+    }
+
+    setClaimingThreads(true);
+    try {
+      const res = await api.updateProfile({ threadsUsername: normalized });
+      onUserUpdated(res.user);
+      if (res.claimedGiftsCount && res.claimedGiftsCount > 0) {
+        onRefreshStocking?.();
+        triggerHaptic('success');
+        onNotify(
+          `Threads @${normalized} привязан! Забрано подарков в носок: ${res.claimedGiftsCount} 🎁`,
+          'success',
+        );
+      } else {
+        onNotify(
+          normalized ? `Threads @${normalized} привязан к носку!` : 'Привязка Threads снята',
+          'info',
+        );
+      }
+    } catch (err) {
+      onNotify(err instanceof Error ? err.message : 'Не удалось привязать Threads', 'error');
+    } finally {
+      setClaimingThreads(false);
+    }
+  };
 
   const handleRotateToken = async () => {
     setRotating(true);
@@ -199,6 +237,32 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
             </div>
           </div>
         )}
+      </CozyCard>
+
+      {/* Threads account linking & gift claiming */}
+      <CozyCard className="space-y-2.5">
+        <div className="flex items-center gap-2">
+          <AtSign className="h-4 w-4 text-[#D94B55]" />
+          <h3 className="font-display font-extrabold text-sm text-[#853D50]">
+            Мой профиль Threads
+          </h3>
+        </div>
+        <p className="text-xs text-[#45363A]/75 leading-relaxed">
+          Укажи свой @username в Threads — все подарки, отправленные тебе по нему, автоматически
+          попадут в твой носок.
+        </p>
+        <form onSubmit={handleClaimThreads} className="flex gap-2">
+          <input
+            type="text"
+            value={threadsInput}
+            onChange={(e) => setThreadsInput(e.target.value)}
+            placeholder="@username"
+            className="flex-1 rounded-2xl bg-[#FFF7EF] border border-[#853D50]/15 px-3.5 py-2.5 text-xs text-[#45363A]"
+          />
+          <FestiveButton type="submit" loading={claimingThreads} className="px-4 py-2.5 text-xs">
+            Привязать
+          </FestiveButton>
+        </form>
       </CozyCard>
 
       {/* Stocking theme */}

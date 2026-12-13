@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildStockingShareUrl,
+  buildThreadsShareUrl,
   isOpeningReached,
   isSubmissionOpen,
+  normalizeThreadsUsername,
   parseStartAppParam,
+  parseStartAppThreadsParam,
   STARTER_GIFT_CATALOG,
   validateWishText,
 } from './index.js';
@@ -21,6 +24,12 @@ describe('shared constants & helpers', () => {
     expect(parseStartAppParam('santa_abc123XYZ_7890')).toBe('abc123XYZ_7890');
     expect(parseStartAppParam('invalid_param')).toBeNull();
     expect(parseStartAppParam('santa_short')).toBeNull();
+    expect(normalizeThreadsUsername(' @UseMikeHelp ')).toBe('usemikehelp');
+    expect(normalizeThreadsUsername('bad user!')).toBeNull();
+    expect(parseStartAppThreadsParam('threads_usemikehelp')).toBe('usemikehelp');
+    expect(buildThreadsShareUrl('@akyshn1k_BOT', '@UseMikeHelp')).toBe(
+      'https://t.me/akyshn1k_BOT?startapp=threads_usemikehelp',
+    );
   });
 
   it('validates wish text length and sanitizes HTML angle brackets', () => {

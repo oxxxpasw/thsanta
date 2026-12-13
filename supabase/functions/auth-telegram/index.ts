@@ -185,6 +185,7 @@ Deno.serve(async (req: Request) => {
         lastName: userRow.last_name,
         displayName: userRow.display_name,
         avatarUrl: userRow.avatar_url,
+        threadsUsername: userRow.threads_username ?? null,
         showRecipientName: userRow.show_recipient_name,
         isBlocked: userRow.is_blocked,
         isAdmin: Boolean(adminRow),

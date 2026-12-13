@@ -24,6 +24,88 @@ Deno.serve(async (req: Request) => {
     if (req.method === 'GET') {
       const url = new URL(req.url);
       const tokenParam = url.searchParams.get('token')?.trim();
+      const threadsParam = url.searchParams.get('threads')?.replace(/^@+/, '').trim().toLowerCase();
+
+      if (threadsParam) {
+        if (!/^[a-z0-9._]{1,30}$/.test(threadsParam)) {
+          return errorResponse('Некорректный формат @username в Threads', 400, 'INVALID_THREADS_USERNAME');
+        }
+
+        const nowMs = Date.now();
+        const closesMs = Date.parse(settingsRow.submission_closes_at);
+        const opensMs = Date.parse(settingsRow.opening_at);
+        const submissionOpen =
+          settingsRow.global_accepting_gifts &&
+          !settingsRow.maintenance_mode &&
+          nowMs < closesMs &&
+          nowMs < opensMs;
+
+        const { data: claimedUser } = await supabase
+          .from('users')
+          .select('id, display_name, show_recipient_name, is_blocked, deleted_at')
+          .eq('threads_username', threadsParam)
+          .is('deleted_at', null)
+          .maybeSingle();
+
+        if (claimedUser) {
+          if (claimedUser.is_blocked) {
+            return errorResponse('Получатель недоступен', 404, 'RECIPIENT_UNAVAILABLE');
+          }
+
+          const { data: claimedStocking } = await supabase
+            .from('stockings')
+            .select('id, share_token, is_accepting_gifts, theme_variant')
+            .eq('user_id', claimedUser.id)
+            .eq('is_active', true)
+            .maybeSingle();
+
+          const { count: giftCount } = claimedStocking
+            ? await supabase
+                .from('gifts')
+                .select('id', { count: 'exact', head: true })
+                .eq('stocking_id', claimedStocking.id)
+                .eq('is_hidden', false)
+            : { count: 0 };
+
+          return jsonResponse({
+            isOwnStocking: claimedUser.id === ctx.userId,
+            recipient: {
+              stockingId: claimedStocking?.id ?? null,
+              shareToken: claimedStocking?.share_token ?? null,
+              threadsUsername: threadsParam,
+              recipientDisplayName: claimedUser.show_recipient_name ? claimedUser.display_name : null,
+              showRecipientName: claimedUser.show_recipient_name,
+              isAcceptingGifts: claimedStocking?.is_accepting_gifts ?? true,
+              submissionOpen,
+              themeVariant: claimedStocking?.theme_variant ?? 'classic',
+              giftCount: giftCount ?? 0,
+            },
+            appSettings: mapSettings(settingsRow),
+          });
+        }
+
+        const { count: pendingCount } = await supabase
+          .from('gifts')
+          .select('id', { count: 'exact', head: true })
+          .eq('recipient_threads_username', threadsParam)
+          .eq('is_hidden', false);
+
+        return jsonResponse({
+          isOwnStocking: false,
+          recipient: {
+            stockingId: null,
+            shareToken: null,
+            threadsUsername: threadsParam,
+            recipientDisplayName: `@${threadsParam}`,
+            showRecipientName: true,
+            isAcceptingGifts: true,
+            submissionOpen,
+            themeVariant: 'classic',
+            giftCount: pendingCount ?? 0,
+          },
+          appSettings: mapSettings(settingsRow),
+        });
+      }
 
       if (tokenParam) {
         // Resolve another user's (or own) stocking by share token

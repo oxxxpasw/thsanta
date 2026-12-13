@@ -13,6 +13,7 @@ import type {
   NotificationPreferences,
   PublicRecipientStocking,
   Stocking,
+  ThreadsProfileLookup,
   UserProfile,
 } from '@shared/types/index.js';
 
@@ -165,8 +166,13 @@ class SecretStockingApiClient {
   async updateProfile(payload: {
     displayName?: string;
     showRecipientName?: boolean;
+    threadsUsername?: string | null;
     preferences?: Partial<NotificationPreferences>;
-  }): Promise<{ user: UserProfile; preferences: NotificationPreferences }> {
+  }): Promise<{
+    user: UserProfile;
+    preferences: NotificationPreferences;
+    claimedGiftsCount?: number;
+  }> {
     return this.request('profile', { method: 'PATCH', body: payload });
   }
 
@@ -189,6 +195,30 @@ class SecretStockingApiClient {
       method: 'GET',
       query: { token },
     });
+  }
+
+  async resolveThreadsRecipient(username: string): Promise<{
+    recipient: PublicRecipientStocking;
+    appSettings: AppSettings;
+    isOwnStocking: boolean;
+  }> {
+    return this.request('stocking', {
+      method: 'GET',
+      query: { threads: username },
+    });
+  }
+
+  async lookupThreadsProfile(username: string): Promise<ThreadsProfileLookup> {
+    const clean = username.replace(/^@+/, '').trim().toLowerCase();
+    try {
+      const resp = await fetch(`/api/threads/avatar?username=${encodeURIComponent(clean)}`);
+      if (!resp.ok) {
+        return { exists: false, username: clean, displayName: null, avatar: null };
+      }
+      return (await resp.json()) as ThreadsProfileLookup;
+    } catch {
+      return { exists: false, username: clean, displayName: null, avatar: null };
+    }
   }
 
   async updateStockingSettings(payload: {
@@ -226,7 +256,9 @@ class SecretStockingApiClient {
   }
 
   async sendGift(payload: {
-    recipientToken: string;
+    recipientToken?: string;
+    threadsUsername?: string;
+    threadsAvatarUrl?: string | null;
     giftCatalogId: string;
     message: string;
     isAnonymous: boolean;

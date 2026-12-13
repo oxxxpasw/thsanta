@@ -37,6 +37,7 @@ Deno.serve(async (req: Request) => {
           lastName: userRow.last_name,
           displayName: userRow.display_name,
           avatarUrl: userRow.avatar_url,
+          threadsUsername: userRow.threads_username ?? null,
           showRecipientName: userRow.show_recipient_name,
           isBlocked: userRow.is_blocked,
           isAdmin: ctx.isAdmin,
@@ -55,6 +56,7 @@ Deno.serve(async (req: Request) => {
       const body = (await req.json()) as {
         displayName?: string;
         showRecipientName?: boolean;
+        threadsUsername?: string | null;
         preferences?: {
           notifyFirstGift?: boolean;
           notifyNewGift?: boolean;
@@ -81,6 +83,24 @@ Deno.serve(async (req: Request) => {
           .update(userUpdates)
           .eq('id', ctx.userId);
         if (error) throw error;
+      }
+
+      let claimedGiftsCount = 0;
+      if (body.threadsUsername !== undefined) {
+        const { data: claimRes, error: claimErr } = await supabase.rpc('claim_threads_gifts_tx', {
+          p_user_id: ctx.userId,
+          p_threads_username: body.threadsUsername ?? '',
+        });
+        if (claimErr) {
+          if (claimErr.message.includes('THREADS_USERNAME_TAKEN')) {
+            return errorResponse('Этот @username из Threads уже привязан к другому аккаунту', 409, 'THREADS_USERNAME_TAKEN');
+          }
+          if (claimErr.message.includes('INVALID_THREADS_USERNAME')) {
+            return errorResponse('Некорректный формат @username в Threads', 400, 'INVALID_THREADS_USERNAME');
+          }
+          throw claimErr;
+        }
+        claimedGiftsCount = Number(claimRes?.claimed_count ?? 0);
       }
 
       if (body.preferences) {
@@ -125,11 +145,13 @@ Deno.serve(async (req: Request) => {
           lastName: userRow.last_name,
           displayName: userRow.display_name,
           avatarUrl: userRow.avatar_url,
+          threadsUsername: userRow.threads_username ?? null,
           showRecipientName: userRow.show_recipient_name,
           isBlocked: userRow.is_blocked,
           isAdmin: ctx.isAdmin,
           createdAt: userRow.created_at,
         },
+        claimedGiftsCount,
         preferences: {
           notifyFirstGift: prefsRow.notify_first_gift,
           notifyNewGift: prefsRow.notify_new_gift,
@@ -151,6 +173,7 @@ Deno.serve(async (req: Request) => {
           deleted_at: new Date().toISOString(),
           username: null,
           avatar_url: null,
+          threads_username: null,
           display_name: 'Удалённый пользователь',
         })
         .eq('id', ctx.userId);

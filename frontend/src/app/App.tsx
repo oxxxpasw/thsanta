@@ -45,6 +45,7 @@ export function App() {
   const [appSettings, setAppSettings] = useState<AppSettings | null>(null);
   const [catalog, setCatalog] = useState<GiftCatalogItem[]>(STARTER_GIFT_CATALOG);
   const [recipientToken, setRecipientToken] = useState<string | null>(null);
+  const [recipientThreadsUsername, setRecipientThreadsUsername] = useState<string | null>(null);
   const [cardTemplate, setCardTemplate] = useState<CardTemplate>('waiting_gifts');
   const [shareOpen, setShareOpen] = useState(false);
   const [toast, setToast] = useState<{ message: string; tone: 'success' | 'error' | 'info' } | null>(
@@ -110,6 +111,11 @@ export function App() {
         setScreen('admin');
       } else if (tg.recipientToken) {
         setRecipientToken(tg.recipientToken);
+        setRecipientThreadsUsername(null);
+        setScreen('send');
+      } else if (tg.recipientThreadsUsername) {
+        setRecipientToken(null);
+        setRecipientThreadsUsername(tg.recipientThreadsUsername);
         setScreen('send');
       } else {
         setScreen('home');
@@ -152,6 +158,7 @@ export function App() {
     else if (screen === 'opening') setScreen('gifts');
     else if (screen === 'send') {
       setRecipientToken(null);
+      setRecipientThreadsUsername(null);
       setScreen('home');
     } else if (screen === 'admin') {
       if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
@@ -240,15 +247,22 @@ export function App() {
               appSettings={appSettings}
               onShare={() => setShareOpen(true)}
               onNavigate={navigate}
+              onSendToThreads={(username) => {
+                setRecipientToken(null);
+                setRecipientThreadsUsername(username);
+                setScreen('send');
+              }}
             />
           )}
 
-          {screen === 'send' && recipientToken && (
+          {screen === 'send' && (recipientToken || recipientThreadsUsername) && (
             <SendGiftPage
-              recipientToken={recipientToken}
+              recipientToken={recipientToken ?? undefined}
+              threadsUsername={recipientThreadsUsername ?? undefined}
               catalog={catalog}
               onDoneGoHome={() => {
                 setRecipientToken(null);
+                setRecipientThreadsUsername(null);
                 navigate('home');
               }}
               onNotify={showToast}
@@ -291,6 +305,7 @@ export function App() {
               onUserUpdated={setUser}
               onStockingUpdated={setStocking}
               onPreferencesUpdated={setPreferences}
+              onRefreshStocking={() => void refreshStocking()}
               onOpenSettings={() => navigate('settings')}
               onOpenAdmin={() => navigate('admin')}
               onNotify={showToast}

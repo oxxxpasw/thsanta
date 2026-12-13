@@ -12,7 +12,7 @@
     "dev": "npm --workspace=frontend run dev",
     "build": "npm --workspace=frontend run build",
     "preview": "npm --workspace=frontend run preview",
-    "typecheck": "tsc -p frontend/tsconfig.json --noEmit && tsc -p bot/tsconfig.json --noEmit",
+    "typecheck": "tsc -p frontend/tsconfig.json --noEmit && tsc -p bot/tsconfig.json --noEmit && tsc -p api/tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",

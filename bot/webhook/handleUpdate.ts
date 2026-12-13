@@ -44,9 +44,10 @@ export async function processTelegramUpdate(
     miniAppUrl: string;
     supportContact: string;
     deduplicator: UpdateDeduplicator;
+    allowChat?: (chatId: number) => boolean;
     fetchImpl?: FetchLike;
   },
-): Promise<{ handled: boolean; deduplicated?: boolean; sent?: boolean }> {
+): Promise<{ handled: boolean; deduplicated?: boolean; rateLimited?: boolean; sent?: boolean }> {
   if (!update || typeof update.update_id !== 'number') {
     return { handled: false };
   }
@@ -59,6 +60,10 @@ export async function processTelegramUpdate(
   const msg = update.message;
   if (!msg?.text || !msg.chat?.id) {
     return { handled: true, sent: false };
+  }
+
+  if (deps.allowChat && !deps.allowChat(msg.chat.id)) {
+    return { handled: true, rateLimited: true };
   }
 
   const reply = resolveCommandResponse(msg.text, msg.chat.id, {

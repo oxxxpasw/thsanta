@@ -1,5 +1,5 @@
 import { init, miniApp, viewport, backButton, mainButton, themeParams } from '@telegram-apps/sdk-react';
-import { parseStartAppParam } from '@shared/constants/index.js';
+import { parseStartAppParam, parseStartAppThreadsParam } from '@shared/constants/index.js';
 
 export type TelegramPlatform = 'ios' | 'android' | 'tdesktop' | 'macos' | 'weba' | 'webk' | 'unknown';
 
@@ -64,6 +64,7 @@ export interface TelegramContextInfo {
   platform: TelegramPlatform;
   startParam: string | null;
   recipientToken: string | null;
+  recipientThreadsUsername: string | null;
   colorScheme: 'light' | 'dark';
 }
 
@@ -155,6 +156,7 @@ export function initTelegramMiniApp(): TelegramContextInfo {
     platform,
     startParam,
     recipientToken: parseStartAppParam(startParam),
+    recipientThreadsUsername: parseStartAppThreadsParam(startParam),
     colorScheme: 'light',
   };
 }

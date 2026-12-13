@@ -22,6 +22,7 @@ export default defineConfig({
       'frontend/src/**/*.test.{ts,tsx}',
       'admin/src/**/*.test.{ts,tsx}',
       'bot/**/*.test.ts',
+      'api/**/*.test.ts',
       'supabase/tests/**/*.test.ts',
       'shared/**/*.test.ts',
     ],

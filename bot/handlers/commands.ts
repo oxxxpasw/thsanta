@@ -1,4 +1,7 @@
-import { parseStartAppParam } from '../../shared/constants/index.js';
+import {
+  parseStartAppParam,
+  parseStartAppThreadsParam,
+} from '../../shared/constants/index.js';
 import type { SendMessageOptions } from '../services/telegramApi.js';
 
 export const START_WELCOME_TEXT = [
@@ -40,8 +43,16 @@ export function buildSupportText(supportContact: string): string {
 
 export function buildOpenButton(miniAppUrl: string, startParam?: string | null) {
   const cleanUrl = miniAppUrl.replace(/\/$/, '');
-  const token = parseStartAppParam(startParam);
-  const url = token ? `${cleanUrl}?tgWebAppStartParam=${encodeURIComponent(`santa_${token}`)}` : cleanUrl;
+  const santaToken = parseStartAppParam(startParam);
+  const threadsUser = parseStartAppThreadsParam(startParam);
+  const encodedParam = santaToken
+    ? `santa_${santaToken}`
+    : threadsUser
+      ? `threads_${threadsUser}`
+      : null;
+  const url = encodedParam
+    ? `${cleanUrl}?tgWebAppStartParam=${encodeURIComponent(encodedParam)}`
+    : cleanUrl;
 
   return {
     inline_keyboard: [[{ text: 'Открыть Secret Stocking', web_app: { url } }]],
@@ -64,7 +75,7 @@ export function resolveCommandResponse(
       return {
         chatId,
         text: START_WELCOME_TEXT,
-        replyMarkup: buildOpenButton(config.miniAppUrl, arg || null),
+        replyMarkup: buildOpenButton(config.miniAppUrl, arg ? arg.replace(/^startapp=/, '') : null),
       };
     case '/help':
       return {

@@ -127,6 +127,8 @@ Deno.serve(async (req: Request) => {
     if (req.method === 'POST') {
       const body = (await req.json()) as {
         recipientToken?: string;
+        threadsUsername?: string;
+        threadsAvatarUrl?: string | null;
         giftCatalogId?: string;
         message?: string;
         isAnonymous?: boolean;
@@ -138,18 +140,28 @@ Deno.serve(async (req: Request) => {
       if (charLen < 1 || charLen > 500) {
         return errorResponse('Пожелание должно содержать от 1 до 500 символов', 400, 'INVALID_MESSAGE');
       }
-      if (!body.recipientToken || !body.giftCatalogId || !body.idempotencyKey) {
+      if ((!body.recipientToken && !body.threadsUsername) || !body.giftCatalogId || !body.idempotencyKey) {
         return errorResponse('Не заполнены обязательные поля', 400, 'MISSING_FIELDS');
       }
 
-      const { data, error } = await supabase.rpc('send_gift_tx', {
-        p_sender_id: ctx.userId,
-        p_recipient_token: body.recipientToken,
-        p_gift_catalog_id: body.giftCatalogId,
-        p_message: sanitized,
-        p_is_anonymous: Boolean(body.isAnonymous),
-        p_idempotency_key: body.idempotencyKey,
-      });
+      const { data, error } = body.threadsUsername
+        ? await supabase.rpc('send_threads_gift_tx', {
+            p_sender_id: ctx.userId,
+            p_threads_username: body.threadsUsername,
+            p_threads_avatar: body.threadsAvatarUrl ?? null,
+            p_gift_catalog_id: body.giftCatalogId,
+            p_message: sanitized,
+            p_is_anonymous: Boolean(body.isAnonymous),
+            p_idempotency_key: body.idempotencyKey,
+          })
+        : await supabase.rpc('send_gift_tx', {
+            p_sender_id: ctx.userId,
+            p_recipient_token: body.recipientToken,
+            p_gift_catalog_id: body.giftCatalogId,
+            p_message: sanitized,
+            p_is_anonymous: Boolean(body.isAnonymous),
+            p_idempotency_key: body.idempotencyKey,
+          });
 
       if (error) {
         return mapSendGiftRpcError(error.message);
@@ -228,6 +240,9 @@ Deno.serve(async (req: Request) => {
 });
 
 function mapSendGiftRpcError(message: string): Response {
+  if (message.includes('INVALID_THREADS_USERNAME')) {
+    return errorResponse('Некорректный формат @username в Threads', 400, 'INVALID_THREADS_USERNAME');
+  }
   if (message.includes('SELF_GIFT_FORBIDDEN')) {
     return errorResponse('Нельзя отправить подарок самому себе', 400, 'SELF_GIFT_FORBIDDEN');
   }

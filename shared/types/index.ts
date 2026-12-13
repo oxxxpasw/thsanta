@@ -34,6 +34,7 @@ export interface UserProfile {
   lastName: string | null;
   displayName: string;
   avatarUrl: string | null;
+  threadsUsername: string | null;
   showRecipientName: boolean;
   isBlocked: boolean;
   isAdmin: boolean;
@@ -60,14 +61,24 @@ export interface Stocking {
 }
 
 export interface PublicRecipientStocking {
-  stockingId: string;
-  shareToken: string;
+  stockingId: string | null;
+  shareToken: string | null;
+  threadsUsername?: string | null;
+  avatarUrl?: string | null;
   recipientDisplayName: string | null;
   showRecipientName: boolean;
   isAcceptingGifts: boolean;
   submissionOpen: boolean;
   themeVariant: Stocking['themeVariant'];
   giftCount: number;
+}
+
+export interface ThreadsProfileLookup {
+  exists: boolean;
+  username: string;
+  displayName: string | null;
+  avatar: string | null;
+  rawAvatarUrl?: string | null;
 }
 
 export interface GiftItem {

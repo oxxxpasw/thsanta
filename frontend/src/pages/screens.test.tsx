@@ -19,6 +19,7 @@ describe('Secret Stocking UI screens', () => {
     lastName: null,
     displayName: 'Алиса',
     avatarUrl: null,
+    threadsUsername: null,
     showRecipientName: true,
     isBlocked: false,
     isAdmin: false,
@@ -244,5 +245,75 @@ describe('Secret Stocking UI screens', () => {
     expect(
       await screen.findByText(/Доступ к панели администратора отклонён/i),
     ).toBeInTheDocument();
+  });
+
+  it('allows searching a Threads user on HomePage and sending a gift via SendGiftPage', async () => {
+    const onSendToThreads = vi.fn();
+    render(
+      <HomePage
+        user={sampleUser}
+        stocking={sampleStocking}
+        appSettings={sampleSettings}
+        onShare={vi.fn()}
+        onNavigate={vi.fn()}
+        onSendToThreads={onSendToThreads}
+      />,
+    );
+
+    await userEvent.type(screen.getByLabelText(/Username в Threads/i), '@usemikehelp');
+    await userEvent.click(screen.getByRole('button', { name: /Найти/i }));
+    expect(onSendToThreads).toHaveBeenCalledWith('usemikehelp');
+
+    vi.spyOn(api, 'resolveThreadsRecipient').mockResolvedValueOnce({
+      isOwnStocking: false,
+      recipient: {
+        stockingId: null,
+        shareToken: null,
+        threadsUsername: 'usemikehelp',
+        recipientDisplayName: '@usemikehelp',
+        showRecipientName: true,
+        isAcceptingGifts: true,
+        submissionOpen: true,
+        themeVariant: 'classic',
+        giftCount: 0,
+      },
+      appSettings: sampleSettings,
+    });
+    vi.spyOn(api, 'lookupThreadsProfile').mockResolvedValueOnce({
+      exists: true,
+      username: 'usemikehelp',
+      displayName: 'Mike',
+      avatar: 'https://example.vercel.app/api/threads/avatar?proxy=1&url=https%3A%2F%2Fscontent.cdninstagram.com%2Fa.jpg',
+      rawAvatarUrl: 'https://scontent.cdninstagram.com/a.jpg',
+    });
+    const sendSpy = vi.spyOn(api, 'sendGift').mockResolvedValueOnce({
+      giftId: 'gift-threads-1',
+      sealed: true,
+      recipientGiftCount: 1,
+    });
+
+    render(
+      <SendGiftPage
+        threadsUsername="usemikehelp"
+        catalog={STARTER_GIFT_CATALOG}
+        onDoneGoHome={vi.fn()}
+        onNotify={vi.fn()}
+      />,
+    );
+
+    expect(await screen.findByText('Mike (@usemikehelp)')).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText(/Напиши тёплое пожелание/i), 'Привет из Threads! 🎄');
+    await userEvent.click(screen.getByRole('button', { name: /Отправить в носок/i }));
+
+    await waitFor(() => {
+      expect(sendSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          threadsUsername: 'usemikehelp',
+          threadsAvatarUrl: 'https://scontent.cdninstagram.com/a.jpg',
+          message: 'Привет из Threads! 🎄',
+        }),
+      );
+    });
+    expect(await screen.findByText(/Подарок запечатан и доставлен/i)).toBeInTheDocument();
   });
 });

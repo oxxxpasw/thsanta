@@ -1,8 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, CheckCircle2, EyeOff, MailCheck, Send, Sparkles, UserCheck } from 'lucide-react';
-import { DEFAULT_LIMITS, validateWishText } from '@shared/constants/index.js';
-import type { GiftCatalogItem, PublicRecipientStocking } from '@shared/types/index.js';
+import {
+  buildThreadsShareUrl,
+  DEFAULT_LIMITS,
+  validateWishText,
+} from '@shared/constants/index.js';
+import type {
+  GiftCatalogItem,
+  PublicRecipientStocking,
+  ThreadsProfileLookup,
+} from '@shared/types/index.js';
 import { StockingIllustration } from '@/components/illustrations/ChristmasArt';
 import { GiftIllustration } from '@/components/illustrations/GiftIllustrations';
 import { CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
@@ -10,7 +18,8 @@ import { api, ApiError } from '@/services/api';
 import { triggerHaptic } from '@/telegram/sdk';
 
 interface SendGiftPageProps {
-  recipientToken: string;
+  recipientToken?: string;
+  threadsUsername?: string;
   catalog: GiftCatalogItem[];
   onDoneGoHome: () => void;
   onNotify: (msg: string, tone?: 'success' | 'error' | 'info') => void;
@@ -18,6 +27,7 @@ interface SendGiftPageProps {
 
 export const SendGiftPage: React.FC<SendGiftPageProps> = ({
   recipientToken,
+  threadsUsername,
   catalog,
   onDoneGoHome,
   onNotify,
@@ -25,6 +35,7 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [recipient, setRecipient] = useState<PublicRecipientStocking | null>(null);
+  const [threadsProfile, setThreadsProfile] = useState<ThreadsProfileLookup | null>(null);
   const [isOwnStocking, setIsOwnStocking] = useState(false);
 
   const [selectedGift, setSelectedGift] = useState<GiftCatalogItem | null>(catalog[0] ?? null);
@@ -45,26 +56,50 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
     let active = true;
     setLoading(true);
     setError(null);
+    setThreadsProfile(null);
 
-    api
-      .resolveRecipientStocking(recipientToken)
-      .then((res) => {
-        if (!active) return;
-        setRecipient(res.recipient);
-        setIsOwnStocking(res.isOwnStocking);
-      })
-      .catch((err: unknown) => {
-        if (!active) return;
-        setError(err instanceof Error ? err.message : 'Не удалось найти носок по этой ссылке');
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
+    if (threadsUsername) {
+      Promise.all([
+        api.resolveThreadsRecipient(threadsUsername),
+        api.lookupThreadsProfile(threadsUsername),
+      ])
+        .then(([res, profile]) => {
+          if (!active) return;
+          setRecipient(res.recipient);
+          setIsOwnStocking(res.isOwnStocking);
+          setThreadsProfile(profile);
+        })
+        .catch((err: unknown) => {
+          if (!active) return;
+          setError(err instanceof Error ? err.message : 'Не удалось найти профиль Threads');
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+    } else if (recipientToken) {
+      api
+        .resolveRecipientStocking(recipientToken)
+        .then((res) => {
+          if (!active) return;
+          setRecipient(res.recipient);
+          setIsOwnStocking(res.isOwnStocking);
+        })
+        .catch((err: unknown) => {
+          if (!active) return;
+          setError(err instanceof Error ? err.message : 'Не удалось найти носок по этой ссылке');
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+    } else {
+      setLoading(false);
+      setError('Получатель не указан');
+    }
 
     return () => {
       active = false;
     };
-  }, [recipientToken]);
+  }, [recipientToken, threadsUsername]);
 
   const charCount = Array.from(message).length;
   const validation = validateWishText(message);
@@ -84,6 +119,8 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
     try {
       await api.sendGift({
         recipientToken,
+        threadsUsername,
+        threadsAvatarUrl: threadsProfile?.rawAvatarUrl ?? null,
         giftCatalogId: selectedGift.id,
         message: validation.sanitized,
         isAnonymous,
@@ -153,6 +190,23 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
           </p>
 
           <div className="pt-2 space-y-2.5">
+            {threadsUsername && (
+              <FestiveButton
+                variant="secondary"
+                fullWidth
+                onClick={() => {
+                  const botName =
+                    (import.meta.env.VITE_TELEGRAM_BOT_USERNAME as string | undefined) ||
+                    'akyshn1k_BOT';
+                  const inviteUrl = buildThreadsShareUrl(botName, threadsUsername);
+                  const hint = `Оставил(а) тебе секретный новогодний подарок к 31 декабря 🎄❤️ Забери здесь: ${inviteUrl}`;
+                  void navigator.clipboard?.writeText(hint);
+                  onNotify('Текст с приглашением скопирован для Threads!', 'success');
+                }}
+              >
+                Скопировать приглашение для @{threadsUsername}
+              </FestiveButton>
+            )}
             <FestiveButton fullWidth onClick={onDoneGoHome}>
               <Sparkles className="h-4 w-4" />
               Перейти в мой носок и собрать подарки
@@ -163,8 +217,11 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
     );
   }
 
-  const recipientLabel =
-    recipient.showRecipientName && recipient.recipientDisplayName
+  const recipientLabel = threadsUsername
+    ? threadsProfile?.displayName
+      ? `${threadsProfile.displayName} (@${threadsUsername})`
+      : `@${threadsUsername} в Threads`
+    : recipient.showRecipientName && recipient.recipientDisplayName
       ? `Для ${recipient.recipientDisplayName}`
       : 'Для твоего друга';
 
@@ -186,16 +243,33 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
       </button>
 
       <CozyCard className="text-center bg-gradient-to-b from-[#FFF7EF] to-[#F8EDE5]">
-        <div className="flex justify-center">
-          <StockingIllustration
-            variant={recipient.themeVariant}
-            giftCount={recipient.giftCount}
-            size={132}
-          />
-        </div>
+        {threadsUsername && threadsProfile?.avatar ? (
+          <div className="flex flex-col items-center mb-3">
+            <img
+              src={threadsProfile.avatar}
+              alt={`@${threadsUsername}`}
+              className="h-20 w-20 rounded-full object-cover border-3 border-[#E9B85F] shadow-md"
+            />
+          </div>
+        ) : (
+          <div className="flex justify-center">
+            <StockingIllustration
+              variant={recipient.themeVariant}
+              giftCount={recipient.giftCount}
+              size={132}
+            />
+          </div>
+        )}
         <span className="inline-block px-3 py-1 rounded-full bg-[#FFE7C7] text-[#853D50] font-display font-bold text-xs">
           {recipientLabel}
         </span>
+        {threadsUsername && (
+          <p className="mt-1 text-[11px] font-semibold text-[#45363A]/65">
+            {threadsProfile?.exists
+              ? 'Профиль Threads найден ✨'
+              : 'Подарки сохранятся и будут ждать пользователя'}
+          </p>
+        )}
         <h1 className="mt-2 font-display font-black text-xl text-[#853D50]">
           Подари немного новогоднего тепла
         </h1>

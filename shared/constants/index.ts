@@ -178,6 +178,18 @@ export function buildStockingShareUrl(botUsername: string, shareToken: string): 
   return `https://t.me/${cleanBot}?startapp=santa_${shareToken}`;
 }
 
+export function buildThreadsShareUrl(botUsername: string, threadsUsername: string): string {
+  const cleanBot = botUsername.replace(/^@/, '').trim();
+  const cleanThreads = normalizeThreadsUsername(threadsUsername) ?? '';
+  return `https://t.me/${cleanBot}?startapp=threads_${cleanThreads}`;
+}
+
+export function normalizeThreadsUsername(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const clean = raw.trim().replace(/^@+/, '').trim().toLowerCase();
+  return /^[a-z0-9._]{1,30}$/.test(clean) ? clean : null;
+}
+
 export function parseStartAppParam(param: string | null | undefined): string | null {
   if (!param) return null;
   const trimmed = param.trim();
@@ -185,6 +197,13 @@ export function parseStartAppParam(param: string | null | undefined): string | n
   const token = trimmed.slice('santa_'.length);
   if (!/^[A-Za-z0-9_-]{12,64}$/.test(token)) return null;
   return token;
+}
+
+export function parseStartAppThreadsParam(param: string | null | undefined): string | null {
+  if (!param) return null;
+  const trimmed = param.trim();
+  if (!trimmed.startsWith('threads_')) return null;
+  return normalizeThreadsUsername(trimmed.slice('threads_'.length));
 }
 
 export function buildShareMessage(shareUrl: string): string {
