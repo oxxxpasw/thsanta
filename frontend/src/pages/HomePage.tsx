@@ -168,13 +168,13 @@ export const HomePage: React.FC<HomePageProps> = ({
         <CountdownCard openingAt={appSettings.openingAt} />
       </motion.section>
 
-      {/* 3. Shared Public Feed Preview */}
+      {/* 3. Shared Public Feed Section */}
       <motion.section variants={atelierItemVariants} className="space-y-2.5">
         <div className="flex items-center justify-between px-1">
           <div className="flex items-center gap-2">
             <IconAtelierFeed size={16} className="text-[#B82E36]" />
             <h2 className="font-editorial font-black text-lg text-[#392B2A]">
-              Общая лента{feedTotalCount > 0 ? ` (${feedTotalCount})` : ''}
+              Общая лента
             </h2>
           </div>
           <button
@@ -182,20 +182,42 @@ export const HomePage: React.FC<HomePageProps> = ({
             onClick={() => onNavigate('feed')}
             className="inline-flex items-center gap-1 text-xs font-extrabold text-[#B82E36] hover:underline cursor-pointer"
           >
-            Вся лента
+            {openingReached ? 'Вся лента' : 'Подробнее'}
             <IconAtelierArrowRight size={13} />
           </button>
         </div>
 
-        <GiftFeedList
-          items={feedItems}
-          onSendToThreads={onSendToThreads}
-          emptyText={
-            openingReached
-              ? 'В общей ленте появятся все новогодние поздравления.'
-              : 'Отправляй подарки друзьям — 31 декабря вся общая лента откроется для всех!'
-          }
-        />
+        {openingReached ? (
+          <GiftFeedList
+            items={feedItems}
+            onSendToThreads={onSendToThreads}
+            emptyText="В общей ленте появятся все новогодние поздравления."
+          />
+        ) : (
+          <CozyCard className="flex items-center justify-between gap-3 p-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="h-12 w-12 shrink-0 rounded-[16px] bg-[#642B36] border border-[#8A4552] flex items-center justify-center font-editorial font-black text-lg text-[#F5BD58] tabular-nums">
+                {feedTotalCount}
+              </div>
+              <div className="min-w-0">
+                <p className="font-editorial font-extrabold text-sm text-[#392B2A]">
+                  Отправлено всем пользователям: {feedTotalCount} {pluralizeGifts(feedTotalCount)}
+                </p>
+                <p className="text-[11px] text-[#7C625D] mt-0.5 leading-snug">
+                  31 декабря в ленте откроются все подарки для всех
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('feed')}
+              aria-label="Открыть общую ленту"
+              className="h-9 w-9 shrink-0 rounded-full bg-[#FFFCF6] border border-[#D8B498] flex items-center justify-center text-[#642B36] cursor-pointer"
+            >
+              <IconAtelierArrowRight size={15} />
+            </button>
+          </CozyCard>
+        )}
       </motion.section>
 
       {/* 4. Scenic Hero Stocking Stage */}

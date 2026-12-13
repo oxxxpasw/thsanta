@@ -67,6 +67,16 @@ Deno.serve(async (req: Request) => {
           .select('id', { count: 'exact', head: true })
           .eq('is_hidden', false);
 
+        // Before Dec 31: return ONLY aggregate count of all gifts, never individual items
+        if (!isOpenedPeriod) {
+          return jsonResponse({
+            items: [],
+            totalCount: totalCount ?? 0,
+            isOpenedPeriod: false,
+            openingAt,
+          });
+        }
+
         const { data: feedRows, error: feedErr } = await supabase
           .from('gifts')
           .select(
@@ -85,7 +95,7 @@ Deno.serve(async (req: Request) => {
           )
           .eq('is_hidden', false)
           .order('created_at', { ascending: false })
-          .limit(60);
+          .limit(100);
 
         if (feedErr) throw feedErr;
 
@@ -96,7 +106,7 @@ Deno.serve(async (req: Request) => {
         return jsonResponse({
           items,
           totalCount: totalCount ?? items.length,
-          isOpenedPeriod,
+          isOpenedPeriod: true,
           openingAt,
         });
       }

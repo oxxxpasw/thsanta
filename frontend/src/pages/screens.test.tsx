@@ -318,27 +318,12 @@ describe('Secret Stocking UI screens', () => {
     expect(await screen.findByText(/Подарок запечатан и доставлен/i)).toBeInTheDocument();
   });
 
-  it('renders FeedPage sealed before Dec 31 and revealed after opening date', async () => {
+  it('renders FeedPage with total count only before Dec 31 and revealed gifts after opening date', async () => {
     vi.spyOn(api, 'getGiftFeed').mockResolvedValueOnce({
-      totalCount: 2,
+      totalCount: 14,
       isOpenedPeriod: false,
       openingAt: '2026-12-31T12:00:00Z',
-      items: [
-        {
-          id: 'f1',
-          giftSlug: 'warmth',
-          giftTitle: 'Тепло',
-          giftAccentColor: '#B82E36',
-          recipientLabel: '@usemikehelp',
-          recipientThreadsUsername: 'usemikehelp',
-          recipientAvatarUrl: null,
-          senderDisplayName: 'Запечатано',
-          isAnonymous: true,
-          message: null,
-          isSealed: true,
-          createdAt: '2026-12-20T10:00:00Z',
-        },
-      ],
+      items: [],
     });
 
     const { unmount } = render(
@@ -348,8 +333,9 @@ describe('Secret Stocking UI screens', () => {
         onNotify={vi.fn()}
       />,
     );
-    expect(await screen.findByText(/Для @usemikehelp/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/Откроется 31 декабря/i).length).toBeGreaterThan(0);
+    expect(await screen.findByText('14')).toBeInTheDocument();
+    expect(screen.getByText(/подарков отправлено всем пользователям/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Для @usemikehelp/i)).not.toBeInTheDocument();
     unmount();
 
     vi.spyOn(api, 'getGiftFeed').mockResolvedValueOnce({

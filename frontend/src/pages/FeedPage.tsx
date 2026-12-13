@@ -92,71 +92,85 @@ export const FeedPage: React.FC<FeedPageProps> = ({
         </button>
       </div>
 
-      {/* Status banner */}
-      <CozyCard className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold ${
-              isOpenedPeriod
-                ? 'bg-[#244A38] text-[#FFFCF6]'
-                : 'bg-[#642B36] text-[#FFF4E4]'
-            }`}
-          >
-            {isOpenedPeriod ? <IconAtelierSpark size={13} /> : <IconAtelierLock size={13} />}
-            {isOpenedPeriod
-              ? `Лента открыта • ${totalCount} ${pluralizeGifts(totalCount)}`
-              : `Собрано ${totalCount} ${pluralizeGifts(totalCount)}`}
-          </span>
-
-          {!isOpenedPeriod && (
-            <span className="text-[11px] font-semibold text-[#7C625D]">
-              {formatUtcDateRu(openingAt)}
-            </span>
-          )}
-        </div>
-
-        <p className="text-xs text-[#7C625D] leading-relaxed">
-          {isOpenedPeriod
-            ? 'Все новогодние поздравления и тёплые слова теперь открыты в общей ленте.'
-            : 'До 31 декабря можно отправить подарок любому пользователю. Тексты всех поздравлений откроются здесь в общую ленту в день праздника.'}
-        </p>
-
-        {!isOpenedPeriod && (
-          <form onSubmit={handleSearch} className="flex gap-2 pt-1">
-            <div className="relative flex-1">
-              <IconAtelierAt
-                size={15}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7C625D]"
-              />
-              <input
-                type="text"
-                value={threadsInput}
-                onChange={(e) => setThreadsInput(e.target.value)}
-                placeholder="@username кому отправить"
-                aria-label="Кому отправить подарок в Threads"
-                className="w-full min-h-[44px] rounded-full bg-[#FFFCF6] border-[1.5px] border-[#D8B498] pl-9 pr-3.5 py-2 text-xs text-[#392B2A] placeholder:text-[#7C625D]/70 focus:outline-none focus:border-[#B82E36]"
-              />
-            </div>
-            <FestiveButton type="submit" className="px-4 py-2 min-h-[44px] text-xs shrink-0">
-              <IconAtelierSearch size={14} />
-              Отправить
-            </FestiveButton>
-          </form>
-        )}
-        {threadsError && (
-          <p className="text-xs font-semibold text-[#B82E36]">{threadsError}</p>
-        )}
-      </CozyCard>
-
-      {!isOpenedPeriod && <CountdownCard openingAt={openingAt} />}
-
       {loading ? (
         <div className="space-y-3">
-          <AtelierSkeleton className="h-24 w-full" />
-          <AtelierSkeleton className="h-24 w-full" />
+          <AtelierSkeleton className="h-44 w-full" />
+          <AtelierSkeleton className="h-28 w-full" />
         </div>
+      ) : !isOpenedPeriod ? (
+        <>
+          {/* Before Dec 31: total count of sent gifts across all users + quick send */}
+          <CozyCard className="text-center space-y-4 py-6">
+            <div className="flex justify-center">
+              <img
+                src="/assets/christmas/decor/gift-box-1.png"
+                alt=""
+                aria-hidden="true"
+                className="w-24 h-24 object-contain drop-shadow-[0_10px_18px_rgba(48,20,25,0.2)]"
+              />
+            </div>
+
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#642B36] px-3.5 py-1 text-[11px] font-extrabold text-[#F5BD58]">
+                <IconAtelierLock size={12} />
+                Откроется {formatUtcDateRu(openingAt)}
+              </span>
+
+              <div className="mt-3 font-editorial font-black text-5xl text-[#B82E36] tabular-nums leading-none">
+                {totalCount}
+              </div>
+              <p className="mt-1 font-editorial font-extrabold text-lg text-[#392B2A]">
+                {pluralizeGifts(totalCount)} отправлено всем пользователям
+              </p>
+              <p className="mt-1.5 text-xs text-[#7C625D] leading-relaxed max-w-xs mx-auto">
+                До 31 декабря можно отправить подарок любому пользователю. В день праздника в общей
+                ленте откроются все подарки для всех!
+              </p>
+            </div>
+
+            <form onSubmit={handleSearch} className="flex gap-2 pt-1 text-left">
+              <div className="relative flex-1">
+                <IconAtelierAt
+                  size={15}
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7C625D]"
+                />
+                <input
+                  type="text"
+                  value={threadsInput}
+                  onChange={(e) => setThreadsInput(e.target.value)}
+                  placeholder="@username кому отправить"
+                  aria-label="Кому отправить подарок в Threads"
+                  className="w-full min-h-[46px] rounded-full bg-[#FFFCF6] border-[1.5px] border-[#D8B498] pl-9 pr-3.5 py-2 text-xs text-[#392B2A] placeholder:text-[#7C625D]/70 focus:outline-none focus:border-[#B82E36]"
+                />
+              </div>
+              <FestiveButton type="submit" className="px-4 py-2 min-h-[46px] text-xs shrink-0">
+                <IconAtelierSearch size={14} />
+                Отправить
+              </FestiveButton>
+            </form>
+            {threadsError && (
+              <p className="text-xs font-semibold text-[#B82E36]">{threadsError}</p>
+            )}
+          </CozyCard>
+
+          <CountdownCard openingAt={openingAt} />
+        </>
       ) : (
-        <GiftFeedList items={items} onSendToThreads={onSendToThreads} />
+        <>
+          <CozyCard className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#244A38] px-3.5 py-1 text-[11px] font-extrabold text-[#FFFCF6]">
+                <IconAtelierSpark size={13} />
+                Лента открыта • {totalCount} {pluralizeGifts(totalCount)}
+              </span>
+            </div>
+            <p className="text-xs text-[#7C625D] leading-relaxed">
+              31 декабря наступило — здесь собраны все новогодние подарки и поздравления участников.
+            </p>
+          </CozyCard>
+
+          <GiftFeedList items={items} onSendToThreads={onSendToThreads} />
+        </>
       )}
     </motion.div>
   );
