@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { APP_NAME, APP_TAGLINE } from '@shared/constants/index.js';
 import {
-  FestiveTopGarland,
   SnowfallOverlay,
   StockingIllustration,
 } from '@/components/illustrations/ChristmasArt';
@@ -40,23 +39,16 @@ export const SplashPage: React.FC<SplashPageProps> = ({
         <div className="absolute inset-0 bg-gradient-to-b from-[#17243A] via-[#17243A]/45 to-transparent" />
       </div>
 
-      <FestiveTopGarland withLights />
       <SnowfallOverlay density="festive" />
 
       <motion.div
-        className="relative z-10 w-full max-w-sm flex flex-col items-center text-center pt-6"
+        className="relative z-10 w-full max-w-sm flex flex-col items-center text-center"
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={atelierSmooth}
       >
-        <img
-          src="/assets/christmas/decor/secret-stocking-logo.png"
-          alt="Secret Stocking"
-          className="w-56 h-auto mb-2 drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)]"
-        />
-
-        <div className="my-1">
-          <StockingIllustration variant="classic" size={190} />
+        <div className="mb-2">
+          <StockingIllustration variant="classic" size={196} />
         </div>
 
         <h1 className="font-editorial font-black text-3xl text-[#FFF4E4] tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]">

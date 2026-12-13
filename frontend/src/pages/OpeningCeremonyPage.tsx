@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import type { GiftItem, Stocking } from '@shared/types/index.js';
 import {
   CartoonGiftBoxIllustration,
-  FestiveTopGarland,
   SnowfallOverlay,
   StockingIllustration,
 } from '@/components/illustrations/ChristmasArt';
@@ -107,7 +106,6 @@ export const OpeningCeremonyPage: React.FC<OpeningCeremonyPageProps> = ({
         </div>
       )}
 
-      <FestiveTopGarland withLights={phase === 'reveal'} />
       <SnowfallOverlay density="festive" />
 
       <div className="relative z-10 flex items-center justify-between pt-3">

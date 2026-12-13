@@ -71,7 +71,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* Header with avatar and status pill */}
       <motion.header
         variants={atelierItemVariants}
-        className="flex items-center justify-between gap-3 pt-4"
+        className="flex items-center justify-between gap-3 pt-2"
       >
         <div className="flex items-center gap-3 min-w-0">
           <div className="h-11 w-11 shrink-0 rounded-full overflow-hidden border-2 border-[#D19E6E] bg-[#FFFCF6] shadow-xs">
@@ -107,7 +107,46 @@ export const HomePage: React.FC<HomePageProps> = ({
         </span>
       </motion.header>
 
-      {/* Scenic Hero Stocking Stage */}
+      {/* 1. Recipient Search immediately at the top */}
+      {onSendToThreads && (
+        <motion.section variants={atelierItemVariants}>
+          <CozyCard className="space-y-2.5 p-4">
+            <div className="flex items-center gap-2 text-[#392B2A]">
+              <IconAtelierAt size={17} className="text-[#B82E36]" />
+              <h2 className="font-editorial font-extrabold text-lg leading-none">
+                Кому отправить подарок?
+              </h2>
+            </div>
+            <p className="text-xs text-[#7C625D] leading-relaxed">
+              Введи @username из Threads — мы найдём профиль и сохраним подарок в его носке.
+            </p>
+            <form onSubmit={handleThreadsSearch} className="flex gap-2">
+              <input
+                type="text"
+                value={threadsInput}
+                onChange={(e) => setThreadsInput(e.target.value)}
+                placeholder="@username"
+                aria-label="Username в Threads"
+                className="flex-1 min-h-[46px] rounded-full bg-[#FFFCF6] border-[1.5px] border-[#D8B498] px-4 py-2.5 text-sm text-[#392B2A] placeholder:text-[#7C625D]/70 focus:outline-none focus:border-[#B82E36]"
+              />
+              <FestiveButton type="submit" className="px-5 min-h-[46px] shrink-0">
+                <IconAtelierSearch size={16} />
+                Найти
+              </FestiveButton>
+            </form>
+            {threadsError && (
+              <p className="text-xs font-semibold text-[#B82E36]">{threadsError}</p>
+            )}
+          </CozyCard>
+        </motion.section>
+      )}
+
+      {/* 2. Countdown Plinth right under search */}
+      <motion.section variants={atelierItemVariants}>
+        <CountdownCard openingAt={appSettings.openingAt} />
+      </motion.section>
+
+      {/* 3. Scenic Hero Stocking Stage */}
       <motion.section variants={atelierItemVariants}>
         <CozyCard className="relative overflow-hidden text-center pt-5 pb-6">
           <AtelierHeroComposition
@@ -163,46 +202,6 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </CozyCard>
       </motion.section>
-
-      {/* Countdown Plinth */}
-      <motion.section variants={atelierItemVariants}>
-        <CountdownCard openingAt={appSettings.openingAt} />
-      </motion.section>
-
-      {/* Threads Concierge Search */}
-      {onSendToThreads && (
-        <motion.section variants={atelierItemVariants}>
-          <CozyCard className="space-y-3">
-            <div className="flex items-center gap-2 text-[#392B2A]">
-              <IconAtelierAt size={17} className="text-[#B82E36]" />
-              <h2 className="font-editorial font-extrabold text-lg leading-none">
-                Подарить человеку из Threads
-              </h2>
-            </div>
-            <p className="text-xs text-[#7C625D] leading-relaxed">
-              Введи @username любого пользователя Threads — мы найдём профиль и сохраним подарок
-              в его персональном носке.
-            </p>
-            <form onSubmit={handleThreadsSearch} className="flex gap-2">
-              <input
-                type="text"
-                value={threadsInput}
-                onChange={(e) => setThreadsInput(e.target.value)}
-                placeholder="@username"
-                aria-label="Username в Threads"
-                className="flex-1 min-h-[48px] rounded-full bg-[#FFFCF6] border-[1.5px] border-[#D8B498] px-4 py-3 text-sm text-[#392B2A] placeholder:text-[#7C625D]/70 focus:outline-none focus:border-[#B82E36]"
-              />
-              <FestiveButton type="submit" className="px-5 shrink-0">
-                <IconAtelierSearch size={16} />
-                Найти
-              </FestiveButton>
-            </form>
-            {threadsError && (
-              <p className="text-xs font-semibold text-[#B82E36]">{threadsError}</p>
-            )}
-          </CozyCard>
-        </motion.section>
-      )}
 
       <motion.section variants={atelierItemVariants}>
         <AtelierDivider label="Уютный секрет" />

@@ -17,43 +17,6 @@ const VARIANT_HERO_ART: Record<Stocking['themeVariant'], string> = {
   starlight: '/assets/christmas/gifts/winter-lantern.png',
 };
 
-export const FestiveTopGarland: React.FC<{ withLights?: boolean }> = ({ withLights = false }) => (
-  <div
-    className="pointer-events-none fixed top-0 inset-x-0 z-20 overflow-hidden select-none"
-    aria-hidden="true"
-  >
-    <div className="relative mx-auto max-w-md h-16">
-      <img
-        src="/assets/christmas/decor/pine-branch.png"
-        alt=""
-        className="absolute -top-3 -left-5 w-28 h-auto -rotate-12 opacity-95 drop-shadow-[0_4px_10px_rgba(23,36,58,0.28)]"
-      />
-      <img
-        src="/assets/christmas/decor/holly-sprig.png"
-        alt=""
-        className="absolute top-1 left-12 w-14 h-auto rotate-12 opacity-95 drop-shadow-[0_3px_6px_rgba(23,36,58,0.22)]"
-      />
-      <img
-        src="/assets/christmas/decor/pine-branch.png"
-        alt=""
-        className="absolute -top-3 -right-5 w-28 h-auto scale-x-[-1] rotate-12 opacity-95 drop-shadow-[0_4px_10px_rgba(23,36,58,0.28)]"
-      />
-      <img
-        src="/assets/christmas/decor/holly-sprig.png"
-        alt=""
-        className="absolute top-1 right-12 w-14 h-auto scale-x-[-1] -rotate-12 opacity-95 drop-shadow-[0_3px_6px_rgba(23,36,58,0.22)]"
-      />
-      {withLights && (
-        <img
-          src="/assets/christmas/decor/fairy-lights.png"
-          alt=""
-          className="absolute -top-1 left-1/2 -translate-x-1/2 w-44 h-auto opacity-95 drop-shadow-[0_4px_10px_rgba(245,189,88,0.45)]"
-        />
-      )}
-    </div>
-  </div>
-);
-
 interface AtelierHeroCompositionProps {
   variant?: Stocking['themeVariant'];
   giftCount?: number;
@@ -75,7 +38,7 @@ export const AtelierHeroComposition: React.FC<AtelierHeroCompositionProps> = ({
       transition={atelierSpring}
     >
       {/* Scenic snowy village backdrop fading smoothly into cream card */}
-      <div className="relative w-full h-40 -mt-5 -mx-5 overflow-hidden rounded-t-[20px]">
+      <div className="relative w-full h-36 -mt-5 -mx-5 overflow-hidden rounded-t-[20px]">
         <img
           src={scenicBg}
           alt=""
@@ -86,21 +49,15 @@ export const AtelierHeroComposition: React.FC<AtelierHeroCompositionProps> = ({
           className="absolute inset-0 bg-gradient-to-b from-[#17243A]/15 via-transparent to-[#FFFCF6]"
           aria-hidden="true"
         />
-        <img
-          src="/assets/christmas/decor/fairy-lights.png"
-          alt=""
-          aria-hidden="true"
-          className="absolute -top-1 left-1/2 -translate-x-1/2 w-44 h-auto opacity-95 drop-shadow-[0_3px_8px_rgba(245,189,88,0.55)]"
-        />
       </div>
 
       {/* Hero Stocking / Mascot emerging from the snowy village */}
-      <div className="-mt-28 relative z-10">
+      <div className="-mt-24 relative z-10">
         <StockingIllustration
           variant={variant}
           giftCount={giftCount}
           isOpen={isOpen}
-          size={212}
+          size={188}
         />
       </div>
     </motion.div>

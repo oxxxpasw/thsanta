@@ -9,10 +9,7 @@ import type {
   Stocking,
   UserProfile,
 } from '@shared/types/index.js';
-import {
-  FestiveTopGarland,
-  SnowfallOverlay,
-} from '@/components/illustrations/ChristmasArt';
+import { SnowfallOverlay } from '@/components/illustrations/ChristmasArt';
 import { BottomNav } from '@/components/ui/BottomNav';
 import { ShareSheet } from '@/components/ui/ShareSheet';
 import { ToastBanner } from '@/components/ui/UiPrimitives';
@@ -243,7 +240,6 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip atelier-canvas text-[#392B2A]">
         <SnowfallOverlay density="light" />
-        {screen !== 'opening' && screen !== 'admin' && <FestiveTopGarland />}
         <ToastBanner message={toast?.message ?? null} tone={toast?.tone} />
 
         <main className="relative z-10 mx-auto max-w-md px-4 safe-area-top">
