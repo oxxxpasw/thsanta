@@ -107,25 +107,25 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
 
   return (
     <motion.div
-      className="space-y-4 pb-28"
+      className="space-y-4 pb-28 pt-4"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={atelierSmooth}
     >
-      <div className="flex items-center gap-3 pt-2">
+      <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={onBack}
           aria-label="Назад в профиль"
-          className="h-10 w-10 rounded-full bg-[#F5EBDD] border border-[#D9BC91]/55 flex items-center justify-center text-[#672D3D] cursor-pointer"
+          className="h-10 w-10 rounded-full bg-[#FFFCF6] border-[1.5px] border-[#D8B498] flex items-center justify-center text-[#642B36] cursor-pointer"
         >
           <IconAtelierBack size={18} />
         </button>
         <div>
-          <span className="text-[11px] font-bold tracking-wide text-[#9A8085]">
+          <span className="text-[11px] font-bold tracking-wide text-[#7C625D]">
             Параметры профиля
           </span>
-          <h1 className="font-editorial font-extrabold text-3xl text-[#5B3741] leading-none mt-0.5">
+          <h1 className="font-editorial font-black text-3xl text-[#392B2A] leading-none mt-0.5">
             Настройки
           </h1>
         </div>
@@ -136,7 +136,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         <form onSubmit={handleSaveName} className="space-y-3">
           <label
             htmlFor="display-name-input"
-            className="font-editorial font-semibold text-xl text-[#672D3D] block"
+            className="font-editorial font-extrabold text-xl text-[#392B2A] block"
           >
             Отображаемое имя
           </label>
@@ -147,12 +147,12 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               maxLength={DEFAULT_LIMITS.maxDisplayNameLength}
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="flex-1 min-h-[46px] rounded-2xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-3.5 py-2.5 text-sm text-[#302B2A] focus:outline-none focus:border-[#672D3D]"
+              className="flex-1 min-h-[46px] rounded-full bg-[#FFFCF6] border-[1.5px] border-[#D8B498] px-4 py-2.5 text-sm text-[#392B2A] focus:outline-none focus:border-[#B82E36]"
             />
             <FestiveButton
               type="submit"
               loading={saving}
-              className="px-4 py-2.5 min-h-[46px] text-xs"
+              className="px-5 py-2.5 min-h-[46px] text-xs"
             >
               Сохранить
             </FestiveButton>
@@ -162,7 +162,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
 
       {/* Stocking & Notifications */}
       <CozyCard className="space-y-3">
-        <h2 className="font-editorial font-semibold text-xl text-[#672D3D]">
+        <h2 className="font-editorial font-extrabold text-xl text-[#392B2A]">
           Приём и уведомления
         </h2>
         <ToggleRow
@@ -202,36 +202,36 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         <button
           type="button"
           onClick={() => setDocModal('privacy')}
-          className="w-full flex items-center gap-3 rounded-2xl p-3 hover:bg-[#FFF9F3] text-left cursor-pointer"
+          className="w-full flex items-center gap-3 rounded-2xl p-3 hover:bg-[#FFFCF6] text-left cursor-pointer"
         >
-          <IconAtelierShield size={18} className="text-[#304B3D]" />
-          <span className="text-xs font-semibold text-[#302B2A]">
+          <IconAtelierShield size={18} className="text-[#244A38]" />
+          <span className="text-xs font-bold text-[#392B2A]">
             Политика конфиденциальности
           </span>
         </button>
         <button
           type="button"
           onClick={() => setDocModal('terms')}
-          className="w-full flex items-center gap-3 rounded-2xl p-3 hover:bg-[#FFF9F3] text-left cursor-pointer"
+          className="w-full flex items-center gap-3 rounded-2xl p-3 hover:bg-[#FFFCF6] text-left cursor-pointer"
         >
-          <IconAtelierCard size={18} className="text-[#672D3D]" />
-          <span className="text-xs font-semibold text-[#302B2A]">
+          <IconAtelierCard size={18} className="text-[#642B36]" />
+          <span className="text-xs font-bold text-[#392B2A]">
             Пользовательское соглашение
           </span>
         </button>
         <button
           type="button"
           onClick={() => setDocModal('support')}
-          className="w-full flex items-center gap-3 rounded-2xl p-3 hover:bg-[#FFF9F3] text-left cursor-pointer"
+          className="w-full flex items-center gap-3 rounded-2xl p-3 hover:bg-[#FFFCF6] text-left cursor-pointer"
         >
-          <IconAtelierSpark size={18} className="text-[#A64150]" />
-          <span className="text-xs font-semibold text-[#302B2A]">Поддержка</span>
+          <IconAtelierSpark size={18} className="text-[#B82E36]" />
+          <span className="text-xs font-bold text-[#392B2A]">Поддержка</span>
         </button>
       </CozyCard>
 
       {/* Delete account */}
-      <CozyCard className="border-[#672D3D]/30 space-y-3">
-        <h2 className="font-editorial font-semibold text-xl text-[#672D3D]">
+      <CozyCard className="border-[#B82E36]/35 space-y-3">
+        <h2 className="font-editorial font-extrabold text-xl text-[#392B2A]">
           Удаление аккаунта
         </h2>
         {!confirmDelete ? (
@@ -239,14 +239,14 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             variant="outline"
             fullWidth
             onClick={() => setConfirmDelete(true)}
-            className="text-[#672D3D] border-[#672D3D]/35"
+            className="text-[#B82E36] border-[#B82E36]/40"
           >
             <IconAtelierTrash size={16} />
             Удалить аккаунт и носок
           </FestiveButton>
         ) : (
           <div className="space-y-2.5">
-            <p className="text-xs text-[#9B8C83] leading-relaxed">
+            <p className="text-xs text-[#7C625D] leading-relaxed">
               Это действие необратимо: ваш профиль, персональная ссылка и полученные подарки будут
               удалены.
             </p>
@@ -264,21 +264,21 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
 
       {docModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#302B2A]/45 backdrop-blur-xs p-5"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#17243A]/55 backdrop-blur-xs p-5"
           onClick={() => setDocModal(null)}
         >
           <div
-            className="w-full max-w-sm rounded-[28px] bg-[#FFF9F3] border border-[#D9BC91]/70 p-6 space-y-4 shadow-2xl"
+            className="w-full max-w-sm rounded-[22px] bg-[#FFF4E4] border-[1.5px] border-[#D8B498] p-6 space-y-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-editorial font-semibold text-2xl text-[#672D3D]">
+            <h3 className="font-editorial font-black text-2xl text-[#392B2A]">
               {docModal === 'privacy'
                 ? 'Политика конфиденциальности'
                 : docModal === 'terms'
                   ? 'Пользовательское соглашение'
                   : 'Поддержка Secret Stocking'}
             </h3>
-            <p className="text-xs text-[#302B2A]/85 leading-relaxed">
+            <p className="text-xs text-[#392B2A]/85 leading-relaxed">
               {docModal === 'privacy' &&
                 'Secret Stocking хранит только минимальные данные профиля Telegram (ID, имя, username, аватар), настройки уведомлений и ваши подарки. Анонимные отправители никогда не раскрываются получателям в API и интерфейсе.'}
               {docModal === 'terms' &&

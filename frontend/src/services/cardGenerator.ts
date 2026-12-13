@@ -3,14 +3,14 @@ import { APP_NAME, APP_TAGLINE, CARD_DIMENSIONS } from '@shared/constants/index.
 import type { CardFormat, CardTemplate } from '@shared/types/index.js';
 
 const ATELIER_CARD_COLORS = {
-  porcelain: '#FFF7EF',
-  warmIvory: '#FFF0DF',
-  champagne: '#F4D5AD',
-  deepBurgundy: '#D95B69',
-  cherry: '#E57481',
-  forest: '#6BA383',
-  graphite: '#4D3B3F',
-  muted: '#9A8085',
+  porcelain: '#FFF4E4',
+  warmIvory: '#FFFCF6',
+  champagne: '#F5BD58',
+  deepBurgundy: '#642B36',
+  cherry: '#B82E36',
+  forest: '#244A38',
+  graphite: '#392B2A',
+  muted: '#7C625D',
 } as const;
 
 export interface RenderCardInput {

@@ -9,7 +9,10 @@ import type {
   Stocking,
   UserProfile,
 } from '@shared/types/index.js';
-import { SnowfallOverlay } from '@/components/illustrations/ChristmasArt';
+import {
+  FestiveTopGarland,
+  SnowfallOverlay,
+} from '@/components/illustrations/ChristmasArt';
 import { BottomNav } from '@/components/ui/BottomNav';
 import { ShareSheet } from '@/components/ui/ShareSheet';
 import { ToastBanner } from '@/components/ui/UiPrimitives';
@@ -219,14 +222,14 @@ export function App() {
     return (
       <MotionConfig reducedMotion="user">
         <div className="min-h-screen atelier-canvas flex items-center justify-center p-6 text-center">
-          <div className="max-w-sm atelier-surface rounded-[28px] p-6 space-y-2.5">
-            <span className="text-[11px] font-bold tracking-wide text-[#9A8085]">
+          <div className="max-w-sm atelier-surface rounded-[22px] p-6 space-y-2.5">
+            <span className="text-[11px] font-bold tracking-wide text-[#7C625D]">
               Новогоднее обновление
             </span>
-            <h1 className="font-editorial font-extrabold text-2xl text-[#5B3741]">
+            <h1 className="font-editorial font-extrabold text-2xl text-[#392B2A]">
               Плановое обновление
             </h1>
-            <p className="text-xs text-[#9A8085] leading-relaxed">
+            <p className="text-xs text-[#7C625D] leading-relaxed">
               Приложение ненадолго закрыто на техническое обслуживание. Пожалуйста, загляните
               через несколько минут.
             </p>
@@ -238,8 +241,9 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip atelier-canvas text-[#4D3B3F]">
+      <div className="relative min-h-screen overflow-x-clip atelier-canvas text-[#392B2A]">
         <SnowfallOverlay density="light" />
+        {screen !== 'opening' && screen !== 'admin' && <FestiveTopGarland />}
         <ToastBanner message={toast?.message ?? null} tone={toast?.tone} />
 
         <main className="relative z-10 mx-auto max-w-md px-4 safe-area-top">

@@ -1,27 +1,29 @@
 import type { Transition, Variants } from 'framer-motion';
 
 export const ATELIER_COLORS = {
-  porcelain: '#FFF7EF',
-  warmIvory: '#FDF1E6',
-  champagne: '#F4D5AD',
-  deepBurgundy: '#D95B69',
-  cherry: '#E57481',
-  forest: '#6BA383',
-  graphite: '#4D3B3F',
-  muted: '#9A8085',
+  porcelain: '#FFF4E4',
+  warmIvory: '#FFFCF6',
+  champagne: '#F5BD58',
+  deepBurgundy: '#642B36',
+  cherry: '#B82E36',
+  forest: '#244A38',
+  pine: '#36704B',
+  midnight: '#17243A',
+  graphite: '#392B2A',
+  muted: '#7C625D',
 } as const;
 
 export const ATELIER_SPACING = {
-  pageX: 'px-5',
-  sectionGap: 'space-y-5',
+  pageX: 'px-4',
+  sectionGap: 'space-y-4',
   cardPad: 'p-5',
   compactCardPad: 'p-4',
 } as const;
 
 export const ATELIER_RADII = {
-  card: 'rounded-[28px]',
-  panel: 'rounded-[22px]',
-  button: 'rounded-2xl',
+  card: 'rounded-[22px]',
+  panel: 'rounded-[18px]',
+  button: 'rounded-full',
   pill: 'rounded-full',
 } as const;
 
@@ -35,7 +37,7 @@ export const atelierSpring: Transition = {
 };
 
 export const atelierSmooth: Transition = {
-  duration: 0.36,
+  duration: 0.34,
   ease: ATELIER_EASE,
 };
 
@@ -44,7 +46,7 @@ export const atelierPageVariants: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.35, ease: ATELIER_EASE },
+    transition: { duration: 0.34, ease: ATELIER_EASE },
   },
   exit: {
     opacity: 0,
@@ -69,6 +71,6 @@ export const atelierItemVariants: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.32, ease: ATELIER_EASE },
+    transition: { duration: 0.3, ease: ATELIER_EASE },
   },
 };

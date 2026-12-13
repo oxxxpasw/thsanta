@@ -18,46 +18,43 @@ export const GiftBoutiqueCatalog: React.FC<GiftBoutiqueCatalogProps> = ({
   onSelect,
 }) => {
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid grid-cols-3 gap-2.5">
       {catalog.map((gift) => {
         const isSelected = selectedGift?.id === gift.id;
         return (
           <motion.button
             key={gift.id}
             type="button"
-            whileTap={{ scale: 0.97 }}
+            whileTap={{ scale: 0.96 }}
             transition={atelierSpring}
             onClick={() => {
               triggerHaptic('light');
               onSelect(gift);
             }}
-            className={`relative flex flex-col items-center p-4 rounded-[24px] border-[1.5px] text-center transition-all cursor-pointer min-h-[156px] ${
+            className={`relative flex flex-col items-center justify-between p-2.5 rounded-[20px] border-[1.5px] text-center transition-all cursor-pointer min-h-[126px] ${
               isSelected
-                ? 'bg-[#FFFDF9] border-[#E66A77] ring-2 ring-[#E66A77]/20 shadow-[var(--shadow-atelier)]'
-                : 'bg-[#FFFDF9]/90 border-[#F0D4C2] hover:border-[#E66A77]/60'
+                ? 'bg-[#FFFCF6] border-[#B82E36] ring-2 ring-[#B82E36]/25 shadow-[0_8px_18px_rgba(184,46,54,0.18)]'
+                : 'bg-[#FFFCF6]/90 border-[#D8B498]/70 hover:border-[#B82E36]/55'
             }`}
           >
             {isSelected && (
-              <span className="absolute top-3 right-3 h-5 w-5 rounded-full bg-[#E66A77] text-[#FFFDFB] flex items-center justify-center">
-                <IconAtelierCheck size={12} strokeWidth={2.2} />
+              <span className="absolute top-2 right-2 h-4.5 w-4.5 rounded-full bg-[#B82E36] text-[#FFFCF6] flex items-center justify-center shadow-xs">
+                <IconAtelierCheck size={10} strokeWidth={2.5} />
               </span>
             )}
 
-            <GiftIllustration
-              slug={gift.slug}
-              accentColor={gift.accentColor}
-              illustrationUrl={gift.illustrationUrl}
-              size={64}
-            />
+            <div className="mt-1">
+              <GiftIllustration
+                slug={gift.slug}
+                accentColor={gift.accentColor}
+                illustrationUrl={gift.illustrationUrl}
+                size={60}
+              />
+            </div>
 
-            <span className="mt-2.5 font-editorial font-bold text-base text-[#5B3741] leading-tight">
+            <span className="mt-1.5 font-editorial font-extrabold text-xs text-[#392B2A] leading-tight line-clamp-2">
               {gift.title}
             </span>
-            {gift.description && (
-              <span className="mt-1 text-[11px] text-[#9A8085] leading-snug line-clamp-2">
-                {gift.description}
-              </span>
-            )}
           </motion.button>
         );
       })}

@@ -35,10 +35,10 @@ const STOCKING_VARIANTS: Array<{
   label: string;
   swatch: string;
 }> = [
-  { id: 'classic', label: 'Клубничный носок', swatch: '#E66A77' },
-  { id: 'deer', label: 'Тёплый оленёнок', swatch: '#E8A87C' },
-  { id: 'snowman', label: 'Мятный снеговик', swatch: '#7DB896' },
-  { id: 'starlight', label: 'Нежная звёздочка', swatch: '#C97A8F' },
+  { id: 'classic', label: 'Алый носок', swatch: '#B82E36' },
+  { id: 'deer', label: 'Милый оленёнок', swatch: '#D1824B' },
+  { id: 'snowman', label: 'Снежный шар', swatch: '#36704B' },
+  { id: 'starlight', label: 'Зимний фонарь', swatch: '#642B36' },
 ];
 
 export const ProfilePage: React.FC<ProfilePageProps> = ({
@@ -152,17 +152,17 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
 
   return (
     <motion.div
-      className="space-y-4 pb-28"
+      className="space-y-4 pb-28 pt-4"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={atelierSmooth}
     >
-      <div className="flex items-center justify-between pt-2">
+      <div className="flex items-center justify-between">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9B8C83]">
+          <span className="text-[11px] font-bold tracking-wide text-[#7C625D]">
             Персональный кабинет
           </span>
-          <h1 className="font-editorial font-semibold text-3xl text-[#672D3D] mt-0.5">
+          <h1 className="font-editorial font-black text-3xl text-[#392B2A] mt-0.5">
             Профиль
           </h1>
         </div>
@@ -170,7 +170,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
           type="button"
           onClick={onOpenSettings}
           aria-label="Открыть настройки"
-          className="h-11 w-11 rounded-2xl bg-[#F5EBDD] border border-[#D9BC91]/55 flex items-center justify-center text-[#672D3D] cursor-pointer"
+          className="h-11 w-11 rounded-full bg-[#FFFCF6] border-[1.5px] border-[#D8B498] flex items-center justify-center text-[#642B36] cursor-pointer shadow-xs"
         >
           <IconAtelierSettings size={19} />
         </button>
@@ -182,21 +182,25 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
           <img
             src={user.avatarUrl}
             alt={user.displayName}
-            className="h-16 w-16 rounded-full object-cover border-2 border-[#D9BC91]"
+            className="h-16 w-16 rounded-full object-cover border-2 border-[#D19E6E]"
           />
         ) : (
-          <div className="h-16 w-16 rounded-full bg-[#FFF9F3] border border-[#D9BC91]/70 flex items-center justify-center text-[#672D3D]">
-            <IconAtelierUser size={26} />
+          <div className="h-16 w-16 rounded-full bg-[#FFF4E4] border-2 border-[#D19E6E] flex items-center justify-center text-[#642B36] overflow-hidden">
+            <img
+              src="/assets/christmas/hero/reindeer-mascot.png"
+              alt=""
+              className="h-full w-full object-cover"
+            />
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <h2 className="font-editorial font-semibold text-2xl text-[#672D3D] truncate">
+          <h2 className="font-editorial font-black text-2xl text-[#392B2A] truncate">
             {user.displayName}
           </h2>
           {user.username && (
-            <p className="text-xs font-medium text-[#9B8C83]">@{user.username}</p>
+            <p className="text-xs font-semibold text-[#7C625D]">@{user.username}</p>
           )}
-          <span className="mt-1.5 inline-flex items-center rounded-full bg-[#304B3D]/10 border border-[#304B3D]/20 px-3 py-0.5 text-[11px] font-semibold text-[#304B3D]">
+          <span className="mt-1.5 inline-flex items-center rounded-full bg-[#244A38] px-3 py-0.5 text-[11px] font-bold text-[#FFFCF6]">
             {stocking.giftCount} {pluralizeGifts(stocking.giftCount)}
           </span>
         </div>
@@ -205,7 +209,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
       {/* Personal Link & Token Rotation */}
       <CozyCard className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="font-editorial font-semibold text-xl text-[#672D3D]">
+          <h3 className="font-editorial font-extrabold text-xl text-[#392B2A]">
             Персональная ссылка
           </h3>
           <button
@@ -214,13 +218,13 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
               void navigator.clipboard?.writeText(stocking.shareUrl);
               onNotify('Ссылка скопирована', 'success');
             }}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#672D3D] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B82E36] cursor-pointer"
           >
             <IconAtelierCopy size={14} />
             Копировать
           </button>
         </div>
-        <div className="rounded-2xl bg-[#FFF9F3] p-3.5 text-xs font-medium text-[#302B2A] break-all border border-[#D9BC91]/45">
+        <div className="rounded-[16px] bg-[#FFFCF6] p-3.5 text-xs font-semibold text-[#392B2A] break-all border border-[#D8B498]">
           {stocking.shareUrl}
         </div>
 
@@ -235,8 +239,8 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
             Заменить ссылку на новую
           </FestiveButton>
         ) : (
-          <div className="rounded-2xl bg-[#F5EBDD]/80 p-3.5 space-y-2.5 border border-[#672D3D]/25">
-            <p className="text-xs text-[#672D3D] font-medium">
+          <div className="rounded-[18px] bg-[#FFFCF6] p-3.5 space-y-2.5 border border-[#B82E36]/35">
+            <p className="text-xs text-[#392B2A] font-semibold">
               Старая ссылка перестанет работать сразу после замены. Продолжить?
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -262,11 +266,11 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
 
       {/* Threads linking & claiming */}
       <CozyCard className="space-y-3">
-        <div className="flex items-center gap-2 text-[#672D3D]">
-          <IconAtelierAt size={17} />
-          <h3 className="font-editorial font-semibold text-xl">Мой профиль Threads</h3>
+        <div className="flex items-center gap-2 text-[#392B2A]">
+          <IconAtelierAt size={17} className="text-[#B82E36]" />
+          <h3 className="font-editorial font-extrabold text-xl">Мой профиль Threads</h3>
         </div>
-        <p className="text-xs text-[#9B8C83] leading-relaxed">
+        <p className="text-xs text-[#7C625D] leading-relaxed">
           Укажи свой @username в Threads — все подарки, отправленные тебе по нему, автоматически
           перенесутся в твой носок.
         </p>
@@ -276,12 +280,12 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
             value={threadsInput}
             onChange={(e) => setThreadsInput(e.target.value)}
             placeholder="@username"
-            className="flex-1 min-h-[46px] rounded-2xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-3.5 py-2.5 text-xs text-[#302B2A]"
+            className="flex-1 min-h-[46px] rounded-full bg-[#FFFCF6] border-[1.5px] border-[#D8B498] px-4 py-2.5 text-xs text-[#392B2A]"
           />
           <FestiveButton
             type="submit"
             loading={claimingThreads}
-            className="px-4 py-2.5 min-h-[46px] text-xs"
+            className="px-5 py-2.5 min-h-[46px] text-xs"
           >
             Привязать
           </FestiveButton>
@@ -292,14 +296,14 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
       <CozyCard className="space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9B8C83]">
-              Фактура бархата
+            <span className="text-[11px] font-bold tracking-wide text-[#7C625D]">
+              Иллюстрация на главной
             </span>
-            <h3 className="font-editorial font-semibold text-xl text-[#672D3D]">
+            <h3 className="font-editorial font-extrabold text-xl text-[#392B2A]">
               Исполнение носка
             </h3>
           </div>
-          <StockingIllustration variant={stocking.themeVariant} size={64} sway={false} />
+          <StockingIllustration variant={stocking.themeVariant} size={72} sway={false} />
         </div>
         <div className="grid grid-cols-2 gap-2">
           {STOCKING_VARIANTS.map((v) => {
@@ -310,14 +314,14 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                 type="button"
                 disabled={saving}
                 onClick={() => void handleChangeVariant(v.id)}
-                className={`flex items-center gap-2.5 rounded-2xl py-2.5 px-3 min-h-[46px] text-xs font-ui font-semibold border transition-all cursor-pointer ${
+                className={`flex items-center gap-2.5 rounded-full py-2.5 px-3.5 min-h-[46px] text-xs font-ui font-bold border-[1.5px] transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#672D3D] text-[#FFF9F3] border-[#672D3D]'
-                    : 'bg-[#FFF9F3] text-[#302B2A] border-[#D9BC91]/50'
+                    ? 'bg-[#642B36] text-[#FFF4E4] border-[#642B36] shadow-xs'
+                    : 'bg-[#FFFCF6] text-[#392B2A] border-[#D8B498]'
                 }`}
               >
                 <span
-                  className="h-3.5 w-3.5 rounded-full border border-[#D9BC91] shrink-0"
+                  className="h-3.5 w-3.5 rounded-full border border-[#FFFCF6] shrink-0"
                   style={{ backgroundColor: v.swatch }}
                 />
                 <span className="truncate">{v.label}</span>
@@ -329,7 +333,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
 
       {/* Privacy & Quick Notifications */}
       <CozyCard className="space-y-3">
-        <h3 className="font-editorial font-semibold text-xl text-[#672D3D]">
+        <h3 className="font-editorial font-extrabold text-xl text-[#392B2A]">
           Приватность и уведомления
         </h3>
         <ToggleRow
@@ -369,7 +373,7 @@ export const ToggleRow: React.FC<{
   onChange: () => void;
 }> = ({ label, checked, disabled, onChange }) => (
   <label className="flex items-center justify-between gap-3 cursor-pointer py-1.5 min-h-[40px]">
-    <span className="text-xs font-medium text-[#302B2A]">{label}</span>
+    <span className="text-xs font-semibold text-[#392B2A]">{label}</span>
     <button
       type="button"
       role="switch"
@@ -377,11 +381,11 @@ export const ToggleRow: React.FC<{
       disabled={disabled}
       onClick={onChange}
       className={`relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors cursor-pointer ${
-        checked ? 'bg-[#304B3D]' : 'bg-[#D9BC91]/60'
+        checked ? 'bg-[#244A38]' : 'bg-[#D8B498]'
       }`}
     >
       <span
-        className={`inline-block h-5 w-5 transform rounded-full bg-[#FFF9F3] shadow transition-transform mt-0.5 ${
+        className={`inline-block h-5 w-5 transform rounded-full bg-[#FFFCF6] shadow transition-transform mt-0.5 ${
           checked ? 'translate-x-5.5' : 'translate-x-0.5'
         }`}
       />

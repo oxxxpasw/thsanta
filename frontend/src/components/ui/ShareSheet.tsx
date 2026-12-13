@@ -38,7 +38,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
     void QRCode.toDataURL(shareUrl, {
       width: 240,
       margin: 2,
-      color: { dark: '#672D3D', light: '#FFF9F3' },
+      color: { dark: '#642B36', light: '#FFFCF6' },
     }).then((url) => {
       if (active) setQrDataUrl(url);
     });
@@ -73,7 +73,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#302B2A]/45 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#17243A]/55 backdrop-blur-xs"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -81,7 +81,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
           onClick={onClose}
         >
           <motion.div
-            className="w-full max-w-md rounded-t-[32px] bg-[#FFF9F3] p-6 pb-8 shadow-2xl border-t border-[#D9BC91]/55"
+            className="w-full max-w-md rounded-t-[28px] bg-[#FFF4E4] p-6 pb-8 shadow-2xl border-t-2 border-[#D8B498]"
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
@@ -90,10 +90,10 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
           >
             <div className="flex items-start justify-between mb-5">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9B8C83]">
+                <span className="text-[11px] font-bold tracking-wide text-[#7C625D]">
                   Персональное приглашение
                 </span>
-                <h3 className="font-editorial font-semibold text-2xl text-[#672D3D] mt-0.5">
+                <h3 className="font-editorial font-extrabold text-2xl text-[#392B2A] mt-0.5">
                   Поделиться носком
                 </h3>
               </div>
@@ -101,7 +101,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Закрыть"
-                className="h-10 w-10 rounded-full bg-[#F5EBDD] border border-[#D9BC91]/50 flex items-center justify-center text-[#672D3D] cursor-pointer"
+                className="h-10 w-10 rounded-full bg-[#FFFCF6] border border-[#D8B498] flex items-center justify-center text-[#642B36] cursor-pointer"
               >
                 <IconAtelierClose size={18} />
               </button>
@@ -109,14 +109,14 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
 
             {qrDataUrl && (
               <div className="flex flex-col items-center mb-5">
-                <div className="p-3.5 rounded-[22px] bg-[#FFF9F3] border border-[#D9BC91]/60 shadow-[var(--shadow-plinth)]">
+                <div className="p-3 rounded-[22px] bg-[#FFFCF6] border-[1.5px] border-[#D8B498] shadow-[var(--ss-shadow-card)]">
                   <img
                     src={qrDataUrl}
                     alt="QR-код персонального носка"
-                    className="w-36 h-36 rounded-lg"
+                    className="w-36 h-36 rounded-xl"
                   />
                 </div>
-                <span className="mt-2.5 text-[11px] font-medium text-[#9B8C83] break-all text-center px-3">
+                <span className="mt-2.5 text-[11px] font-semibold text-[#7C625D] break-all text-center px-3">
                   {shareUrl}
                 </span>
               </div>
@@ -144,7 +144,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
               >
                 {copiedMode === 'link' ? (
                   <>
-                    <IconAtelierCheck size={17} className="text-[#304B3D]" />
+                    <IconAtelierCheck size={17} className="text-[#244A38]" />
                     Ссылка скопирована
                   </>
                 ) : (
@@ -162,7 +162,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
               >
                 {copiedMode === 'threads' ? (
                   <>
-                    <IconAtelierCheck size={17} className="text-[#304B3D]" />
+                    <IconAtelierCheck size={17} className="text-[#244A38]" />
                     Текст для Threads скопирован
                   </>
                 ) : (

@@ -114,26 +114,26 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
 
   return (
     <motion.div
-      className="space-y-4 pb-28"
+      className="space-y-4 pb-28 pt-4"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={atelierSmooth}
     >
-      <div className="pt-2">
-        <span className="text-[11px] font-bold tracking-wide text-[#9A8085]">
+      <div>
+        <span className="text-[11px] font-bold tracking-wide text-[#7C625D]">
           Праздничная открытка
         </span>
-        <h1 className="font-editorial font-extrabold text-3xl text-[#5B3741] mt-0.5">
+        <h1 className="font-editorial font-black text-3xl text-[#392B2A] mt-0.5">
           Генератор открыток
         </h1>
-        <p className="text-xs text-[#9A8085] mt-1">
+        <p className="text-xs text-[#7C625D] mt-1">
           Именной PNG с персональным QR-кодом для Stories, Telegram и Threads
         </p>
       </div>
 
       {/* Format picker */}
       <CozyCard>
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9B8C83] mb-3">
+        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#7C625D] mb-3">
           Формат изображения
         </p>
         <div className="grid grid-cols-3 gap-2">
@@ -145,16 +145,16 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
                 key={f}
                 type="button"
                 onClick={() => setFormat(f)}
-                className={`rounded-2xl p-2.5 border text-center transition-all cursor-pointer min-h-[56px] ${
+                className={`rounded-[18px] p-2.5 border-[1.5px] text-center transition-all cursor-pointer min-h-[56px] ${
                   active
-                    ? 'bg-[#E66A77] text-[#FFFDFB] border-[#E66A77] shadow-sm'
-                    : 'bg-[#FFFDF9] text-[#4D3B3F] border-[#F0D4C2]'
+                    ? 'bg-[#B82E36] text-[#FFFCF6] border-[#7E1922] shadow-xs'
+                    : 'bg-[#FFFCF6] text-[#392B2A] border-[#D8B498]'
                 }`}
               >
-                <div className="font-ui font-bold text-xs tabular-nums">{meta.label}</div>
+                <div className="font-ui font-extrabold text-xs tabular-nums">{meta.label}</div>
                 <div
-                  className={`text-[10px] mt-0.5 ${
-                    active ? 'text-[#F5EBDD]/85' : 'text-[#9B8C83]'
+                  className={`text-[10px] mt-0.5 font-semibold ${
+                    active ? 'text-[#FFF4E4]/90' : 'text-[#7C625D]'
                   }`}
                 >
                   {meta.subtitle}
@@ -167,7 +167,7 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
 
       {/* Template picker */}
       <CozyCard>
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9B8C83] mb-3">
+        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#7C625D] mb-3">
           Типографика шаблона
         </p>
         <div className="grid grid-cols-1 gap-2">
@@ -178,10 +178,10 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
                 key={t.id}
                 type="button"
                 onClick={() => setTemplate(t.id)}
-                className={`flex items-center justify-between rounded-2xl px-4 py-3 border text-left text-xs font-ui font-semibold transition-all cursor-pointer min-h-[46px] ${
+                className={`flex items-center justify-between rounded-full px-4 py-3 border-[1.5px] text-left text-xs font-ui font-bold transition-all cursor-pointer min-h-[46px] ${
                   active
-                    ? 'bg-[#F5EBDD] text-[#672D3D] border-[#672D3D]'
-                    : 'bg-[#FFF9F3] text-[#302B2A] border-[#D9BC91]/45'
+                    ? 'bg-[#642B36] text-[#FFF4E4] border-[#642B36] shadow-xs'
+                    : 'bg-[#FFFCF6] text-[#392B2A] border-[#D8B498]'
                 }`}
               >
                 <span>
@@ -189,7 +189,7 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
                     ? `Мне уже отправили ${stocking.giftCount} ${pluralizeGifts(stocking.giftCount)}`
                     : t.label}
                 </span>
-                {active && <IconAtelierSpark size={15} className="text-[#672D3D]" />}
+                {active && <IconAtelierSpark size={15} className="text-[#F5BD58]" />}
               </button>
             );
           })}
@@ -202,7 +202,7 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
           <img
             src={previewUrl}
             alt="Предпросмотр новогодней открытки"
-            className="mx-auto max-h-80 w-auto rounded-[20px] shadow-[var(--shadow-atelier)] border border-[#D9BC91]/55"
+            className="mx-auto max-h-80 w-auto rounded-[18px] shadow-[var(--ss-shadow-card)] border border-[#D8B498]"
           />
         ) : (
           <AtelierSkeleton className="h-56 w-full" />
