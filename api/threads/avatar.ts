@@ -36,6 +36,20 @@ export interface ThreadsProfileParsed {
   avatarUrl: string | null;
 }
 
+function decodeHtmlEntities(input: string): string {
+  return input
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) =>
+      String.fromCodePoint(Number.parseInt(hex, 16)),
+    )
+    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number.parseInt(dec, 10)))
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\u00a0/g, ' ');
+}
+
 export function parseThreadsProfileHtml(
   html: string,
   username: string,
@@ -58,7 +72,7 @@ export function parseThreadsProfileHtml(
     html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
 
   if (ogImgMatch?.[1]) {
-    const candidate = ogImgMatch[1].replace(/&amp;/g, '&');
+    const candidate = decodeHtmlEntities(ogImgMatch[1]);
     if (
       !candidate.includes('threads-logo') &&
       !candidate.includes('threads_app') &&
@@ -73,7 +87,7 @@ export function parseThreadsProfileHtml(
       html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i) ??
       html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']twitter:image["']/i);
     if (twitterImgMatch?.[1]) {
-      const candidate = twitterImgMatch[1].replace(/&amp;/g, '&');
+      const candidate = decodeHtmlEntities(twitterImgMatch[1]);
       if (!candidate.includes('threads-logo') && !candidate.includes('threads_app')) {
         avatarUrl = candidate;
       }
@@ -85,14 +99,16 @@ export function parseThreadsProfileHtml(
     html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i) ??
     html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:title["']/i);
   if (ogTitleMatch?.[1]) {
-    const rawTitle = ogTitleMatch[1]
-      .replace(/&amp;/g, '&')
-      .replace(/&quot;/g, '"')
-      .replace(/&#039;/g, "'")
-      .trim();
-    // Threads og:title looks like "Name (@username) • Threads, Say more"
-    const cleanName = rawTitle.split(/\s*\(@/)[0]?.trim();
-    if (cleanName && cleanName.toLowerCase() !== 'threads') {
+    const rawTitle = decodeHtmlEntities(ogTitleMatch[1]).trim();
+    // Threads og:title looks like "Name (@username) • Threads" or "@username • Threads — ..."
+    const withoutPlatform = rawTitle.split(/\s*[•|]\s*Threads/i)[0]?.trim() ?? '';
+    const cleanName = withoutPlatform.split(/\s*\(@/)[0]?.trim() ?? '';
+    if (
+      cleanName &&
+      cleanName.toLowerCase() !== 'threads' &&
+      cleanName.toLowerCase() !== `@${username}` &&
+      cleanName.toLowerCase() !== username
+    ) {
       displayName = cleanName.slice(0, 60);
     }
   }

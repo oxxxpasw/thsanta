@@ -242,6 +242,17 @@ describe('Vercel Serverless API (/api)', () => {
       avatarUrl: 'https://scontent.cdninstagram.com/avatar.jpg?a=1&b=2',
     });
 
+    const parsedRussianHandleOnly = parseThreadsProfileHtml(
+      `<html><head>
+        <meta property="og:title" content="&#064;usemikehelp &#x2022; Threads&#xa0;&#x2014; в курсе событий" />
+        <meta property="og:image" content="https://scontent.cdninstagram.com/avatar.jpg" />
+      </head><body></body></html>`,
+      'usemikehelp',
+      200,
+      'https://www.threads.com/@usemikehelp',
+    );
+    expect(parsedRussianHandleOnly.displayName).toBeNull();
+
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       status: 200,
