@@ -1,5 +1,5 @@
 import React from 'react';
-import { CalendarHeart, Sparkles } from 'lucide-react';
+import { IconAtelierSpark, IconAtelierWaxSeal } from '@/design-system/icons/AtelierIcons';
 import { formatUtcDateRu, useCountdown } from '@/hooks/useCountdown';
 import { CozyCard } from './UiPrimitives';
 
@@ -12,17 +12,17 @@ export const CountdownCard: React.FC<CountdownCardProps> = ({ openingAt }) => {
 
   if (isReached) {
     return (
-      <CozyCard className="bg-gradient-to-br from-[#FFE7C7] to-[#F8EDE5] border-[#E9B85F]/40">
-        <div className="flex items-center gap-3">
-          <div className="h-11 w-11 rounded-2xl bg-[#D94B55] text-[#FFF7EF] flex items-center justify-center shrink-0">
-            <Sparkles className="h-5 w-5" />
+      <CozyCard className="bg-gradient-to-br from-[#F5EBDD] to-[#FFF9F3] border-[#D9BC91]/60">
+        <div className="flex items-center gap-3.5">
+          <div className="h-11 w-11 rounded-2xl bg-[#672D3D] text-[#FFF9F3] flex items-center justify-center shrink-0 shadow-sm">
+            <IconAtelierSpark size={20} />
           </div>
           <div>
-            <p className="font-display font-extrabold text-base text-[#853D50]">
-              Время чудес наступило!
+            <p className="font-editorial font-semibold text-xl text-[#672D3D] leading-tight">
+              Время открытия наступило
             </p>
-            <p className="text-xs text-[#45363A]/80">
-              Носок готов к открытию — нажми «Открыть подарки»
+            <p className="text-xs text-[#9B8C83] mt-0.5">
+              Коллекция подарков готова к распаковке
             </p>
           </div>
         </div>
@@ -39,12 +39,14 @@ export const CountdownCard: React.FC<CountdownCardProps> = ({ openingAt }) => {
 
   return (
     <CozyCard>
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2 text-[#853D50]">
-          <CalendarHeart className="h-4 w-4 text-[#D94B55]" />
-          <span className="font-display font-bold text-sm">До открытия носка</span>
+      <div className="flex items-center justify-between mb-3.5">
+        <div className="flex items-center gap-2 text-[#672D3D]">
+          <IconAtelierWaxSeal size={17} />
+          <span className="text-[11px] font-ui font-bold uppercase tracking-[0.16em]">
+            До открытия носка
+          </span>
         </div>
-        <span className="text-[11px] font-semibold text-[#45363A]/70">
+        <span className="text-[11px] font-medium text-[#9B8C83]">
           {formatUtcDateRu(openingAt)}
         </span>
       </div>
@@ -53,12 +55,12 @@ export const CountdownCard: React.FC<CountdownCardProps> = ({ openingAt }) => {
         {cells.map((cell) => (
           <div
             key={cell.label}
-            className="rounded-2xl bg-[#FFF7EF] border border-[#853D50]/10 py-2.5 px-1 text-center"
+            className="rounded-2xl bg-[#FFF9F3] border border-[#D9BC91]/40 py-3 px-1 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
           >
-            <div className="font-display font-black text-xl text-[#D94B55] tabular-nums leading-tight">
+            <div className="font-editorial font-semibold text-[26px] text-[#672D3D] tabular-nums leading-none">
               {String(cell.value).padStart(2, '0')}
             </div>
-            <div className="text-[10px] font-bold uppercase tracking-wide text-[#45363A]/65 mt-0.5">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9B8C83] mt-1.5">
               {cell.label}
             </div>
           </div>

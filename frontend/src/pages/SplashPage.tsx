@@ -1,14 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { RefreshCw, Send } from 'lucide-react';
 import { APP_NAME, APP_TAGLINE } from '@shared/constants/index.js';
-import {
-  ReindeerCharacter,
-  SnowfallOverlay,
-  SnowmanCharacter,
-  StockingIllustration,
-} from '@/components/illustrations/ChristmasArt';
+import { SnowfallOverlay } from '@/components/illustrations/ChristmasArt';
 import { CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
+import { IconAtelierRefresh, IconAtelierSend } from '@/design-system/icons/AtelierIcons';
+import { atelierSmooth } from '@/design-system/tokens';
 
 interface SplashPageProps {
   statusMessage: string;
@@ -29,66 +25,73 @@ export const SplashPage: React.FC<SplashPageProps> = ({
   const telegramBotUrl = cleanBot ? `https://t.me/${cleanBot}` : 'https://t.me';
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center px-6 py-10 overflow-hidden bg-gradient-to-b from-[#FFF7EF] via-[#F8EDE5] to-[#FFE7C7]/60">
+    <div className="relative min-h-screen flex flex-col items-center justify-center px-6 py-10 overflow-hidden atelier-canvas">
       <SnowfallOverlay density="festive" />
 
       <motion.div
         className="relative z-10 w-full max-w-sm flex flex-col items-center text-center"
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
+        transition={atelierSmooth}
       >
-        <div className="flex items-end justify-center gap-2 mb-2">
-          <SnowmanCharacter size={56} className="-mr-2 mb-3" />
-          <StockingIllustration size={156} sway />
-          <ReindeerCharacter size={56} className="-ml-2 mb-3" />
-        </div>
-
-        <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FFE7C7] text-[#853D50] font-display font-bold text-xs mb-2">
-          🎄 Новогодняя почта чудес
+        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#F5EBDD] border border-[#D9BC91]/60 text-[#672D3D] font-ui font-semibold text-[10px] uppercase tracking-[0.22em] mb-5">
+          Christmas Atelier
         </span>
 
-        <h1 className="font-display font-black text-3xl text-[#853D50] tracking-tight">
+        {/* Studio 3D Hero Frame */}
+        <div className="relative w-56 h-56 rounded-[32px] overflow-hidden border border-[#D9BC91]/60 shadow-[var(--shadow-atelier)] bg-[#F5EBDD] mb-6">
+          <img
+            src="/assets/atelier-hero-stocking.jpg"
+            alt="Secret Stocking Atelier"
+            className="h-full w-full object-cover"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#672D3D]/15 via-transparent to-transparent"
+            aria-hidden="true"
+          />
+        </div>
+
+        <h1 className="font-editorial font-semibold text-4xl text-[#672D3D] tracking-[0.06em] uppercase">
           {APP_NAME}
         </h1>
-        <p className="mt-1 font-display font-semibold text-sm text-[#D94B55]">
+        <p className="mt-1.5 font-editorial italic text-base text-[#9B8C83]">
           {APP_TAGLINE}
         </p>
 
         {!errorMessage ? (
-          <div className="mt-8 flex flex-col items-center gap-3">
-            <div className="flex items-center gap-1.5" aria-label="Загрузка">
-              {[0, 1, 2].map((i) => (
-                <motion.span
-                  key={i}
-                  className="h-2.5 w-2.5 rounded-full bg-[#D94B55]"
-                  animate={{ scale: [0.8, 1.25, 0.8], opacity: [0.4, 1, 0.4] }}
-                  transition={{ duration: 1.1, delay: i * 0.18, repeat: Infinity }}
-                />
-              ))}
+          <div className="mt-8 w-52 flex flex-col items-center gap-3">
+            <div
+              className="h-[3px] w-full rounded-full bg-[#F5EBDD] overflow-hidden border border-[#D9BC91]/35"
+              aria-label="Загрузка"
+            >
+              <motion.div
+                className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#D9BC91] via-[#672D3D] to-[#D9BC91]"
+                animate={{ x: ['-100%', '200%'] }}
+                transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+              />
             </div>
-            <p className="text-xs font-semibold text-[#45363A]/75">{statusMessage}</p>
+            <p className="text-[11px] font-medium tracking-wide text-[#9B8C83]">{statusMessage}</p>
           </div>
         ) : (
-          <CozyCard className="mt-6 w-full text-left border-[#D94B55]/25">
-            <p className="font-display font-extrabold text-base text-[#853D50]">
-              {requiresTelegram ? 'Открой через Telegram 🎄' : 'Не удалось войти'}
+          <CozyCard className="mt-7 w-full text-left border-[#D9BC91]/65">
+            <p className="font-editorial font-semibold text-xl text-[#672D3D]">
+              {requiresTelegram ? 'Открой через Telegram' : 'Не удалось войти'}
             </p>
-            <p className="mt-1.5 text-xs text-[#45363A]/80 leading-relaxed">{errorMessage}</p>
-            <div className="mt-4 flex flex-col gap-2">
+            <p className="mt-1.5 text-xs text-[#302B2A]/80 leading-relaxed">{errorMessage}</p>
+            <div className="mt-5 flex flex-col gap-2.5">
               {requiresTelegram && cleanBot && (
                 <a
                   href={telegramBotUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 bg-[#D94B55] text-[#FFF7EF] font-display font-bold text-sm"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 min-h-[48px] atelier-velvet-cta font-ui font-semibold text-sm"
                 >
-                  <Send className="h-4 w-4" />
+                  <IconAtelierSend size={16} />
                   Открыть @{cleanBot}
                 </a>
               )}
               <FestiveButton variant="secondary" fullWidth onClick={onRetry}>
-                <RefreshCw className="h-4 w-4" />
+                <IconAtelierRefresh size={16} />
                 Попробовать снова
               </FestiveButton>
             </div>

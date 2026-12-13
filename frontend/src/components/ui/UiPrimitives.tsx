@@ -7,11 +7,7 @@ interface CardProps {
 }
 
 export const CozyCard: React.FC<CardProps> = ({ children, className = '' }) => (
-  <div
-    className={`rounded-3xl bg-[#F8EDE5]/95 border border-[#853D50]/10 shadow-[var(--shadow-card)] p-5 ${className}`}
-  >
-    {children}
-  </div>
+  <div className={`atelier-surface rounded-[26px] p-5 ${className}`}>{children}</div>
 );
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -30,20 +26,19 @@ export const FestiveButton: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
-    primary:
-      'bg-[#D94B55] text-[#FFF7EF] hover:bg-[#c5414b] active:scale-[0.98] shadow-[0_8px_18px_-6px_rgba(217,75,85,0.45)]',
-    secondary:
-      'bg-[#FFE7C7] text-[#853D50] hover:bg-[#f7dbae] active:scale-[0.98] border border-[#E9B85F]/40',
+    primary: 'atelier-velvet-cta hover:brightness-105 active:scale-[0.985]',
+    secondary: 'atelier-champagne-cta hover:brightness-[0.98] active:scale-[0.985]',
     outline:
-      'bg-[#FFF7EF] text-[#853D50] border border-[#853D50]/20 hover:bg-[#F8EDE5] active:scale-[0.98]',
-    ghost: 'bg-transparent text-[#853D50] hover:bg-[#F8EDE5]',
-    danger: 'bg-[#853D50] text-[#FFF7EF] hover:bg-[#6f3142] active:scale-[0.98]',
+      'bg-[#FFF9F3] text-[#672D3D] border border-[#D9BC91]/70 hover:bg-[#F5EBDD]/60 active:scale-[0.985]',
+    ghost: 'bg-transparent text-[#672D3D] hover:bg-[#F5EBDD]/70 active:scale-[0.985]',
+    danger:
+      'bg-[#302B2A] text-[#FFF9F3] hover:bg-[#443d3c] active:scale-[0.985] shadow-sm',
   };
 
   return (
     <button
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 font-display font-bold text-sm transition-all duration-150 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${
+      className={`inline-flex items-center justify-center gap-2.5 rounded-2xl px-5 py-3.5 min-h-[48px] font-ui font-semibold text-sm tracking-[0.01em] transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
         variants[variant]
       } ${fullWidth ? 'w-full' : ''} ${className}`}
       {...props}
@@ -59,15 +54,36 @@ export const FestiveButton: React.FC<ButtonProps> = ({
   );
 };
 
+export const AtelierDivider: React.FC<{ label?: string }> = ({ label }) => (
+  <div className="flex items-center gap-3 my-1">
+    <span className="h-px flex-1 bg-[#D9BC91]/45" />
+    {label ? (
+      <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9B8C83]">
+        {label}
+      </span>
+    ) : (
+      <span className="h-1.5 w-1.5 rotate-45 bg-[#D9BC91]/70" />
+    )}
+    <span className="h-px flex-1 bg-[#D9BC91]/45" />
+  </div>
+);
+
+export const AtelierSkeleton: React.FC<{ className?: string }> = ({ className = 'h-24 w-full' }) => (
+  <div
+    className={`animate-pulse rounded-[24px] bg-gradient-to-r from-[#F5EBDD] via-[#FFF9F3] to-[#F5EBDD] border border-[#D9BC91]/30 ${className}`}
+    aria-hidden="true"
+  />
+);
+
 export const ToastBanner: React.FC<{
   message: string | null;
   tone?: 'success' | 'error' | 'info';
 }> = ({ message, tone = 'success' }) => {
   if (!message) return null;
   const tones = {
-    success: 'bg-[#76A887] text-[#FFF7EF]',
-    error: 'bg-[#D94B55] text-[#FFF7EF]',
-    info: 'bg-[#853D50] text-[#FFF7EF]',
+    success: 'bg-[#304B3D] text-[#FFF9F3] border border-[#D9BC91]/40',
+    error: 'bg-[#672D3D] text-[#FFF9F3] border border-[#D9BC91]/40',
+    info: 'bg-[#302B2A] text-[#FFF9F3] border border-[#D9BC91]/40',
   };
   return (
     <motion.div
@@ -76,7 +92,7 @@ export const ToastBanner: React.FC<{
       exit={{ opacity: 0, y: -12 }}
       role="status"
       aria-live="polite"
-      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl shadow-lg font-display font-bold text-sm max-w-[90vw] text-center ${tones[tone]}`}
+      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl shadow-xl font-ui font-semibold text-xs tracking-wide max-w-[90vw] text-center ${tones[tone]}`}
     >
       {message}
     </motion.div>

@@ -218,14 +218,17 @@ export function App() {
   if (appSettings.maintenanceMode && !user.isAdmin) {
     return (
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-[#FFF7EF] flex items-center justify-center p-6 text-center">
-          <div className="max-w-sm rounded-3xl bg-[#F8EDE5] p-6 shadow-md space-y-2">
-            <h1 className="font-display font-black text-xl text-[#853D50]">
-              Новогоднее обновление 🎄
+        <div className="min-h-screen atelier-canvas flex items-center justify-center p-6 text-center">
+          <div className="max-w-sm atelier-surface rounded-[28px] p-6 space-y-2.5">
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9B8C83]">
+              Christmas Atelier
+            </span>
+            <h1 className="font-editorial font-semibold text-2xl text-[#672D3D]">
+              Плановое обновление
             </h1>
-            <p className="text-sm text-[#45363A]/80">
-              Мастерская Санты ненадолго закрылась на техническое обслуживание. Загляни через пару
-              минут!
+            <p className="text-xs text-[#9B8C83] leading-relaxed">
+              Ателье ненадолго закрыто на техническое обслуживание. Пожалуйста, загляните через
+              несколько минут.
             </p>
           </div>
         </div>
@@ -235,7 +238,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#FFF7EF] text-[#45363A]">
+      <div className="relative min-h-screen atelier-canvas text-[#302B2A]">
         <SnowfallOverlay density="light" />
         <ToastBanner message={toast?.message ?? null} tone={toast?.tone} />
 
@@ -334,8 +337,8 @@ export function App() {
           {screen === 'admin' && user.isAdmin && (
             <Suspense
               fallback={
-                <div className="py-12 text-center text-sm font-display font-bold text-[#853D50]">
-                  Загрузка админ-панели...
+                <div className="py-12 text-center text-xs font-ui font-semibold text-[#672D3D]">
+                  Загрузка панели управления...
                 </div>
               }
             >
@@ -360,7 +363,7 @@ export function App() {
           shareUrl={stocking.shareUrl}
           onClose={() => setShareOpen(false)}
           onCopied={() => {
-            showToast('Скопировано в буфер обмена!', 'success');
+            showToast('Скопировано в буфер обмена', 'success');
             void api.trackLinkCopied();
           }}
           onOpenCardGenerator={() => {

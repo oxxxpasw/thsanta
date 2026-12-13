@@ -1,0 +1,11 @@
+node_modules
+.env
+.env.local
+.env.production
+.env.production.secrets
+*.secrets
+test-results
+playwright-report
+coverage
+supabase/.temp
+supabase/.branches

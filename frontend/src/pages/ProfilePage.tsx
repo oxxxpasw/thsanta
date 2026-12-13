@@ -1,9 +1,18 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { AtSign, Copy, RefreshCw, Settings, ShieldCheck, Sparkles, User as UserIcon } from 'lucide-react';
 import { normalizeThreadsUsername } from '@shared/constants/index.js';
 import type { NotificationPreferences, Stocking, UserProfile } from '@shared/types/index.js';
+import { StockingIllustration } from '@/components/illustrations/ChristmasArt';
 import { CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
+import {
+  IconAtelierAt,
+  IconAtelierCopy,
+  IconAtelierRefresh,
+  IconAtelierSettings,
+  IconAtelierShield,
+  IconAtelierUser,
+} from '@/design-system/icons/AtelierIcons';
+import { atelierSmooth } from '@/design-system/tokens';
 import { api } from '@/services/api';
 import { pluralizeGifts } from '@/services/cardGenerator';
 import { triggerHaptic } from '@/telegram/sdk';
@@ -21,11 +30,15 @@ interface ProfilePageProps {
   onNotify: (msg: string, tone?: 'success' | 'error' | 'info') => void;
 }
 
-const STOCKING_VARIANTS: Array<{ id: Stocking['themeVariant']; label: string }> = [
-  { id: 'classic', label: 'Классический' },
-  { id: 'deer', label: 'Оленёнок' },
-  { id: 'snowman', label: 'Снеговик' },
-  { id: 'starlight', label: 'Звёздный' },
+const STOCKING_VARIANTS: Array<{
+  id: Stocking['themeVariant'];
+  label: string;
+  swatch: string;
+}> = [
+  { id: 'classic', label: 'Бордовый бархат', swatch: '#672D3D' },
+  { id: 'deer', label: 'Тёплый графит', swatch: '#3E322D' },
+  { id: 'snowman', label: 'Зимний хвойный', swatch: '#304B3D' },
+  { id: 'starlight', label: 'Вишнёвый шёлк', swatch: '#A64150' },
 ];
 
 export const ProfilePage: React.FC<ProfilePageProps> = ({
@@ -63,12 +76,12 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
         onRefreshStocking?.();
         triggerHaptic('success');
         onNotify(
-          `Threads @${normalized} привязан! Забрано подарков в носок: ${res.claimedGiftsCount} 🎁`,
+          `Threads @${normalized} привязан. Забрано подарков: ${res.claimedGiftsCount}`,
           'success',
         );
       } else {
         onNotify(
-          normalized ? `Threads @${normalized} привязан к носку!` : 'Привязка Threads снята',
+          normalized ? `Threads @${normalized} привязан к носку` : 'Привязка Threads снята',
           'info',
         );
       }
@@ -86,7 +99,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
       onStockingUpdated(res.stocking);
       setConfirmRotate(false);
       triggerHaptic('success');
-      onNotify('Создана новая ссылка. Старая деактивирована!', 'success');
+      onNotify('Создана новая ссылка. Старая деактивирована.', 'success');
     } catch (err) {
       onNotify(err instanceof Error ? err.message : 'Не удалось обновить ссылку', 'error');
     } finally {
@@ -116,7 +129,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
       onStockingUpdated(res.stocking);
       triggerHaptic('light');
     } catch (err) {
-      onNotify(err instanceof Error ? err.message : 'Не удалось сменить стиль носка', 'error');
+      onNotify(err instanceof Error ? err.message : 'Не удалось сменить оформление', 'error');
     } finally {
       setSaving(false);
     }
@@ -142,16 +155,24 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
       className="space-y-4 pb-28"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
+      transition={atelierSmooth}
     >
       <div className="flex items-center justify-between pt-2">
-        <h1 className="font-display font-black text-2xl text-[#853D50]">Профиль</h1>
+        <div>
+          <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9B8C83]">
+            Персональный кабинет
+          </span>
+          <h1 className="font-editorial font-semibold text-3xl text-[#672D3D] mt-0.5">
+            Профиль
+          </h1>
+        </div>
         <button
           type="button"
           onClick={onOpenSettings}
           aria-label="Открыть настройки"
-          className="h-10 w-10 rounded-2xl bg-[#F8EDE5] border border-[#853D50]/12 flex items-center justify-center text-[#853D50] cursor-pointer"
+          className="h-11 w-11 rounded-2xl bg-[#F5EBDD] border border-[#D9BC91]/55 flex items-center justify-center text-[#672D3D] cursor-pointer"
         >
-          <Settings className="h-5 w-5" />
+          <IconAtelierSettings size={19} />
         </button>
       </div>
 
@@ -161,45 +182,45 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
           <img
             src={user.avatarUrl}
             alt={user.displayName}
-            className="h-16 w-16 rounded-full object-cover border-2 border-[#E9B85F]"
+            className="h-16 w-16 rounded-full object-cover border-2 border-[#D9BC91]"
           />
         ) : (
-          <div className="h-16 w-16 rounded-full bg-[#FFE7C7] flex items-center justify-center text-[#853D50] border-2 border-[#E9B85F]">
-            <UserIcon className="h-7 w-7" />
+          <div className="h-16 w-16 rounded-full bg-[#FFF9F3] border border-[#D9BC91]/70 flex items-center justify-center text-[#672D3D]">
+            <IconAtelierUser size={26} />
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <h2 className="font-display font-black text-lg text-[#853D50] truncate">
+          <h2 className="font-editorial font-semibold text-2xl text-[#672D3D] truncate">
             {user.displayName}
           </h2>
           {user.username && (
-            <p className="text-xs font-semibold text-[#45363A]/65">@{user.username}</p>
+            <p className="text-xs font-medium text-[#9B8C83]">@{user.username}</p>
           )}
-          <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#76A887]/18 px-2.5 py-0.5 text-xs font-bold text-[#4c7b5d]">
+          <span className="mt-1.5 inline-flex items-center rounded-full bg-[#304B3D]/10 border border-[#304B3D]/20 px-3 py-0.5 text-[11px] font-semibold text-[#304B3D]">
             {stocking.giftCount} {pluralizeGifts(stocking.giftCount)}
-          </p>
+          </span>
         </div>
       </CozyCard>
 
       {/* Personal Link & Token Rotation */}
       <CozyCard className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="font-display font-extrabold text-sm text-[#853D50]">
+          <h3 className="font-editorial font-semibold text-xl text-[#672D3D]">
             Персональная ссылка
           </h3>
           <button
             type="button"
             onClick={() => {
               void navigator.clipboard?.writeText(stocking.shareUrl);
-              onNotify('Ссылка скопирована!', 'success');
+              onNotify('Ссылка скопирована', 'success');
             }}
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#D94B55] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#672D3D] cursor-pointer"
           >
-            <Copy className="h-3.5 w-3.5" />
+            <IconAtelierCopy size={14} />
             Копировать
           </button>
         </div>
-        <div className="rounded-2xl bg-[#FFF7EF] p-3 text-xs font-semibold text-[#45363A] break-all border border-[#853D50]/10">
+        <div className="rounded-2xl bg-[#FFF9F3] p-3.5 text-xs font-medium text-[#302B2A] break-all border border-[#D9BC91]/45">
           {stocking.shareUrl}
         </div>
 
@@ -208,14 +229,14 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
             variant="outline"
             fullWidth
             onClick={() => setConfirmRotate(true)}
-            className="py-2.5 text-xs"
+            className="py-2.5 min-h-[44px] text-xs"
           >
-            <RefreshCw className="h-3.5 w-3.5" />
+            <IconAtelierRefresh size={15} />
             Заменить ссылку на новую
           </FestiveButton>
         ) : (
-          <div className="rounded-2xl bg-[#FFE7C7]/70 p-3 space-y-2 border border-[#D94B55]/25">
-            <p className="text-xs text-[#853D50] font-semibold">
+          <div className="rounded-2xl bg-[#F5EBDD]/80 p-3.5 space-y-2.5 border border-[#672D3D]/25">
+            <p className="text-xs text-[#672D3D] font-medium">
               Старая ссылка перестанет работать сразу после замены. Продолжить?
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -223,14 +244,14 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                 variant="danger"
                 loading={rotating}
                 onClick={handleRotateToken}
-                className="py-2 text-xs"
+                className="py-2.5 min-h-[42px] text-xs"
               >
                 Да, заменить
               </FestiveButton>
               <FestiveButton
                 variant="outline"
                 onClick={() => setConfirmRotate(false)}
-                className="py-2 text-xs"
+                className="py-2.5 min-h-[42px] text-xs"
               >
                 Отмена
               </FestiveButton>
@@ -239,17 +260,15 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
         )}
       </CozyCard>
 
-      {/* Threads account linking & gift claiming */}
-      <CozyCard className="space-y-2.5">
-        <div className="flex items-center gap-2">
-          <AtSign className="h-4 w-4 text-[#D94B55]" />
-          <h3 className="font-display font-extrabold text-sm text-[#853D50]">
-            Мой профиль Threads
-          </h3>
+      {/* Threads linking & claiming */}
+      <CozyCard className="space-y-3">
+        <div className="flex items-center gap-2 text-[#672D3D]">
+          <IconAtelierAt size={17} />
+          <h3 className="font-editorial font-semibold text-xl">Мой профиль Threads</h3>
         </div>
-        <p className="text-xs text-[#45363A]/75 leading-relaxed">
+        <p className="text-xs text-[#9B8C83] leading-relaxed">
           Укажи свой @username в Threads — все подарки, отправленные тебе по нему, автоматически
-          попадут в твой носок.
+          перенесутся в твой носок.
         </p>
         <form onSubmit={handleClaimThreads} className="flex gap-2">
           <input
@@ -257,41 +276,60 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
             value={threadsInput}
             onChange={(e) => setThreadsInput(e.target.value)}
             placeholder="@username"
-            className="flex-1 rounded-2xl bg-[#FFF7EF] border border-[#853D50]/15 px-3.5 py-2.5 text-xs text-[#45363A]"
+            className="flex-1 min-h-[46px] rounded-2xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-3.5 py-2.5 text-xs text-[#302B2A]"
           />
-          <FestiveButton type="submit" loading={claimingThreads} className="px-4 py-2.5 text-xs">
+          <FestiveButton
+            type="submit"
+            loading={claimingThreads}
+            className="px-4 py-2.5 min-h-[46px] text-xs"
+          >
             Привязать
           </FestiveButton>
         </form>
       </CozyCard>
 
-      {/* Stocking theme */}
-      <CozyCard className="space-y-2.5">
-        <h3 className="font-display font-extrabold text-sm text-[#853D50]">
-          Оформление носка
-        </h3>
+      {/* Stocking edition selector with live preview */}
+      <CozyCard className="space-y-3">
+        <div className="flex items-center justify-between">
+          <div>
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9B8C83]">
+              Фактура бархата
+            </span>
+            <h3 className="font-editorial font-semibold text-xl text-[#672D3D]">
+              Исполнение носка
+            </h3>
+          </div>
+          <StockingIllustration variant={stocking.themeVariant} size={64} sway={false} />
+        </div>
         <div className="grid grid-cols-2 gap-2">
-          {STOCKING_VARIANTS.map((v) => (
-            <button
-              key={v.id}
-              type="button"
-              disabled={saving}
-              onClick={() => void handleChangeVariant(v.id)}
-              className={`rounded-2xl py-2.5 px-3 text-xs font-display font-bold border transition-colors cursor-pointer ${
-                stocking.themeVariant === v.id
-                  ? 'bg-[#853D50] text-[#FFF7EF] border-[#853D50]'
-                  : 'bg-[#FFF7EF] text-[#45363A] border-[#853D50]/12'
-              }`}
-            >
-              {v.label}
-            </button>
-          ))}
+          {STOCKING_VARIANTS.map((v) => {
+            const active = stocking.themeVariant === v.id;
+            return (
+              <button
+                key={v.id}
+                type="button"
+                disabled={saving}
+                onClick={() => void handleChangeVariant(v.id)}
+                className={`flex items-center gap-2.5 rounded-2xl py-2.5 px-3 min-h-[46px] text-xs font-ui font-semibold border transition-all cursor-pointer ${
+                  active
+                    ? 'bg-[#672D3D] text-[#FFF9F3] border-[#672D3D]'
+                    : 'bg-[#FFF9F3] text-[#302B2A] border-[#D9BC91]/50'
+                }`}
+              >
+                <span
+                  className="h-3.5 w-3.5 rounded-full border border-[#D9BC91] shrink-0"
+                  style={{ backgroundColor: v.swatch }}
+                />
+                <span className="truncate">{v.label}</span>
+              </button>
+            );
+          })}
         </div>
       </CozyCard>
 
       {/* Privacy & Quick Notifications */}
       <CozyCard className="space-y-3">
-        <h3 className="font-display font-extrabold text-sm text-[#853D50]">
+        <h3 className="font-editorial font-semibold text-xl text-[#672D3D]">
           Приватность и уведомления
         </h3>
         <ToggleRow
@@ -316,9 +354,8 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
 
       {user.isAdmin && (
         <FestiveButton variant="secondary" fullWidth onClick={onOpenAdmin}>
-          <ShieldCheck className="h-4 w-4" />
+          <IconAtelierShield size={17} />
           Открыть панель администратора
-          <Sparkles className="h-3.5 w-3.5" />
         </FestiveButton>
       )}
     </motion.div>
@@ -331,8 +368,8 @@ export const ToggleRow: React.FC<{
   disabled?: boolean;
   onChange: () => void;
 }> = ({ label, checked, disabled, onChange }) => (
-  <label className="flex items-center justify-between gap-3 cursor-pointer py-1">
-    <span className="text-xs font-semibold text-[#45363A]">{label}</span>
+  <label className="flex items-center justify-between gap-3 cursor-pointer py-1.5 min-h-[40px]">
+    <span className="text-xs font-medium text-[#302B2A]">{label}</span>
     <button
       type="button"
       role="switch"
@@ -340,11 +377,11 @@ export const ToggleRow: React.FC<{
       disabled={disabled}
       onClick={onChange}
       className={`relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors cursor-pointer ${
-        checked ? 'bg-[#76A887]' : 'bg-[#853D50]/25'
+        checked ? 'bg-[#304B3D]' : 'bg-[#D9BC91]/60'
       }`}
     >
       <span
-        className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform mt-0.5 ${
+        className={`inline-block h-5 w-5 transform rounded-full bg-[#FFF9F3] shadow transition-transform mt-0.5 ${
           checked ? 'translate-x-5.5' : 'translate-x-0.5'
         }`}
       />

@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, RefreshCw } from 'lucide-react';
 import type {
   AdminDashboardStats,
   AdminUserSummary,
@@ -8,7 +7,8 @@ import type {
   GiftCatalogItem,
   ModerationReportItem,
 } from '@shared/types/index.js';
-import { CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
+import { AtelierSkeleton, CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
+import { IconAtelierBack, IconAtelierRefresh } from '@/design-system/icons/AtelierIcons';
 import { api } from '@/services/api';
 import { AdminDashboardTab } from './AdminDashboardTab';
 import { AdminUsersTab } from '../users/AdminUsersTab';
@@ -60,45 +60,54 @@ export const AdminRoutes: React.FC<AdminRoutesProps> = ({ onExit, onNotify }) =>
   const tabs: Array<{ id: AdminTab; label: string }> = [
     { id: 'dashboard', label: 'Обзор' },
     { id: 'users', label: 'Люди' },
-    { id: 'gifts', label: 'Подарки' },
-    { id: 'moderation', label: `Жалобы${stats?.openReportsCount ? ` (${stats.openReportsCount})` : ''}` },
+    { id: 'gifts', label: 'Коллекция' },
+    {
+      id: 'moderation',
+      label: `Жалобы${stats?.openReportsCount ? ` (${stats.openReportsCount})` : ''}`,
+    },
     { id: 'settings', label: 'Настройки' },
   ];
 
   return (
-    <div className="space-y-4 pb-12">
+    <div className="space-y-4 pb-16">
       <div className="flex items-center justify-between pt-2">
         <button
           type="button"
           onClick={onExit}
-          className="inline-flex items-center gap-1.5 text-xs font-display font-bold text-[#853D50] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-ui font-semibold text-[#672D3D] cursor-pointer min-h-[40px]"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <IconAtelierBack size={16} />
           Выйти из /admin
         </button>
         <button
           type="button"
           onClick={() => void loadData()}
           aria-label="Обновить данные"
-          className="h-9 w-9 rounded-full bg-[#F8EDE5] flex items-center justify-center text-[#853D50] cursor-pointer"
+          className="h-10 w-10 rounded-full bg-[#F5EBDD] border border-[#D9BC91]/55 flex items-center justify-center text-[#672D3D] cursor-pointer"
         >
-          <RefreshCw className="h-4 w-4" />
+          <IconAtelierRefresh size={16} />
         </button>
       </div>
 
-      <h1 className="font-display font-black text-2xl text-[#853D50]">
-        Панель администратора 🛡️
-      </h1>
+      <div>
+        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9B8C83]">
+          Atelier Console
+        </span>
+        <h1 className="font-editorial font-semibold text-3xl text-[#672D3D] mt-0.5">
+          Панель администратора
+        </h1>
+      </div>
 
       {loading && (
-        <CozyCard className="text-center py-8 text-xs font-bold text-[#853D50]">
-          Загрузка аналитики и прав доступа...
-        </CozyCard>
+        <div className="space-y-3">
+          <AtelierSkeleton className="h-12 w-full" />
+          <AtelierSkeleton className="h-44 w-full" />
+        </div>
       )}
 
       {error && (
-        <CozyCard className="border-[#D94B55]/30 space-y-3">
-          <p className="font-display font-bold text-sm text-[#D94B55]">{error}</p>
+        <CozyCard className="border-[#672D3D]/35 space-y-3">
+          <p className="font-ui font-semibold text-sm text-[#672D3D]">{error}</p>
           <FestiveButton variant="secondary" fullWidth onClick={onExit}>
             Вернуться в приложение
           </FestiveButton>
@@ -113,10 +122,10 @@ export const AdminRoutes: React.FC<AdminRoutesProps> = ({ onExit, onNotify }) =>
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={`shrink-0 rounded-2xl px-3.5 py-2 text-xs font-display font-bold transition-colors cursor-pointer ${
+                className={`shrink-0 rounded-full px-4 py-2 text-xs font-ui font-semibold border transition-all cursor-pointer ${
                   tab === t.id
-                    ? 'bg-[#853D50] text-[#FFF7EF]'
-                    : 'bg-[#F8EDE5] text-[#45363A]'
+                    ? 'bg-[#672D3D] text-[#FFF9F3] border-[#672D3D]'
+                    : 'bg-[#FFF9F3] text-[#302B2A] border-[#D9BC91]/55'
                 }`}
               >
                 {t.label}
@@ -130,7 +139,10 @@ export const AdminRoutes: React.FC<AdminRoutesProps> = ({ onExit, onNotify }) =>
               users={users}
               onToggleBlock={async (userId, blocked) => {
                 await api.adminUpdateUserBlock(userId, blocked);
-                onNotify(blocked ? 'Пользователь заблокирован' : 'Пользователь разблокирован', 'info');
+                onNotify(
+                  blocked ? 'Пользователь заблокирован' : 'Пользователь разблокирован',
+                  'info',
+                );
                 await loadData();
               }}
             />
@@ -159,7 +171,7 @@ export const AdminRoutes: React.FC<AdminRoutesProps> = ({ onExit, onNotify }) =>
                   contentType: file.type || 'image/png',
                   base64,
                 });
-                onNotify('Иллюстрация загружена в Supabase Storage', 'success');
+                onNotify('Иллюстрация загружена в хранилище', 'success');
                 return res.publicUrl;
               }}
             />

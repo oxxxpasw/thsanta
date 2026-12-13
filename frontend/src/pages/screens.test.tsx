@@ -232,7 +232,7 @@ describe('Secret Stocking UI screens', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /Завершить просмотр/i }));
     expect(
-      await screen.findByText(/Вот сколько тепла тебе подарили в этом году ❤️/i),
+      await screen.findByText(/Вот сколько тепла тебе подарили в этом году/i),
     ).toBeInTheDocument();
   });
 

@@ -1,8 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Copy, Image as ImageIcon, MessageSquareHeart, Send, X } from 'lucide-react';
 import QRCode from 'qrcode';
 import { buildShareMessage } from '@shared/constants/index.js';
+import {
+  IconAtelierCard,
+  IconAtelierCheck,
+  IconAtelierClose,
+  IconAtelierCopy,
+  IconAtelierSend,
+  IconAtelierShare,
+} from '@/design-system/icons/AtelierIcons';
+import { atelierSmooth } from '@/design-system/tokens';
 import { shareViaTelegram, triggerHaptic } from '@/telegram/sdk';
 import { FestiveButton } from './UiPrimitives';
 
@@ -30,7 +38,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
     void QRCode.toDataURL(shareUrl, {
       width: 240,
       margin: 2,
-      color: { dark: '#853D50', light: '#FFFFFF' },
+      color: { dark: '#672D3D', light: '#FFF9F3' },
     }).then((url) => {
       if (active) setQrDataUrl(url);
     });
@@ -49,7 +57,6 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
       onCopied();
       window.setTimeout(() => setCopiedMode(null), 2200);
     } catch {
-      // Fallback textarea copy
       const el = document.createElement('textarea');
       el.value = text;
       document.body.appendChild(el);
@@ -66,49 +73,50 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#45363A]/40 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#302B2A]/45 backdrop-blur-xs"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
           onClick={onClose}
         >
           <motion.div
-            className="w-full max-w-md rounded-t-3xl bg-[#FFF7EF] p-5 pb-8 shadow-2xl border-t border-[#853D50]/15"
+            className="w-full max-w-md rounded-t-[32px] bg-[#FFF9F3] p-6 pb-8 shadow-2xl border-t border-[#D9BC91]/55"
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
-            transition={{ type: 'spring', damping: 28, stiffness: 320 }}
+            transition={atelierSmooth}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-start justify-between mb-5">
               <div>
-                <h3 className="font-display font-extrabold text-lg text-[#853D50]">
-                  Поделиться носком 🎄
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9B8C83]">
+                  Персональное приглашение
+                </span>
+                <h3 className="font-editorial font-semibold text-2xl text-[#672D3D] mt-0.5">
+                  Поделиться носком
                 </h3>
-                <p className="text-xs text-[#45363A]/75">
-                  Пригласи друзей оставить тебе тёплые пожелания
-                </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Закрыть"
-                className="h-9 w-9 rounded-full bg-[#F8EDE5] flex items-center justify-center text-[#853D50] cursor-pointer"
+                className="h-10 w-10 rounded-full bg-[#F5EBDD] border border-[#D9BC91]/50 flex items-center justify-center text-[#672D3D] cursor-pointer"
               >
-                <X className="h-4 w-4" />
+                <IconAtelierClose size={18} />
               </button>
             </div>
 
             {qrDataUrl && (
-              <div className="flex flex-col items-center mb-4">
-                <div className="p-3 rounded-2xl bg-white border border-[#E9B85F]/40 shadow-xs">
+              <div className="flex flex-col items-center mb-5">
+                <div className="p-3.5 rounded-[22px] bg-[#FFF9F3] border border-[#D9BC91]/60 shadow-[var(--shadow-plinth)]">
                   <img
                     src={qrDataUrl}
                     alt="QR-код персонального носка"
-                    className="w-36 h-36"
+                    className="w-36 h-36 rounded-lg"
                   />
                 </div>
-                <span className="mt-2 text-[11px] font-semibold text-[#45363A]/65 break-all text-center px-2">
+                <span className="mt-2.5 text-[11px] font-medium text-[#9B8C83] break-all text-center px-3">
                   {shareUrl}
                 </span>
               </div>
@@ -119,10 +127,13 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
                 fullWidth
                 onClick={() => {
                   triggerHaptic('medium');
-                  shareViaTelegram(shareUrl, 'Положи секретный подарок в мой новогодний носок! 🎄❤️');
+                  shareViaTelegram(
+                    shareUrl,
+                    'Положи секретный подарок в мой новогодний носок в Secret Stocking.',
+                  );
                 }}
               >
-                <Send className="h-4 w-4" />
+                <IconAtelierSend size={17} />
                 Отправить в Telegram
               </FestiveButton>
 
@@ -133,12 +144,12 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
               >
                 {copiedMode === 'link' ? (
                   <>
-                    <Check className="h-4 w-4 text-[#76A887]" />
-                    Ссылка скопирована!
+                    <IconAtelierCheck size={17} className="text-[#304B3D]" />
+                    Ссылка скопирована
                   </>
                 ) : (
                   <>
-                    <Copy className="h-4 w-4" />
+                    <IconAtelierCopy size={17} />
                     Скопировать ссылку
                   </>
                 )}
@@ -151,13 +162,13 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
               >
                 {copiedMode === 'threads' ? (
                   <>
-                    <Check className="h-4 w-4 text-[#76A887]" />
-                    Текст для Threads скопирован!
+                    <IconAtelierCheck size={17} className="text-[#304B3D]" />
+                    Текст для Threads скопирован
                   </>
                 ) : (
                   <>
-                    <MessageSquareHeart className="h-4 w-4" />
-                    Готовый текст для Threads / Stories
+                    <IconAtelierShare size={17} />
+                    Текст для Threads и Stories
                   </>
                 )}
               </FestiveButton>
@@ -170,8 +181,8 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
                   onOpenCardGenerator();
                 }}
               >
-                <ImageIcon className="h-4 w-4" />
-                Создать красивую открытку с QR
+                <IconAtelierCard size={17} />
+                Открыть ателье открыток
               </FestiveButton>
             </div>
           </motion.div>

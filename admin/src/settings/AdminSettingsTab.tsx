@@ -27,38 +27,38 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
 
   return (
     <CozyCard>
-      <form onSubmit={handleSubmit} className="space-y-3">
-        <h3 className="font-display font-extrabold text-sm text-[#853D50]">
+      <form onSubmit={handleSubmit} className="space-y-3.5">
+        <h3 className="font-editorial font-semibold text-xl text-[#672D3D]">
           Глобальные настройки (UTC)
         </h3>
 
         <div>
-          <label className="text-[11px] font-bold text-[#45363A]/75 block mb-1">
+          <label className="text-[11px] font-semibold text-[#9B8C83] block mb-1">
             OPENING_AT (UTC ISO-8601)
           </label>
           <input
             type="text"
             value={form.openingAt}
             onChange={(e) => setForm({ ...form, openingAt: e.target.value })}
-            className="w-full rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 px-3 py-2 text-xs"
+            className="w-full rounded-xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-3 py-2.5 text-xs text-[#302B2A]"
           />
         </div>
 
         <div>
-          <label className="text-[11px] font-bold text-[#45363A]/75 block mb-1">
+          <label className="text-[11px] font-semibold text-[#9B8C83] block mb-1">
             SUBMISSION_CLOSES_AT (UTC ISO-8601)
           </label>
           <input
             type="text"
             value={form.submissionClosesAt}
             onChange={(e) => setForm({ ...form, submissionClosesAt: e.target.value })}
-            className="w-full rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 px-3 py-2 text-xs"
+            className="w-full rounded-xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-3 py-2.5 text-xs text-[#302B2A]"
           />
         </div>
 
         <div className="grid grid-cols-3 gap-2">
           <div>
-            <label className="text-[10px] font-bold text-[#45363A]/75 block mb-1">
+            <label className="text-[10px] font-semibold text-[#9B8C83] block mb-1">
               Подарков/час
             </label>
             <input
@@ -67,11 +67,11 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               max={200}
               value={form.maxGiftsPerHour}
               onChange={(e) => setForm({ ...form, maxGiftsPerHour: Number(e.target.value) })}
-              className="w-full rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 px-2.5 py-2 text-xs"
+              className="w-full rounded-xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-2.5 py-2 text-xs text-[#302B2A]"
             />
           </div>
           <div>
-            <label className="text-[10px] font-bold text-[#45363A]/75 block mb-1">
+            <label className="text-[10px] font-semibold text-[#9B8C83] block mb-1">
               Жалоб/сутки
             </label>
             <input
@@ -80,11 +80,11 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               max={100}
               value={form.maxReportsPerDay}
               onChange={(e) => setForm({ ...form, maxReportsPerDay: Number(e.target.value) })}
-              className="w-full rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 px-2.5 py-2 text-xs"
+              className="w-full rounded-xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-2.5 py-2 text-xs text-[#302B2A]"
             />
           </div>
           <div>
-            <label className="text-[10px] font-bold text-[#45363A]/75 block mb-1">
+            <label className="text-[10px] font-semibold text-[#9B8C83] block mb-1">
               Открыток/час
             </label>
             <input
@@ -93,7 +93,7 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               max={100}
               value={form.maxCardsPerHour}
               onChange={(e) => setForm({ ...form, maxCardsPerHour: Number(e.target.value) })}
-              className="w-full rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 px-2.5 py-2 text-xs"
+              className="w-full rounded-xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-2.5 py-2 text-xs text-[#302B2A]"
             />
           </div>
         </div>

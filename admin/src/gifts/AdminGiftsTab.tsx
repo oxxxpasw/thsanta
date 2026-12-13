@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
-import { Pencil, Plus, Trash2, Upload, X } from 'lucide-react';
 import type { GiftCatalogItem } from '@shared/types/index.js';
 import { GiftIllustration } from '@/components/illustrations/GiftIllustrations';
 import { CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
+import {
+  IconAtelierClose,
+  IconAtelierSettings,
+  IconAtelierSpark,
+  IconAtelierTrash,
+  IconAtelierUpload,
+} from '@/design-system/icons/AtelierIcons';
 
 interface AdminGiftsTabProps {
   catalog: GiftCatalogItem[];
@@ -20,9 +26,8 @@ export const AdminGiftsTab: React.FC<AdminGiftsTabProps> = ({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [slug, setSlug] = useState('');
   const [title, setTitle] = useState('');
-  const [emoji, setEmoji] = useState('🎁');
   const [description, setDescription] = useState('');
-  const [accentColor, setAccentColor] = useState('#D94B55');
+  const [accentColor, setAccentColor] = useState('#672D3D');
   const [sortOrder, setSortOrder] = useState(catalog.length + 1);
   const [illustrationUrl, setIllustrationUrl] = useState('');
   const [saving, setSaving] = useState(false);
@@ -32,9 +37,8 @@ export const AdminGiftsTab: React.FC<AdminGiftsTabProps> = ({
     setEditingId(null);
     setSlug('');
     setTitle('');
-    setEmoji('🎁');
     setDescription('');
-    setAccentColor('#D94B55');
+    setAccentColor('#672D3D');
     setSortOrder(catalog.length + 1);
     setIllustrationUrl('');
   };
@@ -43,7 +47,6 @@ export const AdminGiftsTab: React.FC<AdminGiftsTabProps> = ({
     setEditingId(item.id);
     setSlug(item.slug);
     setTitle(item.title);
-    setEmoji(item.emoji);
     setDescription(item.description);
     setAccentColor(item.accentColor);
     setSortOrder(item.sortOrder);
@@ -72,7 +75,7 @@ export const AdminGiftsTab: React.FC<AdminGiftsTabProps> = ({
         id: editingId ?? undefined,
         slug: slug.trim().toLowerCase(),
         title: title.trim(),
-        emoji: emoji.trim() || '🎁',
+        emoji: '*',
         description: description.trim(),
         accentColor,
         illustrationUrl: illustrationUrl.trim() || null,
@@ -90,16 +93,16 @@ export const AdminGiftsTab: React.FC<AdminGiftsTabProps> = ({
       <CozyCard>
         <form onSubmit={handleSubmit} className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <h3 className="font-display font-extrabold text-sm text-[#853D50]">
-              {editingId ? 'Редактировать подарок' : 'Добавить подарок в каталог'}
+            <h3 className="font-editorial font-semibold text-xl text-[#672D3D]">
+              {editingId ? 'Редактировать подарок' : 'Добавить подарок в коллекцию'}
             </h3>
             {editingId && (
               <button
                 type="button"
                 onClick={resetForm}
-                className="text-xs font-bold text-[#D94B55] inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs font-semibold text-[#672D3D] inline-flex items-center gap-1 cursor-pointer"
               >
-                <X className="h-3.5 w-3.5" /> Отмена
+                <IconAtelierClose size={14} /> Отмена
               </button>
             )}
           </div>
@@ -108,47 +111,40 @@ export const AdminGiftsTab: React.FC<AdminGiftsTabProps> = ({
               type="text"
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
-              placeholder="slug (например: cocoa)"
+              placeholder="slug (напр. velvet_box)"
               required
-              className="rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 px-3 py-2 text-xs"
+              className="rounded-xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-3 py-2.5 text-xs text-[#302B2A]"
             />
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Название (Какао)"
+              placeholder="Название подарка"
               required
-              className="rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 px-3 py-2 text-xs"
+              className="rounded-xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-3 py-2.5 text-xs text-[#302B2A]"
             />
           </div>
           <input
             type="text"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Краткое описание подарка"
-            className="w-full rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 px-3 py-2 text-xs"
+            placeholder="Краткое описание для бутика"
+            className="w-full rounded-xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-3 py-2.5 text-xs text-[#302B2A]"
           />
-          <div className="grid grid-cols-3 gap-2">
-            <input
-              type="text"
-              value={emoji}
-              onChange={(e) => setEmoji(e.target.value)}
-              placeholder="Эмодзи"
-              className="rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 px-3 py-2 text-xs"
-            />
+          <div className="grid grid-cols-2 gap-2">
             <input
               type="text"
               value={accentColor}
               onChange={(e) => setAccentColor(e.target.value)}
-              placeholder="#D94B55"
-              className="rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 px-3 py-2 text-xs"
+              placeholder="#672D3D"
+              className="rounded-xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-3 py-2.5 text-xs text-[#302B2A]"
             />
             <input
               type="number"
               value={sortOrder}
               onChange={(e) => setSortOrder(Number(e.target.value))}
               placeholder="Порядок"
-              className="rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 px-3 py-2 text-xs"
+              className="rounded-xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-3 py-2.5 text-xs text-[#302B2A]"
             />
           </div>
           <div className="flex gap-2">
@@ -157,10 +153,10 @@ export const AdminGiftsTab: React.FC<AdminGiftsTabProps> = ({
               value={illustrationUrl}
               onChange={(e) => setIllustrationUrl(e.target.value)}
               placeholder="URL иллюстрации (или загрузите файл)"
-              className="flex-1 rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 px-3 py-2 text-xs"
+              className="flex-1 rounded-xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-3 py-2.5 text-xs text-[#302B2A]"
             />
-            <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#FFE7C7] px-3 py-2 text-xs font-bold text-[#853D50] cursor-pointer shrink-0">
-              <Upload className="h-3.5 w-3.5" />
+            <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#F5EBDD] border border-[#D9BC91]/55 px-3.5 py-2.5 text-xs font-semibold text-[#672D3D] cursor-pointer shrink-0">
+              <IconAtelierUpload size={14} />
               {uploading ? '...' : 'Файл'}
               <input
                 type="file"
@@ -170,8 +166,13 @@ export const AdminGiftsTab: React.FC<AdminGiftsTabProps> = ({
               />
             </label>
           </div>
-          <FestiveButton type="submit" fullWidth loading={saving} className="py-2 text-xs">
-            <Plus className="h-3.5 w-3.5" />
+          <FestiveButton
+            type="submit"
+            fullWidth
+            loading={saving}
+            className="py-2.5 min-h-[44px] text-xs"
+          >
+            <IconAtelierSpark size={15} />
             {editingId ? 'Сохранить изменения' : 'Добавить подарок'}
           </FestiveButton>
         </form>
@@ -184,28 +185,28 @@ export const AdminGiftsTab: React.FC<AdminGiftsTabProps> = ({
               slug={item.slug}
               accentColor={item.accentColor}
               illustrationUrl={item.illustrationUrl}
-              size={44}
+              size={46}
             />
             <div className="flex-1 min-w-0">
-              <p className="font-display font-extrabold text-sm text-[#853D50] truncate">
-                {item.title} ({item.slug})
+              <p className="font-editorial font-semibold text-lg text-[#672D3D] truncate">
+                {item.title}
               </p>
-              <p className="text-[11px] text-[#45363A]/65">
-                {item.isActive ? 'Активен' : 'Скрыт'} • Порядок: {item.sortOrder}
+              <p className="text-[11px] text-[#9B8C83] truncate">
+                {item.slug} • {item.isActive ? 'Активен' : 'Скрыт'} • #{item.sortOrder}
               </p>
             </div>
             <button
               type="button"
               aria-label={`Редактировать ${item.title}`}
               onClick={() => startEdit(item)}
-              className="h-8 w-8 rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 text-[#853D50] flex items-center justify-center cursor-pointer"
+              className="h-9 w-9 rounded-xl bg-[#FFF9F3] border border-[#D9BC91]/55 text-[#672D3D] flex items-center justify-center cursor-pointer"
             >
-              <Pencil className="h-3.5 w-3.5" />
+              <IconAtelierSettings size={15} />
             </button>
             <button
               type="button"
               onClick={() => void onUpsertGift({ ...item, isActive: !item.isActive })}
-              className="rounded-xl bg-[#FFF7EF] border border-[#853D50]/15 px-2.5 py-1.5 text-[11px] font-bold text-[#853D50] cursor-pointer"
+              className="rounded-xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-2.5 py-1.5 text-[11px] font-semibold text-[#672D3D] cursor-pointer"
             >
               {item.isActive ? 'Скрыть' : 'Включить'}
             </button>
@@ -213,9 +214,9 @@ export const AdminGiftsTab: React.FC<AdminGiftsTabProps> = ({
               type="button"
               aria-label={`Удалить ${item.title}`}
               onClick={() => void onDeleteGift(item.id)}
-              className="h-8 w-8 rounded-xl bg-[#D94B55]/12 text-[#D94B55] flex items-center justify-center cursor-pointer"
+              className="h-9 w-9 rounded-xl bg-[#672D3D]/10 text-[#672D3D] flex items-center justify-center cursor-pointer"
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              <IconAtelierTrash size={15} />
             </button>
           </CozyCard>
         ))}
