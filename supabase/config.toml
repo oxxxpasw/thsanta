@@ -1,0 +1,36 @@
+project_id = "secret-stocking"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 500
+
+[db]
+port = 54322
+major_version = 15
+
+[functions.auth-telegram]
+verify_jwt = false
+
+[functions.profile]
+verify_jwt = false
+
+[functions.stocking]
+verify_jwt = false
+
+[functions.gifts]
+verify_jwt = false
+
+[functions.opening]
+verify_jwt = false
+
+[functions.cards]
+verify_jwt = false
+
+[functions.notifications]
+verify_jwt = false
+
+[functions.admin]
+verify_jwt = false

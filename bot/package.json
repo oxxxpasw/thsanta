@@ -1,0 +1,11 @@
+{
+  "name": "@secret-stocking/bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --experimental-strip-types webhook/server.ts",
+    "build": "tsc --noEmit",
+    "start": "node --experimental-strip-types webhook/server.ts"
+  }
+}

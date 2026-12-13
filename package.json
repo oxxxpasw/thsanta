@@ -1,0 +1,33 @@
+{
+  "name": "secret-stocking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Secret Stocking — A Little Gift. A Big Feeling. Telegram Mini App",
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "bot"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=frontend run dev",
+    "build": "npm --workspace=frontend run build",
+    "preview": "npm --workspace=frontend run preview",
+    "typecheck": "tsc -p frontend/tsconfig.json --noEmit && tsc -p bot/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "bot:dev": "npm --workspace=bot run dev",
+    "bot:build": "npm --workspace=bot run build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.15.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}
