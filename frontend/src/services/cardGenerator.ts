@@ -3,14 +3,14 @@ import { APP_NAME, APP_TAGLINE, CARD_DIMENSIONS } from '@shared/constants/index.
 import type { CardFormat, CardTemplate } from '@shared/types/index.js';
 
 const ATELIER_CARD_COLORS = {
-  porcelain: '#FFF9F3',
-  warmIvory: '#F5EBDD',
-  champagne: '#D9BC91',
-  deepBurgundy: '#672D3D',
-  cherry: '#A64150',
-  forest: '#304B3D',
-  graphite: '#302B2A',
-  muted: '#9B8C83',
+  porcelain: '#FFF7EF',
+  warmIvory: '#FFF0DF',
+  champagne: '#F4D5AD',
+  deepBurgundy: '#D95B69',
+  cherry: '#E57481',
+  forest: '#6BA383',
+  graphite: '#4D3B3F',
+  muted: '#9A8085',
 } as const;
 
 export interface RenderCardInput {
@@ -37,7 +37,7 @@ export function getTemplateCopy(
   switch (template) {
     case 'waiting_gifts':
       return {
-        badge: 'CHRISTMAS ATELIER',
+        badge: 'НОВОГОДНИЙ НОСОК',
         headline: 'Мой носок ждёт подарки',
         subline: `${userName} собирает искренние пожелания до 31 декабря`,
       };
@@ -161,13 +161,13 @@ export async function generateCardPng(input: RenderCardInput): Promise<RenderedC
     drawAtelierStocking(ctx, centerX, pad + 265 + topShift * 0.7, input.format === '1080x1920' ? 1.42 : 1.18);
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = ATELIER_CARD_COLORS.deepBurgundy;
-    ctx.font = '600 64px "Cormorant Garamond", Georgia, serif';
+    ctx.fillStyle = '#5B3741';
+    ctx.font = '800 60px Nunito, "Nunito Sans", sans-serif';
     const textStartY = pad + (input.format === '1080x1920' ? 595 : 485);
     drawWrappedCenteredText(ctx, copy.headline, centerX, textStartY, width - pad * 2 - 120, 74);
 
     ctx.fillStyle = ATELIER_CARD_COLORS.graphite;
-    ctx.font = '500 30px Manrope, sans-serif';
+    ctx.font = '500 30px "Nunito Sans", Nunito, sans-serif';
     drawWrappedCenteredText(ctx, copy.subline, centerX, textStartY + 175, width - pad * 2 - 150, 44);
 
     const qrBoxY = height - pad - qrSize - 175;
@@ -310,7 +310,7 @@ function drawAtelierStocking(
   ctx.ellipse(22, 46, 52, 32, -0.22, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = '#4B1F2B';
+  ctx.fillStyle = '#C94D5B';
   ctx.beginPath();
   ctx.arc(54, 42, 20, 0, Math.PI * 2);
   ctx.fill();

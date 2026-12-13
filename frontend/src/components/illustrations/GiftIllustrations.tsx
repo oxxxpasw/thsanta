@@ -10,7 +10,7 @@ interface GiftIllustrationProps {
 
 export const GiftIllustration: React.FC<GiftIllustrationProps> = ({
   slug,
-  accentColor = '#672D3D',
+  accentColor = '#E66A77',
   illustrationUrl,
   size = 64,
   className = '',
@@ -27,7 +27,7 @@ export const GiftIllustration: React.FC<GiftIllustrationProps> = ({
     );
   }
 
-  const gradId = `atelier-gift-bg-${slug}-${size}`;
+  const gradId = `cartoon-gift-bg-${slug}-${size}`;
 
   return (
     <svg
@@ -41,171 +41,201 @@ export const GiftIllustration: React.FC<GiftIllustrationProps> = ({
     >
       <defs>
         <radialGradient id={gradId} cx="35%" cy="28%" r="72%">
-          <stop offset="0%" stopColor="#FFFDF9" />
-          <stop offset="65%" stopColor="#F5EBDD" />
-          <stop offset="100%" stopColor="#EADBC7" />
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="65%" stopColor="#FFF1E4" />
+          <stop offset="100%" stopColor="#FFE1CB" />
         </radialGradient>
       </defs>
       <circle cx="44" cy="44" r="40" fill={`url(#${gradId})`} />
-      <circle cx="44" cy="44" r="39.5" stroke="#D9BC91" strokeOpacity="0.45" />
-      {renderBoutiqueObject(slug, accentColor)}
+      <circle cx="44" cy="44" r="39" stroke="#F4D5AD" strokeWidth="1.8" />
+      {renderCartoonGift(slug, accentColor)}
     </svg>
   );
 };
 
-function renderBoutiqueObject(slug: string, accent: string): React.ReactNode {
+function renderCartoonGift(slug: string, accent: string): React.ReactNode {
+  const stroke = '#5C3E43';
   switch (slug) {
     case 'surprise':
       return (
         <g>
-          <rect x="23" y="34" width="42" height="30" rx="5" fill="#672D3D" />
-          <rect x="20" y="27" width="48" height="10" rx="3.5" fill="#7D384B" />
-          <rect x="41" y="27" width="6" height="37" fill="#D9BC91" />
-          <rect x="23" y="45" width="42" height="5" fill="#C9AB7E" />
-          <path d="M44 27C37 18 28 20 32 27H44Z" fill="#D9BC91" />
-          <path d="M44 27C51 18 60 20 56 27H44Z" fill="#E3CA9F" />
-          <circle cx="44" cy="27" r="3.2" fill="#A64150" />
+          <rect x="23" y="36" width="42" height="30" rx="8" fill="#E66A77" stroke={stroke} strokeWidth="2.2" />
+          <rect x="20" y="28" width="48" height="11" rx="5" fill="#F07D89" stroke={stroke} strokeWidth="2.2" />
+          <rect x="40" y="28" width="8" height="38" fill="#FFE4C7" stroke={stroke} strokeWidth="1.8" />
+          <path d="M44 28C36 17 25 20 29 28H44Z" fill="#F4C668" stroke={stroke} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M44 28C52 17 63 20 59 28H44Z" fill="#F9D686" stroke={stroke} strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="44" cy="28" r="3.5" fill="#FFE4C7" stroke={stroke} strokeWidth="1.8" />
         </g>
       );
     case 'warmth':
       return (
         <g>
           <path
-            d="M44 62C44 62 21 48 21 33.5C21 26 26.8 20.5 34 20.5C38.4 20.5 41.8 22.8 44 26.2C46.2 22.8 49.6 20.5 54 20.5C61.2 20.5 67 26 67 33.5C67 48 44 62 44 62Z"
-            fill="#672D3D"
+            d="M44 63C44 63 21 49 21 34C21 26.5 27 21 34 21C38.4 21 41.8 23.3 44 26.8C46.2 23.3 49.6 21 54 21C61 21 67 26.5 67 34C67 49 44 63 44 63Z"
+            fill="#E66A77"
+            stroke={stroke}
+            strokeWidth="2.2"
+            strokeLinejoin="round"
           />
-          <path
-            d="M44 58C44 58 25 46.5 25 34C25 28.4 29.3 24 34.8 24C38.6 24 41.9 26.2 44 29.5"
-            stroke="#D9BC91"
-            strokeOpacity="0.65"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          <circle cx="33" cy="31" r="3" fill="#FFF9F3" fillOpacity="0.22" />
+          <circle cx="37" cy="36" r="2" fill="#FFFDF9" />
+          <circle cx="51" cy="36" r="2" fill="#FFFDF9" />
+          <circle cx="33" cy="40" r="2.8" fill="#FFB5BE" />
+          <circle cx="55" cy="40" r="2.8" fill="#FFB5BE" />
+          <path d="M40 41C42 43.5 46 43.5 48 41" stroke="#FFFDF9" strokeWidth="1.8" strokeLinecap="round" />
         </g>
       );
     case 'hug':
       return (
         <g>
-          {/* Cashmere shawl / velvet ribbon wrap */}
-          <rect x="24" y="24" width="40" height="40" rx="14" fill="#F5EBDD" stroke="#D9BC91" strokeWidth="1.5" />
-          <path d="M26 40C35 34 53 34 62 40" stroke="#672D3D" strokeWidth="5" strokeLinecap="round" />
-          <path d="M26 48C35 42 53 42 62 48" stroke="#A64150" strokeWidth="3.5" strokeLinecap="round" />
-          <circle cx="44" cy="43" r="6.5" fill="#D9BC91" />
-          <circle cx="44" cy="43" r="3" fill="#672D3D" />
+          {/* Cute cartoon teddy bear */}
+          <circle cx="29" cy="28" r="7" fill="#DDA171" stroke={stroke} strokeWidth="2.2" />
+          <circle cx="59" cy="28" r="7" fill="#DDA171" stroke={stroke} strokeWidth="2.2" />
+          <circle cx="29" cy="28" r="3.5" fill="#F8C6B0" />
+          <circle cx="59" cy="28" r="3.5" fill="#F8C6B0" />
+          <circle cx="44" cy="45" r="20" fill="#E4AD80" stroke={stroke} strokeWidth="2.2" />
+          <ellipse cx="44" cy="50" rx="9" ry="7" fill="#FFF0E0" />
+          <circle cx="37" cy="41" r="2.2" fill={stroke} />
+          <circle cx="51" cy="41" r="2.2" fill={stroke} />
+          <circle cx="32" cy="46" r="3" fill="#FFA8B2" />
+          <circle cx="56" cy="46" r="3" fill="#FFA8B2" />
+          <ellipse cx="44" cy="47.5" rx="3" ry="2.2" fill={stroke} />
+          <path d="M41 52C42.5 54 45.5 54 47 52" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" />
         </g>
       );
     case 'star':
       return (
         <g>
           <path
-            d="M44 17L49.8 34.5L67.5 40.5L49.8 46.5L44 64L38.2 46.5L20.5 40.5L38.2 34.5L44 17Z"
-            fill="#D9BC91"
-            stroke="#672D3D"
-            strokeWidth="1.4"
+            d="M44 18L50.5 32.5L66 34.5L54.5 45.5L57.5 61L44 53.5L30.5 61L33.5 45.5L22 34.5L37.5 32.5L44 18Z"
+            fill="#F4C668"
+            stroke={stroke}
+            strokeWidth="2.2"
             strokeLinejoin="round"
           />
-          <path d="M44 23V58M27 40.5H61" stroke="#FFF9F3" strokeOpacity="0.55" strokeWidth="1.2" />
-          <circle cx="44" cy="40.5" r="4" fill="#672D3D" />
+          <circle cx="39" cy="41" r="2" fill={stroke} />
+          <circle cx="49" cy="41" r="2" fill={stroke} />
+          <circle cx="35.5" cy="45" r="2.5" fill="#F69CA7" />
+          <circle cx="52.5" cy="45" r="2.5" fill="#F69CA7" />
+          <path d="M41.5 46C43 47.8 45 47.8 46.5 46" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" />
         </g>
       );
     case 'snowflake':
       return (
-        <g stroke="#304B3D" strokeWidth="2.2" strokeLinecap="round">
-          <line x1="44" y1="18" x2="44" y2="70" />
-          <line x1="21.5" y1="31" x2="66.5" y2="57" />
-          <line x1="66.5" y1="31" x2="21.5" y2="57" />
-          <path d="M38 24L44 29L50 24" fill="none" />
-          <path d="M38 64L44 59L50 64" fill="none" />
-          <path d="M26 38L31 36L30 30" fill="none" />
-          <path d="M62 50L57 52L58 58" fill="none" />
-          <circle cx="44" cy="44" r="6" fill="#FFF9F3" stroke="#D9BC91" strokeWidth="2" />
+        <g stroke="#68A4C4" strokeWidth="3.2" strokeLinecap="round">
+          <line x1="44" y1="19" x2="44" y2="69" />
+          <line x1="22.5" y1="31.5" x2="65.5" y2="56.5" />
+          <line x1="65.5" y1="31.5" x2="22.5" y2="56.5" />
+          <path d="M38 25L44 30L50 25" fill="none" />
+          <path d="M38 63L44 58L50 63" fill="none" />
+          <path d="M26 39L32 37L31 30" fill="none" />
+          <path d="M62 49L56 51L57 58" fill="none" />
+          <circle cx="44" cy="44" r="7.5" fill="#E3F4FC" stroke={stroke} strokeWidth="2" />
+          <circle cx="41.5" cy="43.5" r="1.3" fill={stroke} stroke="none" />
+          <circle cx="46.5" cy="43.5" r="1.3" fill={stroke} stroke="none" />
         </g>
       );
     case 'letter':
       return (
         <g>
-          <rect x="20" y="28" width="48" height="32" rx="4" fill="#FFFDF9" stroke="#D9BC91" strokeWidth="1.6" />
-          <path d="M21 30L44 47L67 30" stroke="#672D3D" strokeWidth="1.6" strokeLinejoin="round" />
-          <circle cx="44" cy="46" r="7" fill="#672D3D" />
-          <circle cx="44" cy="46" r="4.2" stroke="#D9BC91" strokeWidth="1.2" />
+          <rect x="19" y="27" width="50" height="34" rx="8" fill="#FFFDF9" stroke={stroke} strokeWidth="2.2" />
+          <path d="M21 30L44 48L67 30" stroke={stroke} strokeWidth="2.2" strokeLinejoin="round" />
+          <path
+            d="M44 54C44 54 36 48.5 36 43.5C36 40.8 38.2 38.8 40.8 38.8C42.3 38.8 43.4 39.6 44 40.8C44.6 39.6 45.7 38.8 47.2 38.8C49.8 38.8 52 40.8 52 43.5C52 48.5 44 54 44 54Z"
+            fill="#E66A77"
+            stroke={stroke}
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
         </g>
       );
     case 'sweet':
       return (
         <g>
-          {/* Patisserie macaroon & ribbon */}
-          <ellipse cx="44" cy="36" rx="19" ry="9" fill="#D9BC91" />
-          <rect x="25" y="40" width="38" height="7" rx="3.5" fill="#672D3D" />
-          <ellipse cx="44" cy="51" rx="19" ry="9" fill="#C9AB7E" />
-          <path d="M32 34C38 31 50 31 56 34" stroke="#FFF9F3" strokeOpacity="0.65" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Cute smiling gingerbread cookie */}
+          <circle cx="44" cy="44" r="22" fill="#D99862" stroke={stroke} strokeWidth="2.2" />
+          <path
+            d="M23 41C28 36 33 44 38 39C43 34 47 43 52 38C56 34 61 41 65 39"
+            stroke="#FFFDF9"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+          <circle cx="37" cy="45" r="2.2" fill={stroke} />
+          <circle cx="51" cy="45" r="2.2" fill={stroke} />
+          <circle cx="33" cy="50" r="3" fill="#FFA4AE" />
+          <circle cx="55" cy="50" r="3" fill="#FFA4AE" />
+          <path d="M40 52C42 54.5 46 54.5 48 52" stroke={stroke} strokeWidth="2" strokeLinecap="round" />
         </g>
       );
     case 'flower':
       return (
         <g>
-          <path d="M44 46V68" stroke="#304B3D" strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M44 57C36 56 32 52 34 48C39 48 42 52 44 57Z" fill="#304B3D" />
-          <path d="M44 59C52 58 56 54 54 50C49 50 46 54 44 59Z" fill="#304B3D" />
-          <circle cx="44" cy="34" r="13" fill="#672D3D" />
-          <circle cx="38" cy="31" r="7" fill="#A64150" />
-          <circle cx="50" cy="31" r="7" fill="#A64150" />
-          <circle cx="44" cy="35" r="5.5" fill="#4D202C" />
-          <path d="M40 33C42 30 46 30 48 33" stroke="#D9BC91" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M44 48V68" stroke="#6BA383" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M44 58C35 58 31 53 33 49C38 49 42 53 44 58Z" fill="#74AE8B" stroke={stroke} strokeWidth="1.8" />
+          <path d="M44 60C53 60 57 55 55 51C50 51 46 55 44 60Z" fill="#89C4A0" stroke={stroke} strokeWidth="1.8" />
+          <circle cx="44" cy="27" r="8" fill="#F07B87" stroke={stroke} strokeWidth="2" />
+          <circle cx="34" cy="34" r="8" fill="#F07B87" stroke={stroke} strokeWidth="2" />
+          <circle cx="54" cy="34" r="8" fill="#F07B87" stroke={stroke} strokeWidth="2" />
+          <circle cx="38" cy="43" r="8" fill="#E66A77" stroke={stroke} strokeWidth="2" />
+          <circle cx="50" cy="43" r="8" fill="#E66A77" stroke={stroke} strokeWidth="2" />
+          <circle cx="44" cy="36" r="7.5" fill="#F4C668" stroke={stroke} strokeWidth="2" />
         </g>
       );
     case 'luck':
       return (
         <g>
-          <path d="M44 47C44 58 41 64 37 68" stroke="#304B3D" strokeWidth="2.4" strokeLinecap="round" />
-          <circle cx="36" cy="34" r="9" fill="#304B3D" />
-          <circle cx="52" cy="34" r="9" fill="#304B3D" />
-          <circle cx="36" cy="47" r="9" fill="#3D5D4C" />
-          <circle cx="52" cy="47" r="9" fill="#3D5D4C" />
-          <circle cx="44" cy="40.5" r="4" fill="#D9BC91" />
+          <path d="M44 47C44 58 41 64 37 68" stroke="#5B9573" strokeWidth="3.2" strokeLinecap="round" />
+          <circle cx="36" cy="34" r="9.5" fill="#74AE8B" stroke={stroke} strokeWidth="2" />
+          <circle cx="52" cy="34" r="9.5" fill="#88C29F" stroke={stroke} strokeWidth="2" />
+          <circle cx="36" cy="48" r="9.5" fill="#88C29F" stroke={stroke} strokeWidth="2" />
+          <circle cx="52" cy="48" r="9.5" fill="#74AE8B" stroke={stroke} strokeWidth="2" />
+          <circle cx="44" cy="41" r="4.5" fill="#F4C668" stroke={stroke} strokeWidth="1.8" />
         </g>
       );
     case 'magic':
       return (
         <g>
-          {/* Atelier candle & flame */}
-          <rect x="34" y="39" width="20" height="27" rx="3" fill="#FFFDF9" stroke="#D9BC91" strokeWidth="1.5" />
-          <rect x="34" y="51" width="20" height="6" fill="#672D3D" />
-          <line x1="44" y1="33" x2="44" y2="39" stroke="#302B2A" strokeWidth="1.6" />
-          <path d="M44 19C48 24 49 29 44 33C39 29 40 24 44 19Z" fill="#D9BC91" />
-          <path d="M44 23C46 26 46.5 29 44 31C41.5 29 42 26 44 23Z" fill="#A64150" />
+          <line x1="25" y1="63" x2="49" y2="39" stroke="#C58B61" strokeWidth="4.5" strokeLinecap="round" />
+          <path
+            d="M52 20L55.5 29L65 31L57.5 37.5L59.5 47L51 42L42.5 47L44.5 37.5L37 31L46.5 29L52 20Z"
+            fill="#F4C668"
+            stroke={stroke}
+            strokeWidth="2.1"
+            strokeLinejoin="round"
+          />
+          <circle cx="29" cy="32" r="2.8" fill="#E66A77" />
+          <circle cx="63" cy="54" r="2.5" fill="#74AE8B" />
         </g>
       );
     case 'joy':
       return (
         <g>
-          {/* Glass bauble ornament with champagne cap */}
-          <rect x="40" y="19" width="8" height="6" rx="1.5" fill="#D9BC91" />
-          <circle cx="44" cy="17" r="3" stroke="#D9BC91" strokeWidth="1.5" />
-          <circle cx="44" cy="45" r="20" fill="#A64150" />
-          <path d="M25 45H63" stroke="#D9BC91" strokeWidth="2.5" />
-          <ellipse cx="36" cy="37" rx="4" ry="8" fill="#FFF9F3" fillOpacity="0.28" transform="rotate(-22 36 37)" />
+          <path d="M44 58C44 64 41 67 45 71" stroke={stroke} strokeWidth="2" strokeLinecap="round" />
+          <ellipse cx="44" cy="38" rx="18" ry="21" fill="#F07B87" stroke={stroke} strokeWidth="2.2" />
+          <path d="M35 28C32 32 32 38 34 42" stroke="#FFFDF9" strokeOpacity="0.65" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="40" cy="39" r="2" fill={stroke} />
+          <circle cx="49" cy="39" r="2" fill={stroke} />
+          <path d="M42 44C43.5 45.8 45.5 45.8 47 44" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" />
         </g>
       );
     case 'dream':
       return (
         <g>
           <path
-            d="M49 20C36.8 21.5 28 31.8 28 44C28 57.2 38.8 68 52 68C56.6 68 61 66.6 64.6 64.2C53.6 63.6 44.8 54.4 44.8 43.2C44.8 33.4 51.4 25.1 60.4 22.8C56.8 21 53 20 49 20Z"
-            fill="#672D3D"
+            d="M49 21C37 22.5 28 32.5 28 44.5C28 57.5 38.5 68 51.5 68C56 68 60.5 66.5 64 64C53 63.5 44.5 54.5 44.5 43.5C44.5 34 51 25.8 59.8 23.5C56.4 21.8 52.8 21 49 21Z"
+            fill="#F4C668"
+            stroke={stroke}
+            strokeWidth="2.2"
+            strokeLinejoin="round"
           />
-          <path
-            d="M55 29L57 34L62 36L57 38L55 43L53 38L48 36L53 34L55 29Z"
-            fill="#D9BC91"
-          />
+          <path d="M56 30L58 35L63 37L58 39L56 44L54 39L49 37L54 35L56 30Z" fill="#E66A77" />
         </g>
       );
     default:
       return (
         <g>
-          <rect x="24" y="34" width="40" height="28" rx="4" fill={accent} />
-          <rect x="21" y="27" width="46" height="9" rx="3" fill="#D9BC91" />
-          <rect x="41" y="27" width="6" height="35" fill="#FFF9F3" />
+          <rect x="24" y="34" width="40" height="28" rx="7" fill={accent} stroke={stroke} strokeWidth="2.2" />
+          <rect x="21" y="27" width="46" height="10" rx="4" fill="#FFE4C7" stroke={stroke} strokeWidth="2.2" />
+          <rect x="41" y="27" width="6" height="35" fill="#FFFDF9" />
         </g>
       );
   }

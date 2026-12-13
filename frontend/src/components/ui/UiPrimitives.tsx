@@ -29,10 +29,10 @@ export const FestiveButton: React.FC<ButtonProps> = ({
     primary: 'atelier-velvet-cta hover:brightness-105 active:scale-[0.985]',
     secondary: 'atelier-champagne-cta hover:brightness-[0.98] active:scale-[0.985]',
     outline:
-      'bg-[#FFF9F3] text-[#672D3D] border border-[#D9BC91]/70 hover:bg-[#F5EBDD]/60 active:scale-[0.985]',
-    ghost: 'bg-transparent text-[#672D3D] hover:bg-[#F5EBDD]/70 active:scale-[0.985]',
+      'bg-[#FFFDF9] text-[#5B3741] border border-[#F0D4C2] hover:bg-[#FFF0DF]/65 active:scale-[0.985]',
+    ghost: 'bg-transparent text-[#5B3741] hover:bg-[#FFF0DF]/70 active:scale-[0.985]',
     danger:
-      'bg-[#302B2A] text-[#FFF9F3] hover:bg-[#443d3c] active:scale-[0.985] shadow-sm',
+      'bg-[#C94D5B] text-[#FFFDFB] hover:bg-[#b74250] active:scale-[0.985] shadow-sm',
   };
 
   return (
@@ -56,21 +56,21 @@ export const FestiveButton: React.FC<ButtonProps> = ({
 
 export const AtelierDivider: React.FC<{ label?: string }> = ({ label }) => (
   <div className="flex items-center gap-3 my-1">
-    <span className="h-px flex-1 bg-[#D9BC91]/45" />
+    <span className="h-px flex-1 bg-[#F0D4C2]" />
     {label ? (
-      <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9B8C83]">
+      <span className="text-[11px] font-bold tracking-wide text-[#9A8085]">
         {label}
       </span>
     ) : (
-      <span className="h-1.5 w-1.5 rotate-45 bg-[#D9BC91]/70" />
+      <span className="h-1.5 w-1.5 rounded-full bg-[#F4C668]" />
     )}
-    <span className="h-px flex-1 bg-[#D9BC91]/45" />
+    <span className="h-px flex-1 bg-[#F0D4C2]" />
   </div>
 );
 
 export const AtelierSkeleton: React.FC<{ className?: string }> = ({ className = 'h-24 w-full' }) => (
   <div
-    className={`animate-pulse rounded-[24px] bg-gradient-to-r from-[#F5EBDD] via-[#FFF9F3] to-[#F5EBDD] border border-[#D9BC91]/30 ${className}`}
+    className={`animate-pulse rounded-[24px] bg-gradient-to-r from-[#FFF0E1] via-[#FFF9F3] to-[#FFF0E1] border border-[#F0D4C2] ${className}`}
     aria-hidden="true"
   />
 );
@@ -81,9 +81,9 @@ export const ToastBanner: React.FC<{
 }> = ({ message, tone = 'success' }) => {
   if (!message) return null;
   const tones = {
-    success: 'bg-[#304B3D] text-[#FFF9F3] border border-[#D9BC91]/40',
-    error: 'bg-[#672D3D] text-[#FFF9F3] border border-[#D9BC91]/40',
-    info: 'bg-[#302B2A] text-[#FFF9F3] border border-[#D9BC91]/40',
+    success: 'bg-[#6BA383] text-[#FFFDFB] border border-[#BFE0CB]',
+    error: 'bg-[#D95B69] text-[#FFFDFB] border border-[#F6C8CF]',
+    info: 'bg-[#5B3741] text-[#FFFDFB] border border-[#F4D5AD]/50',
   };
   return (
     <motion.div

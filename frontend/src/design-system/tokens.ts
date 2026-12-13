@@ -1,14 +1,14 @@
 import type { Transition, Variants } from 'framer-motion';
 
 export const ATELIER_COLORS = {
-  porcelain: '#FFF9F3',
-  warmIvory: '#F5EBDD',
-  champagne: '#D9BC91',
-  deepBurgundy: '#672D3D',
-  cherry: '#A64150',
-  forest: '#304B3D',
-  graphite: '#302B2A',
-  muted: '#9B8C83',
+  porcelain: '#FFF7EF',
+  warmIvory: '#FDF1E6',
+  champagne: '#F4D5AD',
+  deepBurgundy: '#D95B69',
+  cherry: '#E57481',
+  forest: '#6BA383',
+  graphite: '#4D3B3F',
+  muted: '#9A8085',
 } as const;
 
 export const ATELIER_SPACING = {
@@ -29,13 +29,13 @@ export const ATELIER_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 export const atelierSpring: Transition = {
   type: 'spring',
-  stiffness: 260,
-  damping: 26,
-  mass: 0.9,
+  stiffness: 280,
+  damping: 22,
+  mass: 0.85,
 };
 
 export const atelierSmooth: Transition = {
-  duration: 0.42,
+  duration: 0.36,
   ease: ATELIER_EASE,
 };
 
@@ -44,12 +44,12 @@ export const atelierPageVariants: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: ATELIER_EASE },
+    transition: { duration: 0.35, ease: ATELIER_EASE },
   },
   exit: {
     opacity: 0,
     y: -8,
-    transition: { duration: 0.22, ease: ATELIER_EASE },
+    transition: { duration: 0.2, ease: ATELIER_EASE },
   },
 };
 
@@ -58,17 +58,17 @@ export const atelierStaggerContainer: Variants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.06,
-      delayChildren: 0.04,
+      staggerChildren: 0.05,
+      delayChildren: 0.03,
     },
   },
 };
 
 export const atelierItemVariants: Variants = {
-  hidden: { opacity: 0, y: 10 },
+  hidden: { opacity: 0, y: 8 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.36, ease: ATELIER_EASE },
+    transition: { duration: 0.32, ease: ATELIER_EASE },
   },
 };

@@ -11,7 +11,10 @@ import type {
   ThreadsProfileLookup,
 } from '@shared/types/index.js';
 import { GiftBoutiqueCatalog } from '@/components/gifts/GiftBoutiqueCatalog';
-import { StockingIllustration } from '@/components/illustrations/ChristmasArt';
+import {
+  CartoonSealedLetterIllustration,
+  StockingIllustration,
+} from '@/components/illustrations/ChristmasArt';
 import { GiftIllustration } from '@/components/illustrations/GiftIllustrations';
 import { AtelierSkeleton, CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
 import {
@@ -181,22 +184,18 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
         transition={atelierSmooth}
       >
         <CozyCard className="space-y-5 overflow-hidden">
-          <div className="mx-auto w-56 h-40 rounded-[22px] overflow-hidden border border-[#D9BC91]/55 shadow-sm">
-            <img
-              src="/assets/atelier-sealed-letter.jpg"
-              alt="Запечатанное поздравление"
-              className="w-full h-full object-cover"
-            />
+          <div className="flex justify-center">
+            <CartoonSealedLetterIllustration size={200} />
           </div>
 
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#304B3D]">
-              Доставлено в ателье
+            <span className="text-[11px] font-bold tracking-wide text-[#6BA383]">
+              Отправлено с теплом
             </span>
-            <h2 className="mt-1 font-editorial font-semibold text-3xl text-[#672D3D]">
+            <h2 className="mt-1 font-editorial font-extrabold text-3xl text-[#5B3741]">
               Подарок запечатан и доставлен!
             </h2>
-            <p className="mt-2 text-xs text-[#9B8C83] leading-relaxed">
+            <p className="mt-2 text-xs text-[#9A8085] leading-relaxed">
               Твоё пожелание бережно спрятано в носке. Получатель сможет открыть его 31 декабря.
             </p>
           </div>

@@ -74,7 +74,7 @@ export const AdminRoutes: React.FC<AdminRoutesProps> = ({ onExit, onNotify }) =>
         <button
           type="button"
           onClick={onExit}
-          className="inline-flex items-center gap-1.5 text-xs font-ui font-semibold text-[#672D3D] cursor-pointer min-h-[40px]"
+          className="inline-flex items-center gap-1.5 text-xs font-ui font-semibold text-[#5B3741] cursor-pointer min-h-[40px]"
         >
           <IconAtelierBack size={16} />
           Выйти из /admin
@@ -83,17 +83,17 @@ export const AdminRoutes: React.FC<AdminRoutesProps> = ({ onExit, onNotify }) =>
           type="button"
           onClick={() => void loadData()}
           aria-label="Обновить данные"
-          className="h-10 w-10 rounded-full bg-[#F5EBDD] border border-[#D9BC91]/55 flex items-center justify-center text-[#672D3D] cursor-pointer"
+          className="h-10 w-10 rounded-full bg-[#FFF0DF] border border-[#F4D5AD] flex items-center justify-center text-[#C94D5B] cursor-pointer"
         >
           <IconAtelierRefresh size={16} />
         </button>
       </div>
 
       <div>
-        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9B8C83]">
-          Atelier Console
+        <span className="text-[11px] font-bold tracking-wide text-[#9A8085]">
+          Управление проектом
         </span>
-        <h1 className="font-editorial font-semibold text-3xl text-[#672D3D] mt-0.5">
+        <h1 className="font-editorial font-extrabold text-3xl text-[#5B3741] mt-0.5">
           Панель администратора
         </h1>
       </div>

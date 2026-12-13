@@ -220,15 +220,15 @@ export function App() {
       <MotionConfig reducedMotion="user">
         <div className="min-h-screen atelier-canvas flex items-center justify-center p-6 text-center">
           <div className="max-w-sm atelier-surface rounded-[28px] p-6 space-y-2.5">
-            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9B8C83]">
-              Christmas Atelier
+            <span className="text-[11px] font-bold tracking-wide text-[#9A8085]">
+              Новогоднее обновление
             </span>
-            <h1 className="font-editorial font-semibold text-2xl text-[#672D3D]">
+            <h1 className="font-editorial font-extrabold text-2xl text-[#5B3741]">
               Плановое обновление
             </h1>
-            <p className="text-xs text-[#9B8C83] leading-relaxed">
-              Ателье ненадолго закрыто на техническое обслуживание. Пожалуйста, загляните через
-              несколько минут.
+            <p className="text-xs text-[#9A8085] leading-relaxed">
+              Приложение ненадолго закрыто на техническое обслуживание. Пожалуйста, загляните
+              через несколько минут.
             </p>
           </div>
         </div>
@@ -238,7 +238,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen atelier-canvas text-[#302B2A]">
+      <div className="relative min-h-screen overflow-x-clip atelier-canvas text-[#4D3B3F]">
         <SnowfallOverlay density="light" />
         <ToastBanner message={toast?.message ?? null} tone={toast?.tone} />
 

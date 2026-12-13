@@ -31,14 +31,14 @@ export const GiftBoutiqueCatalog: React.FC<GiftBoutiqueCatalogProps> = ({
               triggerHaptic('light');
               onSelect(gift);
             }}
-            className={`relative flex flex-col items-center p-4 rounded-[24px] border text-center transition-all cursor-pointer min-h-[156px] ${
+            className={`relative flex flex-col items-center p-4 rounded-[24px] border-[1.5px] text-center transition-all cursor-pointer min-h-[156px] ${
               isSelected
-                ? 'bg-[#FFF9F3] border-[#672D3D] ring-2 ring-[#672D3D]/15 shadow-[var(--shadow-atelier)]'
-                : 'bg-[#FFF9F3]/80 border-[#D9BC91]/45 hover:border-[#D9BC91]'
+                ? 'bg-[#FFFDF9] border-[#E66A77] ring-2 ring-[#E66A77]/20 shadow-[var(--shadow-atelier)]'
+                : 'bg-[#FFFDF9]/90 border-[#F0D4C2] hover:border-[#E66A77]/60'
             }`}
           >
             {isSelected && (
-              <span className="absolute top-3 right-3 h-5 w-5 rounded-full bg-[#672D3D] text-[#FFF9F3] flex items-center justify-center">
+              <span className="absolute top-3 right-3 h-5 w-5 rounded-full bg-[#E66A77] text-[#FFFDFB] flex items-center justify-center">
                 <IconAtelierCheck size={12} strokeWidth={2.2} />
               </span>
             )}
@@ -50,11 +50,11 @@ export const GiftBoutiqueCatalog: React.FC<GiftBoutiqueCatalogProps> = ({
               size={64}
             />
 
-            <span className="mt-2.5 font-editorial font-semibold text-lg text-[#672D3D] leading-tight">
+            <span className="mt-2.5 font-editorial font-bold text-base text-[#5B3741] leading-tight">
               {gift.title}
             </span>
             {gift.description && (
-              <span className="mt-1 text-[11px] text-[#9B8C83] leading-snug line-clamp-2">
+              <span className="mt-1 text-[11px] text-[#9A8085] leading-snug line-clamp-2">
                 {gift.description}
               </span>
             )}

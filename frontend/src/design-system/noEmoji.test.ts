@@ -18,7 +18,7 @@ function collectSourceFiles(dir: string): string[] {
 
 const EMOJI_REGEX = /\p{Extended_Pictographic}/u;
 
-describe('Christmas Atelier UI zero-emoji audit', () => {
+describe('Cute Cartoon Christmas UI audit', () => {
   it('contains zero emoji in all frontend/src and admin/src source files', () => {
     const files = [
       ...collectSourceFiles(path.resolve(process.cwd(), 'frontend/src')),
@@ -33,10 +33,15 @@ describe('Christmas Atelier UI zero-emoji audit', () => {
     }
   });
 
-  it('includes local studio 3D renders in frontend/public/assets', () => {
-    const assetsDir = path.resolve(process.cwd(), 'frontend/public/assets');
-    expect(fs.existsSync(path.join(assetsDir, 'atelier-hero-stocking.jpg'))).toBe(true);
-    expect(fs.existsSync(path.join(assetsDir, 'atelier-gift-box.jpg'))).toBe(true);
-    expect(fs.existsSync(path.join(assetsDir, 'atelier-sealed-letter.jpg'))).toBe(true);
+  it('uses hand-drawn cartoon illustrations instead of photorealistic static JPGs and keeps vertical scroll unlocked', () => {
+    const pagesDir = path.resolve(process.cwd(), 'frontend/src/pages');
+    for (const file of collectSourceFiles(pagesDir)) {
+      const content = fs.readFileSync(file, 'utf8');
+      expect(content).not.toMatch(/\/assets\/atelier-.*\.jpg/);
+    }
+
+    const css = fs.readFileSync(path.resolve(process.cwd(), 'frontend/src/styles/index.css'), 'utf8');
+    expect(css).not.toMatch(/html,\s*body\s*\{[^}]*overflow-x:\s*hidden/s);
+    expect(css).toMatch(/touch-action:\s*pan-y/);
   });
 });

@@ -35,10 +35,10 @@ const STOCKING_VARIANTS: Array<{
   label: string;
   swatch: string;
 }> = [
-  { id: 'classic', label: 'Бордовый бархат', swatch: '#672D3D' },
-  { id: 'deer', label: 'Тёплый графит', swatch: '#3E322D' },
-  { id: 'snowman', label: 'Зимний хвойный', swatch: '#304B3D' },
-  { id: 'starlight', label: 'Вишнёвый шёлк', swatch: '#A64150' },
+  { id: 'classic', label: 'Клубничный носок', swatch: '#E66A77' },
+  { id: 'deer', label: 'Тёплый оленёнок', swatch: '#E8A87C' },
+  { id: 'snowman', label: 'Мятный снеговик', swatch: '#7DB896' },
+  { id: 'starlight', label: 'Нежная звёздочка', swatch: '#C97A8F' },
 ];
 
 export const ProfilePage: React.FC<ProfilePageProps> = ({

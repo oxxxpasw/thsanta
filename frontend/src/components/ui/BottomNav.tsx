@@ -35,7 +35,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   return (
     <nav
       aria-label="Основная навигация"
-      className="fixed bottom-0 inset-x-0 z-30 bg-[#FFF9F3]/92 backdrop-blur-xl border-t border-[#D9BC91]/35 safe-area-bottom"
+      className="fixed bottom-0 inset-x-0 z-30 bg-[#FFF7EF]/92 backdrop-blur-xl border-t border-[#F0D4C2]/80 safe-area-bottom"
     >
       <div className="mx-auto max-w-md px-4 pt-2 grid grid-cols-4 gap-1.5">
         {NAV_ITEMS.map(({ id, label, Icon }) => {
@@ -53,20 +53,20 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                 onNavigate(id);
               }}
               className={`relative flex flex-col items-center justify-center py-2 px-1 min-h-[52px] rounded-2xl transition-colors cursor-pointer ${
-                active ? 'text-[#672D3D]' : 'text-[#9B8C83] hover:text-[#302B2A]'
+                active ? 'text-[#C94D5B]' : 'text-[#9A8085] hover:text-[#4D3B3F]'
               }`}
             >
               {active && (
                 <motion.span
                   layoutId="atelier-nav-pill"
-                  className="absolute inset-0 rounded-2xl bg-[#F5EBDD] border border-[#D9BC91]/45 -z-10"
+                  className="absolute inset-0 rounded-2xl bg-[#FFF0DF] border border-[#F4D5AD] -z-10"
                   transition={atelierSpring}
                 />
               )}
               <div className="relative">
-                <Icon size={20} strokeWidth={active ? 1.85 : 1.5} />
+                <Icon size={20} strokeWidth={active ? 2 : 1.6} />
                 {id === 'gifts' && giftCount > 0 && (
-                  <span className="absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#672D3D] text-[#FFF9F3] text-[10px] font-bold flex items-center justify-center tabular-nums border border-[#FFF9F3]">
+                  <span className="absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#E66A77] text-[#FFFDFB] text-[10px] font-bold flex items-center justify-center tabular-nums border border-[#FFF7EF]">
                     {giftCount > 99 ? '99+' : giftCount}
                   </span>
                 )}

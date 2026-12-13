@@ -23,4 +23,31 @@ test.describe('Secret Stocking PWA / Mini App smoke checks', () => {
     await expect(page.getByText(/Открой через Telegram/i)).toBeVisible();
     await expect(page.getByText(/Панель администратора/i)).not.toBeVisible();
   });
+
+  test('allows vertical page scrolling up and down on compact mobile viewports', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 320 });
+    await page.goto('/');
+    await expect(page.getByText(/Открой через Telegram/i)).toBeVisible();
+
+    const scrollStatsBefore = await page.evaluate(() => ({
+      scrollHeight: document.documentElement.scrollHeight,
+      innerHeight: window.innerHeight,
+      bodyScrollHeight: document.body.scrollHeight,
+      htmlOverflowY: getComputedStyle(document.documentElement).overflowY,
+      bodyOverflowY: getComputedStyle(document.body).overflowY,
+    }));
+
+    expect(scrollStatsBefore.scrollHeight).toBeGreaterThan(scrollStatsBefore.innerHeight);
+
+    await page.mouse.move(180, 160);
+    await page.mouse.wheel(0, 400);
+    await page.waitForTimeout(150);
+    const scrolledDown = await page.evaluate(() => window.scrollY || document.documentElement.scrollTop || document.body.scrollTop);
+    expect(scrolledDown, JSON.stringify(scrollStatsBefore)).toBeGreaterThan(0);
+
+    await page.mouse.wheel(0, -400);
+    await page.waitForTimeout(150);
+    const scrolledUp = await page.evaluate(() => window.scrollY || document.documentElement.scrollTop || document.body.scrollTop);
+    expect(scrolledUp).toBeLessThan(scrolledDown);
+  });
 });

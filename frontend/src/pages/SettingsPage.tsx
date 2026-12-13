@@ -122,10 +122,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           <IconAtelierBack size={18} />
         </button>
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9B8C83]">
-            Параметры ателье
+          <span className="text-[11px] font-bold tracking-wide text-[#9A8085]">
+            Параметры профиля
           </span>
-          <h1 className="font-editorial font-semibold text-3xl text-[#672D3D] leading-none mt-0.5">
+          <h1 className="font-editorial font-extrabold text-3xl text-[#5B3741] leading-none mt-0.5">
             Настройки
           </h1>
         </div>

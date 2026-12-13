@@ -120,13 +120,13 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
       transition={atelierSmooth}
     >
       <div className="pt-2">
-        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9B8C83]">
-          Ателье открыток
+        <span className="text-[11px] font-bold tracking-wide text-[#9A8085]">
+          Праздничная открытка
         </span>
-        <h1 className="font-editorial font-semibold text-3xl text-[#672D3D] mt-0.5">
+        <h1 className="font-editorial font-extrabold text-3xl text-[#5B3741] mt-0.5">
           Генератор открыток
         </h1>
-        <p className="text-xs text-[#9B8C83] mt-1">
+        <p className="text-xs text-[#9A8085] mt-1">
           Именной PNG с персональным QR-кодом для Stories, Telegram и Threads
         </p>
       </div>
@@ -147,8 +147,8 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
                 onClick={() => setFormat(f)}
                 className={`rounded-2xl p-2.5 border text-center transition-all cursor-pointer min-h-[56px] ${
                   active
-                    ? 'bg-[#672D3D] text-[#FFF9F3] border-[#672D3D] shadow-sm'
-                    : 'bg-[#FFF9F3] text-[#302B2A] border-[#D9BC91]/50'
+                    ? 'bg-[#E66A77] text-[#FFFDFB] border-[#E66A77] shadow-sm'
+                    : 'bg-[#FFFDF9] text-[#4D3B3F] border-[#F0D4C2]'
                 }`}
               >
                 <div className="font-ui font-bold text-xs tabular-nums">{meta.label}</div>

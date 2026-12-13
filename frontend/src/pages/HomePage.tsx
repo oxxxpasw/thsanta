@@ -74,37 +74,37 @@ export const HomePage: React.FC<HomePageProps> = ({
         className="flex items-start justify-between gap-3 pt-2"
       >
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9B8C83]">
-            Christmas Atelier
+          <p className="text-[11px] font-bold tracking-wide text-[#9A8085]">
+            Тёплый новогодний носок
           </p>
-          <h1 className="font-editorial font-semibold text-3xl text-[#672D3D] leading-tight truncate mt-0.5">
+          <h1 className="font-editorial font-extrabold text-3xl text-[#5B3741] leading-tight truncate mt-0.5">
             Привет, {user.displayName}!
           </h1>
         </div>
         <span
           className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-ui font-semibold border ${
             submissionsActive
-              ? 'bg-[#304B3D]/10 text-[#304B3D] border-[#304B3D]/25'
-              : 'bg-[#672D3D]/10 text-[#672D3D] border-[#672D3D]/20'
+              ? 'bg-[#EAF5EE] text-[#4C8765] border-[#BFE0CB]'
+              : 'bg-[#FDECEF] text-[#C94D5B] border-[#F6C8CF]'
           }`}
         >
           <span
             className={`h-1.5 w-1.5 rounded-full ${
-              submissionsActive ? 'bg-[#304B3D]' : 'bg-[#672D3D]'
+              submissionsActive ? 'bg-[#6BA383]' : 'bg-[#E66A77]'
             }`}
           />
           {submissionsActive ? 'Приём открыт' : 'Приём закрыт'}
         </span>
       </motion.header>
 
-      {/* Main 3D Studio Stage */}
+      {/* Cozy Cartoon Stocking Stage */}
       <motion.section variants={atelierItemVariants}>
-        <CozyCard className="relative overflow-hidden text-center pt-6 pb-6">
-          <div className="mb-4">
-            <p className="font-editorial font-semibold text-xs uppercase tracking-[0.28em] text-[#9B8C83]">
+        <CozyCard className="relative overflow-hidden text-center pt-5 pb-6">
+          <div className="mb-2">
+            <p className="font-editorial font-extrabold text-sm tracking-wide text-[#C94D5B]">
               {APP_NAME}
             </p>
-            <p className="font-editorial italic text-sm text-[#672D3D]/80 mt-0.5">
+            <p className="font-ui text-xs text-[#9A8085] mt-0.5">
               {APP_TAGLINE}
             </p>
           </div>
@@ -115,10 +115,10 @@ export const HomePage: React.FC<HomePageProps> = ({
             isOpen={openingReached && Boolean(stocking.openedAt)}
           />
 
-          <div className="mt-5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF9F3] border border-[#D9BC91]/65 px-4 py-2 shadow-2xs">
-              <IconAtelierGift size={16} className="text-[#672D3D]" />
-              <span className="font-ui font-semibold text-xs text-[#672D3D]">
+          <div className="mt-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF7EF] border border-[#F4D5AD] px-4 py-2 shadow-2xs">
+              <IconAtelierGift size={16} className="text-[#E66A77]" />
+              <span className="font-ui font-bold text-xs text-[#5B3741]">
                 {stocking.giftCount === 0
                   ? 'Пока 0 подарков — поделись ссылкой'
                   : `В носке ${stocking.giftCount} ${pluralizeGifts(stocking.giftCount)}`}
@@ -126,8 +126,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             {!openingReached && (
-              <p className="mt-3 text-xs text-[#9B8C83] flex items-center justify-center gap-1.5">
-                <IconAtelierLock size={14} className="text-[#672D3D]/75" />
+              <p className="mt-3 text-xs text-[#9A8085] flex items-center justify-center gap-1.5">
+                <IconAtelierLock size={14} className="text-[#C94D5B]/80" />
                 Пожелания надёжно запечатаны до 31 декабря
               </p>
             )}
@@ -163,13 +163,13 @@ export const HomePage: React.FC<HomePageProps> = ({
       {onSendToThreads && (
         <motion.section variants={atelierItemVariants}>
           <CozyCard className="space-y-3">
-            <div className="flex items-center gap-2 text-[#672D3D]">
-              <IconAtelierAt size={17} />
-              <h2 className="font-editorial font-semibold text-xl leading-none">
+            <div className="flex items-center gap-2 text-[#5B3741]">
+              <IconAtelierAt size={17} className="text-[#E66A77]" />
+              <h2 className="font-editorial font-bold text-lg leading-none">
                 Подарить человеку из Threads
               </h2>
             </div>
-            <p className="text-xs text-[#9B8C83] leading-relaxed">
+            <p className="text-xs text-[#9A8085] leading-relaxed">
               Введи @username любого пользователя Threads — мы найдём профиль и сохраним подарок
               в его персональном носке.
             </p>
@@ -180,7 +180,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onChange={(e) => setThreadsInput(e.target.value)}
                 placeholder="@username"
                 aria-label="Username в Threads"
-                className="flex-1 min-h-[48px] rounded-2xl bg-[#FFF9F3] border border-[#D9BC91]/55 px-4 py-3 text-sm text-[#302B2A] placeholder:text-[#9B8C83]/70 focus:outline-none focus:border-[#672D3D]"
+                className="flex-1 min-h-[48px] rounded-2xl bg-[#FFFDF9] border border-[#F0D4C2] px-4 py-3 text-sm text-[#4D3B3F] placeholder:text-[#9A8085]/75 focus:outline-none focus:border-[#E66A77]"
               />
               <FestiveButton type="submit" className="px-5 shrink-0">
                 <IconAtelierSearch size={16} />
@@ -188,22 +188,21 @@ export const HomePage: React.FC<HomePageProps> = ({
               </FestiveButton>
             </form>
             {threadsError && (
-              <p className="text-xs font-medium text-[#A64150]">{threadsError}</p>
+              <p className="text-xs font-medium text-[#C94D5B]">{threadsError}</p>
             )}
           </CozyCard>
         </motion.section>
       )}
 
-      {/* Atelier Etiquette Note */}
       <motion.section variants={atelierItemVariants}>
-        <AtelierDivider label="Ателье чудес" />
-        <CozyCard className="mt-3 bg-[#FFF9F3]/80">
-          <p className="font-editorial font-semibold text-lg text-[#672D3D]">
+        <AtelierDivider label="Уютный секрет" />
+        <CozyCard className="mt-3 bg-[#FFFDF9]/90">
+          <p className="font-editorial font-bold text-lg text-[#5B3741]">
             Традиция 31 декабря
           </p>
-          <p className="mt-1 text-xs text-[#9B8C83] leading-relaxed">
-            Разместите персональную ссылку в профиле Telegram или Threads. Каждое послание
-            запечатывается до момента торжественного открытия.
+          <p className="mt-1 text-xs text-[#9A8085] leading-relaxed">
+            Поделись персональной ссылкой в Telegram или Threads. Каждое пожелание бережно
+            спрятано в носке до самого праздника.
           </p>
         </CozyCard>
       </motion.section>

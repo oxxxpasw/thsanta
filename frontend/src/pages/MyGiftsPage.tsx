@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { GiftItem } from '@shared/types/index.js';
 import { GiftIllustration } from '@/components/illustrations/GiftIllustrations';
+import { CartoonSealedLetterIllustration } from '@/components/illustrations/ChristmasArt';
 import { AtelierSkeleton, CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
 import {
   IconAtelierFlag,
@@ -100,33 +101,29 @@ export const MyGiftsPage: React.FC<MyGiftsPageProps> = ({ onOpenCeremony, onNoti
         transition={atelierSmooth}
       >
         <div className="pt-2">
-          <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9B8C83]">
-            Ожидание открытия
+          <span className="text-[11px] font-bold tracking-wide text-[#9A8085]">
+            Ожидание праздника
           </span>
-          <h1 className="font-editorial font-semibold text-3xl text-[#672D3D] mt-0.5">
+          <h1 className="font-editorial font-extrabold text-3xl text-[#5B3741] mt-0.5">
             Мои подарки
           </h1>
         </div>
 
         <CozyCard className="text-center space-y-5">
-          <div className="mx-auto w-56 h-40 rounded-[22px] overflow-hidden border border-[#D9BC91]/60 shadow-sm">
-            <img
-              src="/assets/atelier-sealed-letter.jpg"
-              alt="Запечатанная коллекция подарков"
-              className="w-full h-full object-cover"
-            />
+          <div className="flex justify-center">
+            <CartoonSealedLetterIllustration size={200} />
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF9F3] border border-[#D9BC91]/65 px-4 py-2">
-            <IconAtelierLock size={15} className="text-[#672D3D]" />
-            <span className="font-ui font-semibold text-xs text-[#672D3D]">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF7EF] border border-[#F4D5AD] px-4 py-2">
+            <IconAtelierLock size={15} className="text-[#C94D5B]" />
+            <span className="font-ui font-semibold text-xs text-[#5B3741]">
               Запечатано: {sealedCount} {pluralizeGifts(sealedCount)}
             </span>
           </div>
 
-          <p className="text-xs text-[#9B8C83] leading-relaxed px-2">
-            Все поздравления бережно хранятся под сургучной печатью. Распаковка станет доступна{' '}
-            <strong className="font-semibold text-[#672D3D]">{formatUtcDateRu(openingAt)}</strong>.
+          <p className="text-xs text-[#9A8085] leading-relaxed px-2">
+            Все поздравления бережно спрятаны до праздника. Распаковка станет доступна{' '}
+            <strong className="font-semibold text-[#C94D5B]">{formatUtcDateRu(openingAt)}</strong>.
           </p>
         </CozyCard>
       </motion.div>

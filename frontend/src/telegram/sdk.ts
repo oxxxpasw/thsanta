@@ -1,4 +1,4 @@
-import { init, miniApp, viewport, backButton, mainButton, themeParams } from '@telegram-apps/sdk-react';
+import { init, miniApp, viewport, backButton, mainButton, themeParams, swipeBehavior } from '@telegram-apps/sdk-react';
 import { parseStartAppParam, parseStartAppThreadsParam } from '@shared/constants/index.js';
 
 export type TelegramPlatform = 'ios' | 'android' | 'tdesktop' | 'macos' | 'weba' | 'webk' | 'unknown';
@@ -22,6 +22,7 @@ export interface TelegramWebAppLike {
   contentSafeAreaInset?: { top?: number; bottom?: number };
   ready?: () => void;
   expand?: () => void;
+  disableVerticalSwipes?: () => void;
   openTelegramLink?: (url: string) => void;
   openLink?: (url: string) => void;
   HapticFeedback?: {
@@ -106,6 +107,12 @@ export function initTelegramMiniApp(): TelegramContextInfo {
       if (mainButton.mount.isAvailable()) {
         mainButton.mount();
       }
+      if (swipeBehavior.mount.isAvailable()) {
+        swipeBehavior.mount();
+      }
+      if (swipeBehavior.disableVertical.isAvailable()) {
+        swipeBehavior.disableVertical();
+      }
     } catch {
       // Outside native Telegram WebView or partial bridge — fallback to window.Telegram.WebApp
     }
@@ -114,6 +121,7 @@ export function initTelegramMiniApp(): TelegramContextInfo {
   try {
     webApp?.ready?.();
     webApp?.expand?.();
+    webApp?.disableVerticalSwipes?.();
   } catch {
     // Ignore non-Telegram browser errors
   }

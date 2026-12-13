@@ -12,17 +12,17 @@ export const CountdownCard: React.FC<CountdownCardProps> = ({ openingAt }) => {
 
   if (isReached) {
     return (
-      <CozyCard className="bg-gradient-to-br from-[#F5EBDD] to-[#FFF9F3] border-[#D9BC91]/60">
+      <CozyCard className="bg-gradient-to-br from-[#FFF0DF] to-[#FFF9F3] border-[#F4D5AD]">
         <div className="flex items-center gap-3.5">
-          <div className="h-11 w-11 rounded-2xl bg-[#672D3D] text-[#FFF9F3] flex items-center justify-center shrink-0 shadow-sm">
+          <div className="h-11 w-11 rounded-2xl bg-[#E66A77] text-[#FFFDFB] flex items-center justify-center shrink-0 shadow-sm">
             <IconAtelierSpark size={20} />
           </div>
           <div>
-            <p className="font-editorial font-semibold text-xl text-[#672D3D] leading-tight">
+            <p className="font-editorial font-bold text-xl text-[#5B3741] leading-tight">
               Время открытия наступило
             </p>
-            <p className="text-xs text-[#9B8C83] mt-0.5">
-              Коллекция подарков готова к распаковке
+            <p className="text-xs text-[#9A8085] mt-0.5">
+              Подарки уже готовы к распаковке
             </p>
           </div>
         </div>
@@ -40,13 +40,13 @@ export const CountdownCard: React.FC<CountdownCardProps> = ({ openingAt }) => {
   return (
     <CozyCard>
       <div className="flex items-center justify-between mb-3.5">
-        <div className="flex items-center gap-2 text-[#672D3D]">
-          <IconAtelierWaxSeal size={17} />
-          <span className="text-[11px] font-ui font-bold uppercase tracking-[0.16em]">
+        <div className="flex items-center gap-2 text-[#5B3741]">
+          <IconAtelierWaxSeal size={17} className="text-[#E66A77]" />
+          <span className="text-xs font-ui font-bold tracking-wide">
             До открытия носка
           </span>
         </div>
-        <span className="text-[11px] font-medium text-[#9B8C83]">
+        <span className="text-[11px] font-medium text-[#9A8085]">
           {formatUtcDateRu(openingAt)}
         </span>
       </div>
@@ -55,12 +55,12 @@ export const CountdownCard: React.FC<CountdownCardProps> = ({ openingAt }) => {
         {cells.map((cell) => (
           <div
             key={cell.label}
-            className="rounded-2xl bg-[#FFF9F3] border border-[#D9BC91]/40 py-3 px-1 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
+            className="rounded-2xl bg-[#FFFDF9] border border-[#F0D4C2] py-3 px-1 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]"
           >
-            <div className="font-editorial font-semibold text-[26px] text-[#672D3D] tabular-nums leading-none">
+            <div className="font-editorial font-extrabold text-[26px] text-[#E66A77] tabular-nums leading-none">
               {String(cell.value).padStart(2, '0')}
             </div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9B8C83] mt-1.5">
+            <div className="text-[10px] font-bold tracking-wide text-[#9A8085] mt-1.5">
               {cell.label}
             </div>
           </div>

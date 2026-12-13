@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { APP_NAME, APP_TAGLINE } from '@shared/constants/index.js';
-import { SnowfallOverlay } from '@/components/illustrations/ChristmasArt';
+import { SnowfallOverlay, StockingIllustration } from '@/components/illustrations/ChristmasArt';
 import { CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
 import { IconAtelierRefresh, IconAtelierSend } from '@/design-system/icons/AtelierIcons';
 import { atelierSmooth } from '@/design-system/tokens';
@@ -25,7 +25,7 @@ export const SplashPage: React.FC<SplashPageProps> = ({
   const telegramBotUrl = cleanBot ? `https://t.me/${cleanBot}` : 'https://t.me';
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center px-6 py-10 overflow-hidden atelier-canvas">
+    <div className="relative min-h-screen flex flex-col items-center justify-center px-6 py-10 overflow-x-clip atelier-canvas">
       <SnowfallOverlay density="festive" />
 
       <motion.div
@@ -34,50 +34,42 @@ export const SplashPage: React.FC<SplashPageProps> = ({
         animate={{ opacity: 1, y: 0 }}
         transition={atelierSmooth}
       >
-        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#F5EBDD] border border-[#D9BC91]/60 text-[#672D3D] font-ui font-semibold text-[10px] uppercase tracking-[0.22em] mb-5">
-          Christmas Atelier
+        <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#FFF0DF] border border-[#F4D5AD] text-[#C94D5B] font-ui font-bold text-[11px] tracking-wide mb-4">
+          Уютный новогодний носок
         </span>
 
-        {/* Studio 3D Hero Frame */}
-        <div className="relative w-56 h-56 rounded-[32px] overflow-hidden border border-[#D9BC91]/60 shadow-[var(--shadow-atelier)] bg-[#F5EBDD] mb-6">
-          <img
-            src="/assets/atelier-hero-stocking.jpg"
-            alt="Secret Stocking Atelier"
-            className="h-full w-full object-cover"
-          />
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#672D3D]/15 via-transparent to-transparent"
-            aria-hidden="true"
-          />
+        {/* Hand-drawn cartoon stocking character */}
+        <div className="mb-3">
+          <StockingIllustration variant="classic" size={206} />
         </div>
 
-        <h1 className="font-editorial font-semibold text-4xl text-[#672D3D] tracking-[0.06em] uppercase">
+        <h1 className="font-editorial font-extrabold text-3xl text-[#5B3741] tracking-tight">
           {APP_NAME}
         </h1>
-        <p className="mt-1.5 font-editorial italic text-base text-[#9B8C83]">
+        <p className="mt-1.5 font-ui font-medium text-sm text-[#9A8085]">
           {APP_TAGLINE}
         </p>
 
         {!errorMessage ? (
-          <div className="mt-8 w-52 flex flex-col items-center gap-3">
+          <div className="mt-7 w-52 flex flex-col items-center gap-3">
             <div
-              className="h-[3px] w-full rounded-full bg-[#F5EBDD] overflow-hidden border border-[#D9BC91]/35"
+              className="h-1.5 w-full rounded-full bg-[#FFEEDB] overflow-hidden border border-[#F4D5AD]"
               aria-label="Загрузка"
             >
               <motion.div
-                className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#D9BC91] via-[#672D3D] to-[#D9BC91]"
+                className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#F4C668] via-[#E66A77] to-[#74AE8B]"
                 animate={{ x: ['-100%', '200%'] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
               />
             </div>
-            <p className="text-[11px] font-medium tracking-wide text-[#9B8C83]">{statusMessage}</p>
+            <p className="text-xs font-medium text-[#9A8085]">{statusMessage}</p>
           </div>
         ) : (
-          <CozyCard className="mt-7 w-full text-left border-[#D9BC91]/65">
-            <p className="font-editorial font-semibold text-xl text-[#672D3D]">
+          <CozyCard className="mt-7 w-full text-left border-[#F0D4C2]">
+            <p className="font-editorial font-bold text-xl text-[#5B3741]">
               {requiresTelegram ? 'Открой через Telegram' : 'Не удалось войти'}
             </p>
-            <p className="mt-1.5 text-xs text-[#302B2A]/80 leading-relaxed">{errorMessage}</p>
+            <p className="mt-1.5 text-xs text-[#4D3B3F]/85 leading-relaxed">{errorMessage}</p>
             <div className="mt-5 flex flex-col gap-2.5">
               {requiresTelegram && cleanBot && (
                 <a
