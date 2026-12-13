@@ -402,7 +402,7 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAnonymous(true)}
-                  className={`flex items-center justify-center gap-2 rounded-full py-3 px-3 min-h-[46px] text-xs font-ui font-bold border transition-all cursor-pointer ${
+                  className={`flex items-center justify-center gap-2 rounded-2xl py-2.5 px-3 min-h-[44px] text-xs font-ui font-bold border transition-all cursor-pointer ${
                     isAnonymous
                       ? 'bg-[#642B36] text-[#FFF6EC] border-[#642B36] shadow-xs'
                       : 'bg-white text-[#261A1A] border-[#EAD6C3]'
@@ -414,7 +414,7 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAnonymous(false)}
-                  className={`flex items-center justify-center gap-2 rounded-full py-3 px-3 min-h-[46px] text-xs font-ui font-bold border transition-all cursor-pointer ${
+                  className={`flex items-center justify-center gap-2 rounded-2xl py-2.5 px-3 min-h-[44px] text-xs font-ui font-bold border transition-all cursor-pointer ${
                     !isAnonymous
                       ? 'bg-[#244A38] text-white border-[#244A38] shadow-xs'
                       : 'bg-white text-[#261A1A] border-[#EAD6C3]'

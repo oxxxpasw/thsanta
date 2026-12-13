@@ -140,19 +140,19 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           >
             Отображаемое имя
           </label>
-          <div className="flex gap-2">
+          <div className="flex items-center rounded-2xl bg-[#FFF6EC] border border-[#EAD6C3] p-1">
             <input
               id="display-name-input"
               type="text"
               maxLength={DEFAULT_LIMITS.maxDisplayNameLength}
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="flex-1 min-h-[46px] rounded-full bg-[#FFF6EC] border border-[#EAD6C3] px-4 py-2.5 text-sm text-[#261A1A] focus:outline-none focus:border-[#B82E36]"
+              className="flex-1 min-w-0 bg-transparent px-3 py-2 text-sm font-semibold text-[#261A1A] focus:outline-none"
             />
             <FestiveButton
               type="submit"
               loading={saving}
-              className="px-5 py-2.5 min-h-[46px] text-xs"
+              className="px-4 py-2 min-h-[38px] text-xs rounded-xl shrink-0"
             >
               Сохранить
             </FestiveButton>

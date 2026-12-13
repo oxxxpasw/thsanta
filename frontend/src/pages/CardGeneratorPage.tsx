@@ -178,7 +178,7 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
                 key={t.id}
                 type="button"
                 onClick={() => setTemplate(t.id)}
-                className={`flex items-center justify-between rounded-full px-4 py-3 border text-left text-xs font-ui font-bold transition-all cursor-pointer min-h-[46px] ${
+                className={`flex items-center justify-between rounded-2xl px-4 py-3 border text-left text-xs font-ui font-bold transition-all cursor-pointer min-h-[44px] ${
                   active
                     ? 'bg-[#642B36] text-[#FFF6EC] border-[#642B36]'
                     : 'bg-[#FFF6EC] text-[#261A1A] border-[#EAD6C3]'

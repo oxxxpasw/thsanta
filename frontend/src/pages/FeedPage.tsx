@@ -4,7 +4,7 @@ import { normalizeThreadsUsername } from '@shared/constants/index.js';
 import type { AppSettings, FeedGiftItem } from '@shared/types/index.js';
 import { GiftFeedList } from '@/components/feed/GiftFeedList';
 import { CountdownCard } from '@/components/ui/CountdownCard';
-import { AtelierSkeleton, FestiveButton } from '@/components/ui/UiPrimitives';
+import { AtelierSkeleton } from '@/components/ui/UiPrimitives';
 import {
   IconAtelierAt,
   IconAtelierLock,
@@ -135,25 +135,26 @@ export const FeedPage: React.FC<FeedPageProps> = ({
                 </p>
               </div>
 
-              <form onSubmit={handleSearch} className="flex gap-2 pt-1 text-left">
-                <div className="relative flex-1">
-                  <IconAtelierAt
-                    size={15}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7A635E]"
-                  />
-                  <input
-                    type="text"
-                    value={threadsInput}
-                    onChange={(e) => setThreadsInput(e.target.value)}
-                    placeholder="@username кому отправить"
-                    aria-label="Кому отправить подарок в Threads"
-                    className="w-full min-h-[46px] rounded-full bg-white pl-9 pr-3.5 py-2 text-xs font-medium text-[#261A1A] placeholder:text-[#7A635E]/70 focus:outline-none focus:ring-2 focus:ring-[#F5BD58]"
-                  />
-                </div>
-                <FestiveButton type="submit" className="px-4 py-2 min-h-[46px] text-xs shrink-0">
-                  <IconAtelierSearch size={14} />
+              <form
+                onSubmit={handleSearch}
+                className="flex items-center rounded-2xl bg-white p-1.5 shadow-sm text-left"
+              >
+                <IconAtelierAt size={15} className="ml-2.5 text-[#7A635E] shrink-0" />
+                <input
+                  type="text"
+                  value={threadsInput}
+                  onChange={(e) => setThreadsInput(e.target.value)}
+                  placeholder="@username кому отправить"
+                  aria-label="Кому отправить подарок в Threads"
+                  className="flex-1 min-w-0 bg-transparent px-2.5 py-2 text-xs font-semibold text-[#261A1A] placeholder:text-[#7A635E]/70 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#B82E36] hover:bg-[#A3242C] active:scale-[0.98] px-3.5 py-2.5 text-xs font-ui font-bold text-white transition-all cursor-pointer shrink-0"
+                >
+                  <IconAtelierSearch size={13} />
                   Отправить
-                </FestiveButton>
+                </button>
               </form>
               {threadsError && (
                 <p className="text-xs font-semibold text-[#F5BD58]">{threadsError}</p>

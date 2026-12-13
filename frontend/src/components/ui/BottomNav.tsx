@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import {
   IconAtelierFeed,
-  IconAtelierGift,
   IconAtelierHome,
   IconAtelierUser,
 } from '@/design-system/icons/AtelierIcons';
@@ -12,37 +11,35 @@ import type { AppScreen } from '@/types';
 
 interface BottomNavProps {
   currentScreen: AppScreen;
-  giftCount: number;
+  giftCount?: number;
   onNavigate: (screen: AppScreen) => void;
 }
 
 const NAV_ITEMS: Array<{
-  id: Extract<AppScreen, 'home' | 'feed' | 'gifts' | 'profile'>;
+  id: Extract<AppScreen, 'home' | 'feed' | 'profile'>;
   label: string;
   Icon: React.FC<{ className?: string; size?: number; strokeWidth?: number }>;
 }> = [
   { id: 'home', label: 'Главная', Icon: IconAtelierHome },
   { id: 'feed', label: 'Лента', Icon: IconAtelierFeed },
-  { id: 'gifts', label: 'Подарки', Icon: IconAtelierGift },
   { id: 'profile', label: 'Профиль', Icon: IconAtelierUser },
 ];
 
 export const BottomNav: React.FC<BottomNavProps> = ({
   currentScreen,
-  giftCount,
   onNavigate,
 }) => {
   return (
     <nav
       aria-label="Основная навигация"
-      className="fixed bottom-0 inset-x-0 z-30 pointer-events-none safe-area-bottom px-4 pb-2"
+      className="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-lg border-t border-[#EAD6C3] safe-area-bottom"
     >
-      <div className="pointer-events-auto mx-auto max-w-md ss-burgundy-tile rounded-full px-2 py-1.5 grid grid-cols-4 gap-1 shadow-[0_14px_34px_-8px_rgba(19,30,51,0.45)]">
+      <div className="mx-auto max-w-md px-4 pt-1.5 grid grid-cols-3 gap-2">
         {NAV_ITEMS.map(({ id, label, Icon }) => {
           const active =
             currentScreen === id ||
             (id === 'profile' && (currentScreen === 'settings' || currentScreen === 'cards')) ||
-            (id === 'gifts' && currentScreen === 'opening');
+            (id === 'home' && currentScreen === 'opening');
 
           return (
             <button
@@ -52,26 +49,19 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                 triggerHaptic('light');
                 onNavigate(id);
               }}
-              className={`relative flex flex-col items-center justify-center py-1.5 px-1 min-h-[48px] rounded-full transition-colors cursor-pointer ${
-                active ? 'text-[#F5BD58]' : 'text-[#F5DFC8]/75 hover:text-white'
+              className={`relative flex flex-col items-center justify-center py-2 px-2 min-h-[50px] rounded-2xl transition-colors cursor-pointer ${
+                active ? 'text-[#B82E36]' : 'text-[#7A635E] hover:text-[#261A1A]'
               }`}
             >
               {active && (
                 <motion.span
                   layoutId="ss-nav-pill"
-                  className="absolute inset-0 rounded-full bg-white/12 border border-[#F5BD58]/30 -z-10"
+                  className="absolute inset-0 rounded-2xl bg-[#FFF6EC] border border-[#EAD6C3] -z-10"
                   transition={atelierSpring}
                 />
               )}
-              <div className="relative">
-                <Icon size={20} strokeWidth={active ? 2.2 : 1.7} />
-                {id === 'gifts' && giftCount > 0 && (
-                  <span className="absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#B82E36] text-white text-[10px] font-extrabold flex items-center justify-center tabular-nums border border-[#FFF6EC]">
-                    {giftCount > 99 ? '99+' : giftCount}
-                  </span>
-                )}
-              </div>
-              <span className="mt-0.5 text-[10px] font-ui font-bold tracking-wide">
+              <Icon size={20} strokeWidth={active ? 2.2 : 1.7} />
+              <span className="mt-0.5 text-[11px] font-ui font-bold">
                 {label}
               </span>
             </button>

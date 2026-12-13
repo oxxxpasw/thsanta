@@ -93,9 +93,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* Top Bar */}
       <motion.header
         variants={atelierItemVariants}
-        className="flex items-center justify-between gap-3 pt-1"
+        className="flex items-center justify-between gap-2.5 pt-1"
       >
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-2.5 min-w-0">
           <div className="h-10 w-10 shrink-0 rounded-full overflow-hidden border border-[#DFBE9D] bg-white">
             <img
               src={user.avatarUrl || '/assets/christmas/hero/reindeer-mascot.png'}
@@ -104,7 +104,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             />
           </div>
           <div className="min-w-0">
-            <h1 className="font-editorial font-black text-2xl text-[#261A1A] leading-tight truncate">
+            <h1 className="font-editorial font-black text-xl text-[#261A1A] leading-tight truncate">
               Привет, {user.displayName}!
             </h1>
             <p className="text-[11px] font-semibold text-[#7A635E]">
@@ -114,7 +114,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         <span
-          className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-ui font-bold ${
+          className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[11px] font-ui font-bold ${
             submissionsActive
               ? 'bg-[#244A38] text-white'
               : 'bg-[#642B36] text-[#FFF6EC]'
@@ -132,7 +132,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 1. Primary Action Stage: Send to Anyone (Midnight Night Banner) */}
       {onSendToThreads && (
         <motion.section variants={atelierItemVariants}>
-          <div className="relative overflow-hidden rounded-[26px] ss-night-stage p-5 shadow-[0_14px_32px_-12px_rgba(19,30,51,0.55)]">
+          <div className="relative overflow-hidden rounded-[24px] ss-night-stage p-5 shadow-[0_14px_32px_-12px_rgba(19,30,51,0.55)]">
             <img
               src="/assets/christmas/backgrounds/starry-forest.png"
               alt=""
@@ -153,19 +153,25 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </p>
               </div>
 
-              <form onSubmit={handleThreadsSearch} className="flex gap-2">
+              <form
+                onSubmit={handleThreadsSearch}
+                className="flex items-center rounded-2xl bg-white p-1.5 shadow-sm"
+              >
                 <input
                   type="text"
                   value={threadsInput}
                   onChange={(e) => setThreadsInput(e.target.value)}
                   placeholder="@username"
                   aria-label="Username в Threads"
-                  className="flex-1 min-h-[46px] rounded-full bg-white px-4 py-2.5 text-sm font-medium text-[#261A1A] placeholder:text-[#7A635E]/70 focus:outline-none focus:ring-2 focus:ring-[#F5BD58]"
+                  className="flex-1 min-w-0 bg-transparent px-3 py-2 text-sm font-semibold text-[#261A1A] placeholder:text-[#7A635E]/70 focus:outline-none"
                 />
-                <FestiveButton type="submit" className="px-5 min-h-[46px] shrink-0">
-                  <IconAtelierSearch size={16} />
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#B82E36] hover:bg-[#A3242C] active:scale-[0.98] px-4 py-2.5 text-xs font-ui font-bold text-white transition-all cursor-pointer shrink-0"
+                >
+                  <IconAtelierSearch size={14} />
                   Найти
-                </FestiveButton>
+                </button>
               </form>
               {threadsError && (
                 <p className="text-xs font-semibold text-[#F5BD58]">{threadsError}</p>

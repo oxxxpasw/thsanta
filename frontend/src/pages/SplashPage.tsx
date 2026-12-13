@@ -98,7 +98,7 @@ export const SplashPage: React.FC<SplashPageProps> = ({
                   href={telegramBotUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 min-h-[48px] ss-cta-primary font-ui font-bold text-sm"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 min-h-[46px] ss-cta-primary font-ui font-bold text-sm"
                 >
                   <IconAtelierSend size={16} />
                   Открыть @{cleanBot}

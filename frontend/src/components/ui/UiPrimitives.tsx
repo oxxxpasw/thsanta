@@ -27,18 +27,18 @@ export const FestiveButton: React.FC<ButtonProps> = ({
 }) => {
   const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
     primary: 'ss-cta-primary hover:brightness-105 active:scale-[0.985]',
-    secondary: 'ss-cta-secondary hover:brightness-[0.98] active:scale-[0.985]',
+    secondary: 'ss-cta-secondary hover:bg-[#F4DCC0] active:scale-[0.985]',
     outline:
-      'bg-[#FFFFFF] text-[#261A1A] border border-[#DFBE9D] hover:bg-[#FFF6EC] active:scale-[0.985]',
-    ghost: 'bg-transparent text-[#642B36] hover:bg-[#FFFFFF]/70 active:scale-[0.985]',
+      'bg-white text-[#261A1A] border border-[#EAD6C3] hover:bg-[#FFF6EC] active:scale-[0.985]',
+    ghost: 'bg-transparent text-[#642B36] hover:bg-[#F9E7D2]/50 active:scale-[0.985]',
     danger:
-      'bg-gradient-to-b from-[#CC353E] to-[#962028] text-white border border-[#841921] hover:brightness-105 active:scale-[0.985] shadow-sm',
+      'bg-[#B82E36] text-white hover:bg-[#A3242C] active:scale-[0.985] shadow-sm',
   };
 
   return (
     <button
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 min-h-[48px] font-ui font-bold text-sm tracking-[0.005em] transition-all duration-150 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+      className={`inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 min-h-[46px] font-ui font-bold text-sm transition-all duration-150 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
         variants[variant]
       } ${fullWidth ? 'w-full' : ''} ${className}`}
       {...props}

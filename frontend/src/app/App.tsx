@@ -156,7 +156,7 @@ export function App() {
 
   const handleBack = useCallback(() => {
     if (screen === 'settings') setScreen('profile');
-    else if (screen === 'opening') setScreen('gifts');
+    else if (screen === 'opening') setScreen('home');
     else if (screen === 'send') {
       setRecipientToken(null);
       setRecipientThreadsUsername(null);
@@ -295,7 +295,7 @@ export function App() {
           {screen === 'opening' && (
             <OpeningCeremonyPage
               stocking={stocking}
-              onBack={() => navigate('gifts')}
+              onBack={() => navigate('home')}
               onCreateThankYouCard={() => {
                 setCardTemplate('thank_you');
                 navigate('cards');

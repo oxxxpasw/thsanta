@@ -276,18 +276,18 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
           Укажи свой @username в Threads — все подарки, отправленные тебе по нему, автоматически
           перенесутся в твой носок.
         </p>
-        <form onSubmit={handleClaimThreads} className="flex gap-2">
+        <form onSubmit={handleClaimThreads} className="flex items-center rounded-2xl bg-[#FFF6EC] border border-[#EAD6C3] p-1">
           <input
             type="text"
             value={threadsInput}
             onChange={(e) => setThreadsInput(e.target.value)}
             placeholder="@username"
-            className="flex-1 min-h-[46px] rounded-full bg-[#FFF6EC] border border-[#EAD6C3] px-4 py-2.5 text-xs text-[#261A1A]"
+            className="flex-1 min-w-0 bg-transparent px-3 py-2 text-xs font-semibold text-[#261A1A] focus:outline-none"
           />
           <FestiveButton
             type="submit"
             loading={claimingThreads}
-            className="px-5 py-2.5 min-h-[46px] text-xs"
+            className="px-4 py-2 min-h-[38px] text-xs rounded-xl shrink-0"
           >
             Привязать
           </FestiveButton>
@@ -316,7 +316,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                 type="button"
                 disabled={saving}
                 onClick={() => void handleChangeVariant(v.id)}
-                className={`flex items-center gap-2.5 rounded-full py-2.5 px-3.5 min-h-[46px] text-xs font-ui font-bold border transition-all cursor-pointer ${
+                className={`flex items-center gap-2.5 rounded-2xl py-2.5 px-3 min-h-[44px] text-xs font-ui font-bold border transition-all cursor-pointer ${
                   active
                     ? 'bg-[#642B36] text-[#FFF6EC] border-[#642B36]'
                     : 'bg-[#FFF6EC] text-[#261A1A] border-[#EAD6C3]'

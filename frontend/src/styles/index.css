@@ -96,24 +96,18 @@ body {
   box-shadow: var(--ss-shadow-card);
 }
 
-/* Tactile crimson pill CTA */
+/* Clean modern crimson button */
 .ss-cta-primary {
-  background: linear-gradient(180deg, #CC353E 0%, #B82E36 55%, #962028 100%);
+  background: linear-gradient(180deg, #C7353E 0%, #B82E36 100%);
   color: #FFFFFF;
-  border: 1px solid #841921;
-  box-shadow:
-    0 10px 22px -8px rgba(150, 32, 40, 0.55),
-    inset 0 1px 0 rgba(255, 224, 218, 0.4);
+  box-shadow: 0 6px 16px -6px rgba(184, 46, 54, 0.48);
 }
 
-/* Tactile warm butter-cream secondary pill CTA */
+/* Soft warm butter-cream secondary button */
 .ss-cta-secondary {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FCE9CE 100%);
-  color: #261A1A;
-  border: 1px solid #DFBE9D;
-  box-shadow:
-    0 6px 16px -8px rgba(38, 26, 26, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: #F9E7D2;
+  color: #642B36;
+  border: 1px solid #EBD0B3;
 }
 
 /* Deep plum-burgundy tile / dock */

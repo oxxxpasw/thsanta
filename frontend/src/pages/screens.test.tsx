@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { STARTER_GIFT_CATALOG } from '@shared/constants/index.js';
+import { BottomNav } from '@/components/ui/BottomNav';
 import { FeedPage } from '@/pages/FeedPage';
 import { HomePage } from '@/pages/HomePage';
 import { MyGiftsPage } from '@/pages/MyGiftsPage';
@@ -369,5 +370,13 @@ describe('Secret Stocking UI screens', () => {
     );
     expect(await screen.findByText('Счастья в новом году!')).toBeInTheDocument();
     expect(screen.getByText(/От: Тайный Санта/i)).toBeInTheDocument();
+  });
+
+  it('renders BottomNav with 3 tabs (Главная, Лента, Профиль) without Мои подарки tab', () => {
+    render(<BottomNav currentScreen="home" onNavigate={vi.fn()} />);
+    expect(screen.getByRole('button', { name: 'Главная' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Лента' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Профиль' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Подарки/i })).not.toBeInTheDocument();
   });
 });
