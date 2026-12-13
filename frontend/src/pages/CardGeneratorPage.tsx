@@ -209,11 +209,19 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
         )}
 
         <div className="mt-5 grid grid-cols-2 gap-2.5">
-          <FestiveButton loading={generating} onClick={handleDownload}>
+          <FestiveButton
+            loading={generating}
+            onClick={handleDownload}
+            className="px-3 text-xs whitespace-nowrap"
+          >
             <IconAtelierDownload size={16} />
             Скачать PNG
           </FestiveButton>
-          <FestiveButton variant="secondary" onClick={handleShare}>
+          <FestiveButton
+            variant="secondary"
+            onClick={handleShare}
+            className="px-3 text-xs whitespace-nowrap"
+          >
             <IconAtelierShare size={16} />
             Поделиться
           </FestiveButton>

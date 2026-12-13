@@ -2,15 +2,18 @@ import QRCode from 'qrcode';
 import { APP_NAME, APP_TAGLINE, CARD_DIMENSIONS } from '@shared/constants/index.js';
 import type { CardFormat, CardTemplate } from '@shared/types/index.js';
 
-const ATELIER_CARD_COLORS = {
-  porcelain: '#FFF4E4',
-  warmIvory: '#FFFCF6',
-  champagne: '#F5BD58',
-  deepBurgundy: '#642B36',
-  cherry: '#B82E36',
-  forest: '#244A38',
-  graphite: '#392B2A',
-  muted: '#7C625D',
+const CARD_PALETTE = {
+  snowCream: '#FFF6EC',
+  pureWhite: '#FFFFFF',
+  nightTop: '#131E33',
+  nightBottom: '#1F3152',
+  gold: '#F5BD58',
+  burgundy: '#642B36',
+  crimson: '#B82E36',
+  pine: '#244A38',
+  ink: '#261A1A',
+  muted: '#7A635E',
+  border: '#EAD6C3',
 } as const;
 
 export interface RenderCardInput {
@@ -71,6 +74,57 @@ export function pluralizeGifts(count: number): string {
   return 'подарков';
 }
 
+function loadCardImage(src: string): Promise<HTMLImageElement | null> {
+  if (typeof window === 'undefined' || typeof Image === 'undefined') {
+    return Promise.resolve(null);
+  }
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+  if (/jsdom/i.test(ua)) {
+    return Promise.resolve(null);
+  }
+
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    const timer = window.setTimeout(() => resolve(null), 2000);
+    img.onload = () => {
+      window.clearTimeout(timer);
+      resolve(img);
+    };
+    img.onerror = () => {
+      window.clearTimeout(timer);
+      resolve(null);
+    };
+    img.src = src;
+  });
+}
+
+function pickHeroAsset(template: CardTemplate): string {
+  switch (template) {
+    case 'thank_you':
+      return '/assets/christmas/hero/reindeer-mascot.png';
+    case 'received_count':
+      return '/assets/christmas/decor/gift-box-3.png';
+    case 'brand_classic':
+    case 'waiting_gifts':
+    default:
+      return '/assets/christmas/hero/stocking-hero-clean.png';
+  }
+}
+
+function pickBackdropAsset(template: CardTemplate): string {
+  switch (template) {
+    case 'thank_you':
+      return '/assets/christmas/backgrounds/sunset-mountains.png';
+    case 'received_count':
+      return '/assets/christmas/backgrounds/starry-forest.png';
+    case 'brand_classic':
+    case 'waiting_gifts':
+    default:
+      return '/assets/christmas/backgrounds/snowy-village.png';
+  }
+}
+
 export async function generateCardPng(input: RenderCardInput): Promise<RenderedCardResult> {
   const { width, height } = CARD_DIMENSIONS[input.format];
   const canvas = document.createElement('canvas');
@@ -81,119 +135,185 @@ export async function generateCardPng(input: RenderCardInput): Promise<RenderedC
     throw new Error('Canvas 2D недоступен в этом браузере');
   }
 
-  const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-  bgGrad.addColorStop(0, ATELIER_CARD_COLORS.porcelain);
-  bgGrad.addColorStop(0.55, ATELIER_CARD_COLORS.warmIvory);
-  bgGrad.addColorStop(1, '#EFE0CC');
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, width, height);
-
-  drawAtelierAura(ctx, width, height);
+  if (typeof document !== 'undefined' && document.fonts?.ready) {
+    await Promise.race([
+      document.fonts.ready,
+      new Promise((resolve) => window.setTimeout(resolve, 250)),
+    ]);
+  }
 
   const isLandscape = width > height;
   const copy = getTemplateCopy(input.template, input.giftCount, input.userName);
+  const qrSize = isLandscape ? 196 : 246;
 
-  const pad = Math.round(Math.min(width, height) * 0.055);
-  drawRoundedRect(
-    ctx,
-    pad,
-    pad,
-    width - pad * 2,
-    height - pad * 2,
-    42,
-    ATELIER_CARD_COLORS.porcelain,
-    'rgba(217, 188, 145, 0.75)',
-  );
-
-  const qrSize = isLandscape ? 190 : 250;
   const qrCanvas = document.createElement('canvas');
-  await QRCode.toCanvas(qrCanvas, input.shareUrl, {
-    width: qrSize,
-    margin: 2,
-    color: {
-      dark: ATELIER_CARD_COLORS.deepBurgundy,
-      light: '#FFF9F3',
-    },
-  });
+  const [heroImg, backdropImg] = await Promise.all([
+    loadCardImage(pickHeroAsset(input.template)),
+    loadCardImage(pickBackdropAsset(input.template)),
+    QRCode.toCanvas(qrCanvas, input.shareUrl, {
+      width: qrSize,
+      margin: 2,
+      color: {
+        dark: CARD_PALETTE.burgundy,
+        light: CARD_PALETTE.pureWhite,
+      },
+    }),
+  ]);
+
+  // Base cream canvas
+  ctx.fillStyle = CARD_PALETTE.snowCream;
+  ctx.fillRect(0, 0, width, height);
 
   if (isLandscape) {
-    const leftX = pad + 56;
-    drawPill(
-      ctx,
-      leftX,
-      pad + 52,
-      copy.badge,
-      ATELIER_CARD_COLORS.warmIvory,
-      ATELIER_CARD_COLORS.deepBurgundy,
-      18,
-    );
+    // Landscape postcard (1200x630): warm parchment left + dark starry night right
+    const splitX = Math.round(width * 0.56);
+    const pad = 42;
 
-    ctx.fillStyle = ATELIER_CARD_COLORS.deepBurgundy;
-    ctx.font = '600 54px "Cormorant Garamond", Georgia, serif';
-    drawWrappedText(ctx, copy.headline, leftX, pad + 154, width - qrSize - pad * 2 - 190, 62);
+    // Right starry panel
+    const nightGrad = ctx.createLinearGradient(splitX, 0, width, height);
+    nightGrad.addColorStop(0, CARD_PALETTE.nightTop);
+    nightGrad.addColorStop(1, CARD_PALETTE.nightBottom);
+    ctx.fillStyle = nightGrad;
+    ctx.fillRect(splitX, 0, width - splitX, height);
 
-    ctx.fillStyle = ATELIER_CARD_COLORS.graphite;
-    ctx.font = '500 25px Manrope, sans-serif';
-    drawWrappedText(ctx, copy.subline, leftX, pad + 315, width - qrSize - pad * 2 - 190, 38);
+    if (backdropImg) {
+      drawCoverImage(ctx, backdropImg, splitX, 0, width - splitX, height, 0.35);
+    }
+    drawNightStars(ctx, splitX + 20, 20, width - splitX - 40, height - 40, 14);
 
-    ctx.fillStyle = ATELIER_CARD_COLORS.muted;
-    ctx.font = '600 20px Manrope, sans-serif';
-    ctx.fillText(input.shareUrl, leftX, height - pad - 52);
+    // Subtle card frame on left
+    drawPill(ctx, pad, pad + 6, copy.badge, CARD_PALETTE.burgundy, CARD_PALETTE.gold, 17);
 
-    const rightX = width - pad - qrSize - 56;
-    drawAtelierStocking(ctx, rightX + qrSize / 2, pad + 135, 0.72);
+    ctx.fillStyle = CARD_PALETTE.ink;
+    ctx.font = '800 50px "Playfair Display", Georgia, serif';
+    const nextY = drawWrappedText(ctx, copy.headline, pad, pad + 128, splitX - pad * 2, 58);
+
+    ctx.fillStyle = CARD_PALETTE.muted;
+    ctx.font = '600 24px Manrope, sans-serif';
+    drawWrappedText(ctx, copy.subline, pad, nextY + 26, splitX - pad * 2, 34);
+
+    ctx.fillStyle = CARD_PALETTE.crimson;
+    ctx.font = '700 20px Manrope, sans-serif';
+    ctx.fillText('Сканируй QR или переходи по ссылке в Telegram', pad, height - pad - 44);
+
+    ctx.fillStyle = CARD_PALETTE.muted;
+    ctx.font = '600 18px Manrope, sans-serif';
+    ctx.fillText(trimMiddleUrl(input.shareUrl, 48), pad, height - pad - 12);
+
+    // Hero illustration + QR side by side on right night panel
+    const rightCenterX = splitX + (width - splitX) / 2;
+    if (heroImg) {
+      drawContainImage(ctx, heroImg, rightCenterX - 115, 36, 230, 230);
+    }
     drawRoundedRect(
       ctx,
-      rightX - 14,
-      height - pad - qrSize - 64,
+      rightCenterX - (qrSize + 28) / 2,
+      height - qrSize - 56,
       qrSize + 28,
       qrSize + 28,
       24,
-      '#FFF9F3',
-      'rgba(217, 188, 145, 0.7)',
+      CARD_PALETTE.pureWhite,
+      CARD_PALETTE.gold,
     );
-    ctx.drawImage(qrCanvas, rightX, height - pad - qrSize - 50, qrSize, qrSize);
+    ctx.drawImage(qrCanvas, rightCenterX - qrSize / 2, height - qrSize - 42, qrSize, qrSize);
   } else {
+    // Portrait postcard (1080x1350 or 1080x1920)
     const centerX = width / 2;
-    const topShift = input.format === '1080x1920' ? 120 : 40;
+    const isStory = input.format === '1080x1920';
+    const heroBandH = isStory ? 840 : 590;
 
-    drawPillCentered(ctx, centerX, pad + 72 + topShift * 0.4, copy.badge);
-    drawAtelierStocking(ctx, centerX, pad + 265 + topShift * 0.7, input.format === '1080x1920' ? 1.42 : 1.18);
+    // Top dark starry night sky with scenic backdrop
+    const nightGrad = ctx.createLinearGradient(0, 0, 0, heroBandH);
+    nightGrad.addColorStop(0, CARD_PALETTE.nightTop);
+    nightGrad.addColorStop(1, CARD_PALETTE.nightBottom);
+    ctx.fillStyle = nightGrad;
+    ctx.fillRect(0, 0, width, heroBandH);
 
+    if (backdropImg) {
+      drawCoverImage(ctx, backdropImg, 0, 0, width, heroBandH, 0.55);
+    }
+
+    // Soft smooth fade into warm snow cream at bottom of hero scene
+    const fadeGrad = ctx.createLinearGradient(0, heroBandH - 220, 0, heroBandH);
+    fadeGrad.addColorStop(0, 'rgba(255, 246, 236, 0)');
+    fadeGrad.addColorStop(1, CARD_PALETTE.snowCream);
+    ctx.fillStyle = fadeGrad;
+    ctx.fillRect(0, heroBandH - 220, width, 220);
+
+    drawNightStars(ctx, 60, 50, width - 120, heroBandH * 0.55, 18);
+
+    // Top brand header
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#5B3741';
-    ctx.font = '800 60px Nunito, "Nunito Sans", sans-serif';
-    const textStartY = pad + (input.format === '1080x1920' ? 595 : 485);
-    drawWrappedCenteredText(ctx, copy.headline, centerX, textStartY, width - pad * 2 - 120, 74);
+    ctx.fillStyle = 'rgba(255, 246, 236, 0.78)';
+    ctx.font = '700 20px Manrope, sans-serif';
+    ctx.fillText(`${APP_NAME.toUpperCase()}  •  ${APP_TAGLINE}`, centerX, isStory ? 96 : 64);
 
-    ctx.fillStyle = ATELIER_CARD_COLORS.graphite;
-    ctx.font = '500 30px "Nunito Sans", Nunito, sans-serif';
-    drawWrappedCenteredText(ctx, copy.subline, centerX, textStartY + 175, width - pad * 2 - 150, 44);
+    // Template pill
+    drawPillCentered(
+      ctx,
+      centerX,
+      isStory ? 132 : 92,
+      copy.badge,
+      CARD_PALETTE.burgundy,
+      CARD_PALETTE.gold,
+    );
 
-    const qrBoxY = height - pad - qrSize - 175;
+    // Hero illustration
+    const artSize = isStory ? 460 : 350;
+    const artY = isStory ? 235 : 172;
+    drawSoftGlow(ctx, centerX, artY + artSize * 0.5, artSize * 0.52);
+    if (heroImg) {
+      drawContainImage(ctx, heroImg, centerX - artSize / 2, artY, artSize, artSize);
+    }
+
+    // Main typography on cream lower canvas
+    const textStartY = heroBandH + (isStory ? 44 : 20);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = CARD_PALETTE.ink;
+    ctx.font = `900 ${isStory ? 66 : 58}px "Playfair Display", Georgia, serif`;
+    const afterHeadlineY = drawWrappedCenteredText(
+      ctx,
+      copy.headline,
+      centerX,
+      textStartY,
+      width - 140,
+      isStory ? 78 : 68,
+    );
+
+    ctx.fillStyle = CARD_PALETTE.muted;
+    ctx.font = `600 ${isStory ? 32 : 28}px Manrope, sans-serif`;
+    drawWrappedCenteredText(
+      ctx,
+      copy.subline,
+      centerX,
+      afterHeadlineY + (isStory ? 22 : 16),
+      width - 160,
+      isStory ? 44 : 38,
+    );
+
+    // White QR card at bottom
+    const qrCardPad = 24;
+    const qrCardW = qrSize + qrCardPad * 2;
+    const qrBoxY = height - qrSize - (isStory ? 200 : 148);
     drawRoundedRect(
       ctx,
-      centerX - (qrSize + 36) / 2,
-      qrBoxY - 18,
-      qrSize + 36,
-      qrSize + 36,
-      28,
-      '#FFF9F3',
-      'rgba(217, 188, 145, 0.75)',
+      centerX - qrCardW / 2,
+      qrBoxY - qrCardPad,
+      qrCardW,
+      qrCardW,
+      30,
+      CARD_PALETTE.pureWhite,
+      CARD_PALETTE.border,
     );
     ctx.drawImage(qrCanvas, centerX - qrSize / 2, qrBoxY, qrSize, qrSize);
 
-    ctx.fillStyle = ATELIER_CARD_COLORS.deepBurgundy;
-    ctx.font = '600 24px Manrope, sans-serif';
-    ctx.fillText('Сканируйте QR или откройте ссылку в Telegram', centerX, height - pad - 102);
+    ctx.fillStyle = CARD_PALETTE.crimson;
+    ctx.font = '700 24px Manrope, sans-serif';
+    ctx.fillText('Сканируйте QR или откройте ссылку в Telegram', centerX, height - (isStory ? 114 : 78));
 
-    ctx.fillStyle = ATELIER_CARD_COLORS.muted;
-    ctx.font = '600 22px Manrope, sans-serif';
-    ctx.fillText(input.shareUrl, centerX, height - pad - 56);
-
-    ctx.fillStyle = ATELIER_CARD_COLORS.muted;
-    ctx.font = '600 18px Manrope, sans-serif';
-    ctx.fillText(`${APP_NAME.toUpperCase()}  •  ${APP_TAGLINE}`, centerX, pad + 36);
+    ctx.fillStyle = CARD_PALETTE.muted;
+    ctx.font = '600 21px Manrope, sans-serif';
+    ctx.fillText(trimMiddleUrl(input.shareUrl, 56), centerX, height - (isStory ? 70 : 40));
     ctx.textAlign = 'left';
   }
 
@@ -208,19 +328,83 @@ export async function generateCardPng(input: RenderCardInput): Promise<RenderedC
   return { blob, dataUrl, width, height };
 }
 
-function drawAtelierAura(ctx: CanvasRenderingContext2D, w: number, h: number): void {
-  const circles = [
-    { x: w * 0.14, y: h * 0.16, r: 120, color: 'rgba(217, 188, 145, 0.18)' },
-    { x: w * 0.86, y: h * 0.22, r: 140, color: 'rgba(103, 45, 61, 0.06)' },
-    { x: w * 0.18, y: h * 0.82, r: 140, color: 'rgba(48, 75, 61, 0.06)' },
-    { x: w * 0.85, y: h * 0.84, r: 110, color: 'rgba(217, 188, 145, 0.16)' },
-  ];
-  for (const c of circles) {
-    ctx.fillStyle = c.color;
+function drawCoverImage(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  alpha = 1,
+): void {
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  if (!iw || !ih) return;
+  const scale = Math.max(w / iw, h / ih);
+  const dw = iw * scale;
+  const dh = ih * scale;
+  const dx = x + (w - dw) / 2;
+  const dy = y + (h - dh) / 2;
+
+  ctx.save();
+  if (typeof ctx.clip === 'function') {
     ctx.beginPath();
-    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.roundRect(x, y, w, h, 0);
+    ctx.clip();
+  }
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(img, dx, dy, dw, dh);
+  ctx.restore();
+}
+
+function drawContainImage(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+): void {
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  if (!iw || !ih) return;
+  const scale = Math.min(w / iw, h / ih);
+  const dw = iw * scale;
+  const dh = ih * scale;
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
+
+function drawSoftGlow(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number): void {
+  ctx.fillStyle = 'rgba(245, 189, 88, 0.22)';
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawNightStars(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  count: number,
+): void {
+  for (let i = 0; i < count; i++) {
+    const px = x + ((i * 197 + 43) % Math.max(1, Math.round(w)));
+    const py = y + ((i * 131 + 29) % Math.max(1, Math.round(h)));
+    const r = i % 3 === 0 ? 3.5 : 2;
+    ctx.fillStyle = i % 4 === 0 ? 'rgba(245, 189, 88, 0.75)' : 'rgba(255, 246, 236, 0.55)';
+    ctx.beginPath();
+    ctx.arc(px, py, r, 0, Math.PI * 2);
     ctx.fill();
   }
+}
+
+function trimMiddleUrl(url: string, maxLen: number): string {
+  if (url.length <= maxLen) return url;
+  const head = Math.ceil((maxLen - 3) * 0.6);
+  const tail = maxLen - 3 - head;
+  return `${url.slice(0, head)}...${url.slice(url.length - tail)}`;
 }
 
 function drawRoundedRect(
@@ -253,82 +437,32 @@ function drawPill(
   fg: string,
   fontSize: number,
 ): void {
-  ctx.font = `700 ${fontSize}px Manrope, sans-serif`;
+  ctx.font = `800 ${fontSize}px Manrope, sans-serif`;
   const textWidth = ctx.measureText(text).width;
-  const pillW = textWidth + 44;
-  const pillH = fontSize + 24;
-  drawRoundedRect(ctx, x, y, pillW, pillH, pillH / 2, bg, 'rgba(217, 188, 145, 0.7)');
+  const pillW = textWidth + 40;
+  const pillH = fontSize + 22;
+  drawRoundedRect(ctx, x, y, pillW, pillH, pillH / 2, bg);
   ctx.fillStyle = fg;
-  ctx.fillText(text, x + 22, y + fontSize + 6);
+  ctx.fillText(text, x + 20, y + fontSize + 5);
 }
 
-function drawPillCentered(ctx: CanvasRenderingContext2D, cx: number, y: number, text: string): void {
-  ctx.font = '700 22px Manrope, sans-serif';
-  const textWidth = ctx.measureText(text).width;
-  const pillW = textWidth + 56;
-  const pillH = 50;
-  drawRoundedRect(
-    ctx,
-    cx - pillW / 2,
-    y,
-    pillW,
-    pillH,
-    25,
-    ATELIER_CARD_COLORS.warmIvory,
-    'rgba(217, 188, 145, 0.7)',
-  );
-  ctx.textAlign = 'center';
-  ctx.fillStyle = ATELIER_CARD_COLORS.deepBurgundy;
-  ctx.fillText(text, cx, y + 32);
-  ctx.textAlign = 'left';
-}
-
-function drawAtelierStocking(
+function drawPillCentered(
   ctx: CanvasRenderingContext2D,
   cx: number,
-  cy: number,
-  scale: number,
+  y: number,
+  text: string,
+  bg: string,
+  fg: string,
 ): void {
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.scale(scale, scale);
-
-  ctx.fillStyle = 'rgba(245, 235, 221, 0.85)';
-  ctx.beginPath();
-  ctx.arc(0, 10, 92, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(217, 188, 145, 0.65)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  ctx.fillStyle = ATELIER_CARD_COLORS.deepBurgundy;
-  ctx.beginPath();
-  ctx.roundRect(-36, -64, 72, 92, 16);
-  ctx.fill();
-
-  ctx.beginPath();
-  ctx.ellipse(22, 46, 52, 32, -0.22, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = '#C94D5B';
-  ctx.beginPath();
-  ctx.arc(54, 42, 20, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = ATELIER_CARD_COLORS.porcelain;
-  ctx.strokeStyle = ATELIER_CARD_COLORS.champagne;
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.roundRect(-48, -82, 96, 34, 12);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = ATELIER_CARD_COLORS.champagne;
-  ctx.beginPath();
-  ctx.arc(0, -14, 12, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.restore();
+  ctx.font = '800 20px Manrope, sans-serif';
+  const textWidth = ctx.measureText(text).width;
+  const pillW = textWidth + 48;
+  const pillH = 44;
+  drawRoundedRect(ctx, cx - pillW / 2, y, pillW, pillH, 22, bg);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = fg;
+  ctx.fillText(text, cx, y + 29);
+  ctx.textAlign = 'left';
 }
 
 function drawWrappedText(
@@ -338,7 +472,7 @@ function drawWrappedText(
   y: number,
   maxWidth: number,
   lineHeight: number,
-): void {
+): number {
   const words = text.split(' ');
   let line = '';
   let currY = y;
@@ -353,6 +487,7 @@ function drawWrappedText(
     }
   }
   if (line) ctx.fillText(line, x, currY);
+  return currY;
 }
 
 function drawWrappedCenteredText(
@@ -362,7 +497,7 @@ function drawWrappedCenteredText(
   y: number,
   maxWidth: number,
   lineHeight: number,
-): void {
+): number {
   const words = text.split(' ');
   let line = '';
   let currY = y;
@@ -377,4 +512,5 @@ function drawWrappedCenteredText(
     }
   }
   if (line) ctx.fillText(line, cx, currY);
+  return currY;
 }
