@@ -16,7 +16,7 @@ import {
   StockingIllustration,
 } from '@/components/illustrations/ChristmasArt';
 import { GiftIllustration } from '@/components/illustrations/GiftIllustrations';
-import { AtelierSkeleton, CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
+import { AtelierSkeleton, FestiveButton } from '@/components/ui/UiPrimitives';
 import {
   IconAtelierBack,
   IconAtelierCopy,
@@ -152,8 +152,8 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
 
   if (loading) {
     return (
-      <div className="py-8 space-y-4">
-        <AtelierSkeleton className="h-52 w-full" />
+      <div className="py-6 space-y-4">
+        <AtelierSkeleton className="h-44 w-full" />
         <AtelierSkeleton className="h-64 w-full" />
       </div>
     );
@@ -161,17 +161,17 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
 
   if (error || !recipient) {
     return (
-      <CozyCard className="mt-6 text-center space-y-4">
-        <h2 className="font-editorial font-extrabold text-2xl text-[#392B2A]">
+      <div className="ss-paper rounded-[26px] p-6 mt-4 text-center space-y-4">
+        <h2 className="font-editorial font-black text-2xl text-[#261A1A]">
           Ссылка недействительна
         </h2>
-        <p className="text-sm text-[#7C625D]">
+        <p className="text-sm text-[#7A635E]">
           {error ?? 'Возможно, владелец обновил ссылку или удалил носок.'}
         </p>
         <FestiveButton fullWidth onClick={onDoneGoHome}>
           Перейти в свой носок
         </FestiveButton>
-      </CozyCard>
+      </div>
     );
   }
 
@@ -183,20 +183,20 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
         animate={{ opacity: 1, scale: 1 }}
         transition={atelierSmooth}
       >
-        <CozyCard className="space-y-5 overflow-hidden">
+        <div className="ss-paper rounded-[28px] p-6 space-y-5 overflow-hidden">
           <div className="flex justify-center pt-2">
-            <CartoonSealedLetterIllustration size={200} />
+            <CartoonSealedLetterIllustration size={190} />
           </div>
 
           <div>
-            <span className="inline-block rounded-full bg-[#244A38] px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#FFFCF6]">
+            <span className="inline-block rounded-full bg-[#244A38] px-3.5 py-1 text-[11px] font-bold tracking-wide text-white">
               Отправлено с теплом
             </span>
-            <h2 className="mt-2.5 font-editorial font-black text-3xl text-[#392B2A]">
+            <h2 className="mt-2.5 font-editorial font-black text-3xl text-[#261A1A]">
               Подарок запечатан и доставлен!
             </h2>
-            <p className="mt-2 text-xs text-[#7C625D] leading-relaxed">
-              Твоё пожелание бережно спрятано в носке. Получатель сможет открыть его 31 декабря.
+            <p className="mt-2 text-xs text-[#7A635E] leading-relaxed">
+              Твоё пожелание бережно спрятано. Оно откроется 31 декабря.
             </p>
           </div>
 
@@ -224,7 +224,7 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
               Перейти в мой носок и собрать подарки
             </FestiveButton>
           </div>
-        </CozyCard>
+        </div>
       </motion.div>
     );
   }
@@ -241,7 +241,7 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
 
   return (
     <motion.div
-      className="space-y-4 pb-24 pt-2"
+      className="space-y-5 pb-24"
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={atelierSmooth}
@@ -255,84 +255,84 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
         К моему носку
       </button>
 
-      {/* Recipient Header with Scenic Backdrop */}
-      <CozyCard className="relative overflow-hidden text-center pt-0 pb-5">
-        <div className="relative h-28 -mx-5 overflow-hidden">
+      {/* Panoramic Recipient Header */}
+      <div className="ss-paper rounded-[26px] overflow-hidden text-center pb-5">
+        <div className="relative h-24 overflow-hidden">
           <img
             src="/assets/christmas/backgrounds/sunset-mountains.png"
             alt=""
             aria-hidden="true"
             className="h-full w-full object-cover scale-[1.04]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#FFFCF6]/35 to-[#FFFCF6]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/30 to-white" />
         </div>
 
-        <div className="-mt-14 relative z-10 flex justify-center mb-2">
+        <div className="-mt-12 relative z-10 flex justify-center mb-2">
           {threadsUsername && threadsProfile?.avatar ? (
             <img
               src={threadsProfile.avatar}
               alt={`@${threadsUsername}`}
-              className="h-24 w-24 rounded-full object-cover border-[3px] border-[#FFFCF6] shadow-[var(--ss-shadow-card)]"
+              className="h-20 w-20 rounded-full object-cover border-[3px] border-white shadow-[0_8px_20px_rgba(38,26,26,0.18)]"
             />
           ) : (
             <StockingIllustration
               variant={recipient.themeVariant}
               giftCount={recipient.giftCount}
-              size={136}
+              size={112}
             />
           )}
         </div>
 
-        <span className="inline-block px-4 py-1 rounded-full bg-[#642B36] text-[#FFF4E4] font-ui font-bold text-xs shadow-xs">
-          {recipientLabel}
-        </span>
+        <div className="px-4">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-[#642B36] text-[#FFF6EC] font-ui font-bold text-xs">
+            {recipientLabel}
+          </span>
 
-        {threadsUsername && (
-          <p className="mt-1.5 text-[11px] font-semibold text-[#7C625D]">
-            {threadsProfile?.exists
-              ? 'Профиль Threads подтверждён'
-              : 'Подарок будет ждать пользователя до входа'}
-          </p>
-        )}
+          {threadsUsername && (
+            <p className="mt-1.5 text-[11px] font-semibold text-[#7A635E]">
+              {threadsProfile?.exists
+                ? 'Профиль Threads подтверждён'
+                : 'Подарок будет ждать пользователя до входа'}
+            </p>
+          )}
 
-        <h1 className="mt-2 font-editorial font-black text-2xl text-[#392B2A]">
-          Подари немного новогоднего тепла
-        </h1>
-      </CozyCard>
+          <h1 className="mt-2 font-editorial font-black text-2xl text-[#261A1A]">
+            Подари немного новогоднего тепла
+          </h1>
+        </div>
+      </div>
 
       {isOwnStocking && (
-        <CozyCard className="border-[#B82E36]/40 text-center">
-          <p className="font-editorial font-extrabold text-xl text-[#392B2A]">
+        <div className="ss-paper rounded-[24px] p-5 border-[#B82E36]/40 text-center">
+          <p className="font-editorial font-extrabold text-xl text-[#261A1A]">
             Это твой собственный носок
           </p>
-          <p className="mt-1 text-xs text-[#7C625D]">
+          <p className="mt-1 text-xs text-[#7A635E]">
             Отправлять подарки самому себе нельзя — поделись этой ссылкой с друзьями.
           </p>
-        </CozyCard>
+        </div>
       )}
 
       {!isOwnStocking && (!recipient.isAcceptingGifts || !recipient.submissionOpen) && (
-        <CozyCard className="text-center">
-          <p className="font-editorial font-extrabold text-xl text-[#392B2A]">
+        <div className="ss-paper rounded-[24px] p-5 text-center">
+          <p className="font-editorial font-extrabold text-xl text-[#261A1A]">
             Приём подарков сейчас закрыт
           </p>
-          <p className="mt-1 text-xs text-[#7C625D]">
+          <p className="mt-1 text-xs text-[#7A635E]">
             Получатель приостановил приём или время отправки уже завершилось.
           </p>
-        </CozyCard>
+        </div>
       )}
 
       {canSend && (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Gift Catalog Grid (3 columns like Screen 3) */}
-          <CozyCard className="space-y-3.5">
-            <div className="text-center">
-              <h2 className="font-editorial font-black text-xl text-[#392B2A]">
+        <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Gift Catalog directly on canvas */}
+          <div className="space-y-2.5">
+            <div className="px-1">
+              <h2 className="font-editorial font-black text-xl text-[#261A1A]">
                 Каталог подарков
               </h2>
-              <p className="text-xs text-[#7C625D] mt-0.5">
-                Выбери, что отправить в носок
-              </p>
+              <p className="text-xs text-[#7A635E]">Выбери подарок из коллекции</p>
             </div>
 
             <GiftBoutiqueCatalog
@@ -340,29 +340,31 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
               selectedGift={selectedGift}
               onSelect={setSelectedGift}
             />
-          </CozyCard>
+          </div>
 
-          {/* Selected Gift Spotlight + Wish Input (inspired by Screen 4) */}
-          <CozyCard className="space-y-4">
+          {/* Selected Gift Spotlight + Wish Input */}
+          <div className="ss-paper rounded-[26px] p-5 space-y-4">
             {selectedGift && (
-              <div className="flex flex-col items-center text-center pb-3 border-b border-[#D8B498]/50">
-                <div className="relative flex items-center justify-center">
-                  <div className="pointer-events-none absolute inset-1 rounded-full bg-radial from-[#F5BD58]/35 to-transparent blur-md" />
-                  <GiftIllustration
-                    slug={selectedGift.slug}
-                    accentColor={selectedGift.accentColor}
-                    illustrationUrl={selectedGift.illustrationUrl}
-                    size={104}
-                  />
+              <div className="flex items-center gap-4 pb-3.5 border-b border-[#EAD6C3]">
+                <GiftIllustration
+                  slug={selectedGift.slug}
+                  accentColor={selectedGift.accentColor}
+                  illustrationUrl={selectedGift.illustrationUrl}
+                  size={76}
+                />
+                <div className="min-w-0 flex-1">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#B82E36]">
+                    Выбранный подарок
+                  </span>
+                  <h3 className="font-editorial font-black text-xl text-[#261A1A] leading-tight">
+                    {selectedGift.title}
+                  </h3>
+                  {selectedGift.description && (
+                    <p className="mt-0.5 text-xs text-[#7A635E] leading-snug">
+                      {selectedGift.description}
+                    </p>
+                  )}
                 </div>
-                <h3 className="mt-2 font-editorial font-black text-2xl text-[#392B2A]">
-                  {selectedGift.title}
-                </h3>
-                {selectedGift.description && (
-                  <p className="mt-0.5 text-xs text-[#7C625D] max-w-xs">
-                    {selectedGift.description}
-                  </p>
-                )}
               </div>
             )}
 
@@ -370,7 +372,7 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="wish-textarea"
-                  className="font-editorial font-extrabold text-lg text-[#392B2A]"
+                  className="font-editorial font-extrabold text-lg text-[#261A1A]"
                 >
                   Напиши тёплое пожелание
                 </label>
@@ -378,7 +380,7 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
                   className={`text-xs font-bold tabular-nums ${
                     charCount > DEFAULT_LIMITS.maxMessageLength
                       ? 'text-[#B82E36]'
-                      : 'text-[#7C625D]'
+                      : 'text-[#7A635E]'
                   }`}
                 >
                   {charCount} / {DEFAULT_LIMITS.maxMessageLength}
@@ -392,7 +394,7 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
                 onChange={(e) => setMessage(e.target.value)}
                 maxLength={DEFAULT_LIMITS.maxMessageLength + 20}
                 placeholder="Пусть в новом году будет больше тихой радости, тепла и важных встреч..."
-                className="w-full rounded-[18px] bg-[#FFFCF6] border-[1.5px] border-[#D8B498] p-4 text-sm text-[#392B2A] placeholder:text-[#7C625D]/65 focus:outline-none focus:border-[#B82E36] resize-none leading-relaxed"
+                className="w-full rounded-[18px] bg-[#FFF6EC] border border-[#EAD6C3] p-4 text-sm text-[#261A1A] placeholder:text-[#7A635E]/65 focus:outline-none focus:border-[#B82E36] resize-none leading-relaxed"
               />
 
               {/* Anonymity segmented toggle */}
@@ -400,10 +402,10 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAnonymous(true)}
-                  className={`flex items-center justify-center gap-2 rounded-full py-3 px-3 min-h-[46px] text-xs font-ui font-bold border-[1.5px] transition-all cursor-pointer ${
+                  className={`flex items-center justify-center gap-2 rounded-full py-3 px-3 min-h-[46px] text-xs font-ui font-bold border transition-all cursor-pointer ${
                     isAnonymous
-                      ? 'bg-[#642B36] text-[#FFF4E4] border-[#642B36] shadow-sm'
-                      : 'bg-[#FFFCF6] text-[#392B2A] border-[#D8B498]'
+                      ? 'bg-[#642B36] text-[#FFF6EC] border-[#642B36] shadow-xs'
+                      : 'bg-white text-[#261A1A] border-[#EAD6C3]'
                   }`}
                 >
                   <IconAtelierEyeOff size={15} />
@@ -412,10 +414,10 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAnonymous(false)}
-                  className={`flex items-center justify-center gap-2 rounded-full py-3 px-3 min-h-[46px] text-xs font-ui font-bold border-[1.5px] transition-all cursor-pointer ${
+                  className={`flex items-center justify-center gap-2 rounded-full py-3 px-3 min-h-[46px] text-xs font-ui font-bold border transition-all cursor-pointer ${
                     !isAnonymous
-                      ? 'bg-[#244A38] text-[#FFFCF6] border-[#244A38] shadow-sm'
-                      : 'bg-[#FFFCF6] text-[#392B2A] border-[#D8B498]'
+                      ? 'bg-[#244A38] text-white border-[#244A38] shadow-xs'
+                      : 'bg-white text-[#261A1A] border-[#EAD6C3]'
                   }`}
                 >
                   <IconAtelierUser size={15} />
@@ -423,7 +425,7 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
                 </button>
               </div>
             </div>
-          </CozyCard>
+          </div>
 
           {/* Wax-Sealed Preview */}
           <div className="space-y-2.5">
@@ -443,7 +445,7 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
                   exit={{ opacity: 0, height: 0 }}
                   transition={atelierSmooth}
                 >
-                  <CozyCard className="bg-[#FFFCF6]">
+                  <div className="ss-paper rounded-[22px] p-4">
                     <div className="flex items-start gap-3.5">
                       <GiftIllustration
                         slug={selectedGift.slug}
@@ -452,18 +454,18 @@ export const SendGiftPage: React.FC<SendGiftPageProps> = ({
                         size={56}
                       />
                       <div className="flex-1 min-w-0">
-                        <p className="font-editorial font-extrabold text-base text-[#392B2A]">
+                        <p className="font-editorial font-extrabold text-base text-[#261A1A]">
                           {selectedGift.title}
                         </p>
-                        <p className="text-[11px] font-semibold text-[#7C625D]">
+                        <p className="text-[11px] font-semibold text-[#7A635E]">
                           {isAnonymous ? 'Твой тайный Санта' : 'От тебя лично'}
                         </p>
-                        <p className="mt-2 text-sm text-[#392B2A] whitespace-pre-wrap break-words leading-relaxed">
+                        <p className="mt-2 text-sm text-[#261A1A] whitespace-pre-wrap break-words leading-relaxed">
                           {validation.sanitized || 'Текст твоего пожелания появится здесь...'}
                         </p>
                       </div>
                     </div>
-                  </CozyCard>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>

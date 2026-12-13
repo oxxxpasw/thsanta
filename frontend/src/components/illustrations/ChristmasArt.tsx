@@ -32,13 +32,12 @@ export const AtelierHeroComposition: React.FC<AtelierHeroCompositionProps> = ({
 
   return (
     <motion.div
-      className="relative mx-auto flex flex-col items-center justify-center"
+      className="relative flex flex-col items-center justify-center"
       initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={atelierSpring}
     >
-      {/* Scenic snowy village backdrop fading smoothly into cream card */}
-      <div className="relative w-full h-36 -mt-5 -mx-5 overflow-hidden rounded-t-[20px]">
+      <div className="relative w-full h-32 overflow-hidden">
         <img
           src={scenicBg}
           alt=""
@@ -46,18 +45,17 @@ export const AtelierHeroComposition: React.FC<AtelierHeroCompositionProps> = ({
           className="h-full w-full object-cover object-center scale-[1.04]"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#17243A]/15 via-transparent to-[#FFFCF6]"
+          className="absolute inset-0 bg-gradient-to-b from-[#131E33]/20 via-transparent to-[#FFFFFF]"
           aria-hidden="true"
         />
       </div>
 
-      {/* Hero Stocking / Mascot emerging from the snowy village */}
-      <div className="-mt-24 relative z-10">
+      <div className="-mt-20 relative z-10">
         <StockingIllustration
           variant={variant}
           giftCount={giftCount}
           isOpen={isOpen}
-          size={188}
+          size={172}
         />
       </div>
     </motion.div>
@@ -86,7 +84,7 @@ export const StockingIllustration: React.FC<StockingIllustrationProps> = ({
   return (
     <motion.div
       className={`relative inline-flex items-center justify-center select-none ${
-        sway ? 'animate-atelier-sway' : ''
+        sway ? 'animate-ss-float' : ''
       } ${className}`}
       style={{ width: size, height: size }}
       initial={{ scale: 0.94, opacity: 0 }}
@@ -94,16 +92,15 @@ export const StockingIllustration: React.FC<StockingIllustrationProps> = ({
       transition={atelierSpring}
       aria-label="Новогодний мультяшный носок Secret Stocking"
     >
-      {/* Warm golden halo behind hero art */}
       <div
-        className="pointer-events-none absolute inset-4 rounded-full bg-radial from-[#F5BD58]/35 via-[#FFF4E4]/50 to-transparent blur-lg"
+        className="pointer-events-none absolute inset-4 rounded-full bg-radial from-[#F5BD58]/30 to-transparent blur-lg"
         aria-hidden="true"
       />
 
       <img
         src={artSrc}
         alt="Новогодний носок Secret Stocking"
-        className="relative z-10 h-full w-full object-contain drop-shadow-[0_12px_20px_rgba(48,20,25,0.24)]"
+        className="relative z-10 h-full w-full object-contain drop-shadow-[0_12px_22px_rgba(19,30,51,0.25)]"
       />
 
       {isOpen && (
@@ -111,13 +108,13 @@ export const StockingIllustration: React.FC<StockingIllustrationProps> = ({
           src="/assets/christmas/decor/wax-seal.png"
           alt=""
           aria-hidden="true"
-          className="absolute bottom-2 left-2 z-20 w-9 h-auto drop-shadow-md"
+          className="absolute bottom-2 left-2 z-20 w-8 h-auto drop-shadow-md"
         />
       )}
 
       {giftCount > 0 && (
         <span
-          className="absolute top-2 right-2 z-20 min-w-[30px] h-[30px] px-2 rounded-full bg-gradient-to-b from-[#D93D45] to-[#8F1E27] text-[#FFFCF6] border-2 border-[#FFFCF6] shadow-[0_4px_10px_rgba(48,20,25,0.32)] flex items-center justify-center font-editorial font-extrabold text-xs tabular-nums"
+          className="absolute top-1.5 right-1.5 z-20 min-w-[28px] h-[28px] px-2 rounded-full bg-[#B82E36] text-white border-2 border-white shadow-[0_4px_12px_rgba(38,26,26,0.28)] flex items-center justify-center font-ui font-extrabold text-xs tabular-nums"
           aria-hidden="true"
         >
           {giftCount > 99 ? '99+' : giftCount}
@@ -131,7 +128,7 @@ export const CartoonGiftBoxIllustration: React.FC<{
   size?: number;
   untying?: boolean;
 }> = ({ size = 210, untying = false }) => {
-  const [frame, setFrame] = useState(untying ? 1 : 1);
+  const [frame, setFrame] = useState(1);
 
   useEffect(() => {
     if (!untying) {
@@ -158,8 +155,8 @@ export const CartoonGiftBoxIllustration: React.FC<{
       aria-label="Мультяшная коробка с подарком"
     >
       <motion.div
-        className="pointer-events-none absolute inset-3 rounded-full bg-radial from-[#F5BD58]/55 via-[#F5BD58]/15 to-transparent blur-xl"
-        animate={untying ? { scale: [0.9, 1.25], opacity: [0.5, 1] } : { scale: 1, opacity: 0.45 }}
+        className="pointer-events-none absolute inset-3 rounded-full bg-radial from-[#F5BD58]/50 via-[#F5BD58]/10 to-transparent blur-xl"
+        animate={untying ? { scale: [0.9, 1.25], opacity: [0.45, 0.95] } : { scale: 1, opacity: 0.45 }}
         transition={{ duration: 0.9, ease: 'easeOut' }}
         aria-hidden="true"
       />
@@ -182,24 +179,20 @@ export const CartoonSealedLetterIllustration: React.FC<{ size?: number }> = ({ s
     style={{ width: size, height: size * 0.85 }}
     aria-label="Запечатанное новогоднее письмо"
   >
-    <div
-      className="pointer-events-none absolute inset-2 rounded-full bg-radial from-[#F5BD58]/30 via-[#FFF4E4]/50 to-transparent blur-lg"
-      aria-hidden="true"
-    />
     <img
       src="/assets/christmas/gifts/warm-letter.png"
       alt="Запечатанное письмо"
-      className="relative z-10 h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(48,20,25,0.2)]"
+      className="relative z-10 h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(38,26,26,0.18)]"
     />
   </div>
 );
 
 const SNOWFLAKES = [
-  { id: 1, left: '8%', size: 7, delay: 0, duration: 10 },
-  { id: 2, left: '24%', size: 5, delay: 2.1, duration: 12 },
-  { id: 3, left: '46%', size: 8, delay: 1.0, duration: 11 },
-  { id: 4, left: '68%', size: 5, delay: 3.0, duration: 13 },
-  { id: 5, left: '86%', size: 7, delay: 1.5, duration: 11.5 },
+  { id: 1, left: '9%', size: 6, delay: 0, duration: 10 },
+  { id: 2, left: '26%', size: 4, delay: 2.1, duration: 12 },
+  { id: 3, left: '48%', size: 7, delay: 1.0, duration: 11 },
+  { id: 4, left: '70%', size: 4, delay: 3.0, duration: 13 },
+  { id: 5, left: '88%', size: 6, delay: 1.5, duration: 11.5 },
 ];
 
 export const SnowfallOverlay: React.FC<{ density?: 'light' | 'festive' }> = ({
@@ -211,16 +204,16 @@ export const SnowfallOverlay: React.FC<{ density?: 'light' | 'festive' }> = ({
       {flakes.map((flake) => (
         <motion.span
           key={flake.id}
-          className="absolute -top-4 rounded-full bg-white/90 border border-[#F5BD58]/50"
+          className="absolute -top-4 rounded-full bg-white/85"
           style={{
             left: flake.left,
             width: flake.size,
             height: flake.size,
-            boxShadow: '0 0 8px rgba(255, 244, 228, 0.85)',
+            boxShadow: '0 0 8px rgba(255, 246, 236, 0.75)',
           }}
           animate={{
             y: ['0vh', '104vh'],
-            opacity: [0, 0.85, 0.7, 0],
+            opacity: [0, 0.8, 0.6, 0],
           }}
           transition={{
             duration: flake.duration,

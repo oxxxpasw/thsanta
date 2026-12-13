@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CARD_DIMENSIONS } from '@shared/constants/index.js';
 import type { CardFormat, CardTemplate, Stocking, UserProfile } from '@shared/types/index.js';
-import { AtelierSkeleton, CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
+import { AtelierSkeleton, FestiveButton } from '@/components/ui/UiPrimitives';
 import {
   IconAtelierDownload,
   IconAtelierShare,
@@ -114,26 +114,26 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
 
   return (
     <motion.div
-      className="space-y-4 pb-28 pt-4"
+      className="space-y-4 pb-28 pt-1"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={atelierSmooth}
     >
       <div>
-        <span className="text-[11px] font-bold tracking-wide text-[#7C625D]">
+        <span className="text-[11px] font-bold tracking-wide text-[#7A635E]">
           Праздничная открытка
         </span>
-        <h1 className="font-editorial font-black text-3xl text-[#392B2A] mt-0.5">
+        <h1 className="font-editorial font-black text-3xl text-[#261A1A] mt-0.5">
           Генератор открыток
         </h1>
-        <p className="text-xs text-[#7C625D] mt-1">
+        <p className="text-xs text-[#7A635E] mt-1">
           Именной PNG с персональным QR-кодом для Stories, Telegram и Threads
         </p>
       </div>
 
       {/* Format picker */}
-      <CozyCard>
-        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#7C625D] mb-3">
+      <div className="space-y-2">
+        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#7A635E] px-1">
           Формат изображения
         </p>
         <div className="grid grid-cols-3 gap-2">
@@ -145,16 +145,16 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
                 key={f}
                 type="button"
                 onClick={() => setFormat(f)}
-                className={`rounded-[18px] p-2.5 border-[1.5px] text-center transition-all cursor-pointer min-h-[56px] ${
+                className={`rounded-[18px] p-2.5 border text-center transition-all cursor-pointer min-h-[56px] ${
                   active
-                    ? 'bg-[#B82E36] text-[#FFFCF6] border-[#7E1922] shadow-xs'
-                    : 'bg-[#FFFCF6] text-[#392B2A] border-[#D8B498]'
+                    ? 'bg-[#B82E36] text-white border-[#841921] shadow-xs'
+                    : 'bg-white text-[#261A1A] border-[#EAD6C3]'
                 }`}
               >
                 <div className="font-ui font-extrabold text-xs tabular-nums">{meta.label}</div>
                 <div
                   className={`text-[10px] mt-0.5 font-semibold ${
-                    active ? 'text-[#FFF4E4]/90' : 'text-[#7C625D]'
+                    active ? 'text-white/85' : 'text-[#7A635E]'
                   }`}
                 >
                   {meta.subtitle}
@@ -163,11 +163,11 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
             );
           })}
         </div>
-      </CozyCard>
+      </div>
 
       {/* Template picker */}
-      <CozyCard>
-        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#7C625D] mb-3">
+      <div className="ss-paper rounded-[24px] p-4 space-y-2.5">
+        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#7A635E]">
           Типографика шаблона
         </p>
         <div className="grid grid-cols-1 gap-2">
@@ -178,10 +178,10 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
                 key={t.id}
                 type="button"
                 onClick={() => setTemplate(t.id)}
-                className={`flex items-center justify-between rounded-full px-4 py-3 border-[1.5px] text-left text-xs font-ui font-bold transition-all cursor-pointer min-h-[46px] ${
+                className={`flex items-center justify-between rounded-full px-4 py-3 border text-left text-xs font-ui font-bold transition-all cursor-pointer min-h-[46px] ${
                   active
-                    ? 'bg-[#642B36] text-[#FFF4E4] border-[#642B36] shadow-xs'
-                    : 'bg-[#FFFCF6] text-[#392B2A] border-[#D8B498]'
+                    ? 'bg-[#642B36] text-[#FFF6EC] border-[#642B36]'
+                    : 'bg-[#FFF6EC] text-[#261A1A] border-[#EAD6C3]'
                 }`}
               >
                 <span>
@@ -194,15 +194,15 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
             );
           })}
         </div>
-      </CozyCard>
+      </div>
 
       {/* Live Preview */}
-      <CozyCard className="text-center">
+      <div className="ss-paper rounded-[24px] p-5 text-center">
         {previewUrl ? (
           <img
             src={previewUrl}
             alt="Предпросмотр новогодней открытки"
-            className="mx-auto max-h-80 w-auto rounded-[18px] shadow-[var(--ss-shadow-card)] border border-[#D8B498]"
+            className="mx-auto max-h-80 w-auto rounded-[18px] shadow-[var(--ss-shadow-card)] border border-[#EAD6C3]"
           />
         ) : (
           <AtelierSkeleton className="h-56 w-full" />
@@ -218,7 +218,7 @@ export const CardGeneratorPage: React.FC<CardGeneratorPageProps> = ({
             Поделиться
           </FestiveButton>
         </div>
-      </CozyCard>
+      </div>
     </motion.div>
   );
 };

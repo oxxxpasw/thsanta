@@ -201,8 +201,8 @@ export const IconAtelierSettings: React.FC<IconProps> = ({
 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
     <path d="M4.5 7.5H19.5M4.5 16.5H19.5" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" />
-    <circle cx="9" cy="7.5" r="2.2" fill="#FFFCF6" stroke="currentColor" strokeWidth={strokeWidth} />
-    <circle cx="15" cy="16.5" r="2.2" fill="#FFFCF6" stroke="currentColor" strokeWidth={strokeWidth} />
+    <circle cx="9" cy="7.5" r="2.2" fill="#FFFFFF" stroke="currentColor" strokeWidth={strokeWidth} />
+    <circle cx="15" cy="16.5" r="2.2" fill="#FFFFFF" stroke="currentColor" strokeWidth={strokeWidth} />
   </svg>
 );
 

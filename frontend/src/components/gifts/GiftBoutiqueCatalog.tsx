@@ -31,19 +31,19 @@ export const GiftBoutiqueCatalog: React.FC<GiftBoutiqueCatalogProps> = ({
               triggerHaptic('light');
               onSelect(gift);
             }}
-            className={`relative flex flex-col items-center justify-between p-2.5 rounded-[20px] border-[1.5px] text-center transition-all cursor-pointer min-h-[126px] ${
+            className={`relative flex flex-col items-center justify-between p-3 rounded-[20px] border text-center transition-all cursor-pointer min-h-[124px] ${
               isSelected
-                ? 'bg-[#FFFCF6] border-[#B82E36] ring-2 ring-[#B82E36]/25 shadow-[0_8px_18px_rgba(184,46,54,0.18)]'
-                : 'bg-[#FFFCF6]/90 border-[#D8B498]/70 hover:border-[#B82E36]/55'
+                ? 'bg-white border-[#B82E36] ring-2 ring-[#B82E36]/20 shadow-[0_8px_20px_-6px_rgba(184,46,54,0.28)]'
+                : 'bg-white border-[#EAD6C3] hover:border-[#B82E36]/50'
             }`}
           >
             {isSelected && (
-              <span className="absolute top-2 right-2 h-4.5 w-4.5 rounded-full bg-[#B82E36] text-[#FFFCF6] flex items-center justify-center shadow-xs">
-                <IconAtelierCheck size={10} strokeWidth={2.5} />
+              <span className="absolute top-2 right-2 h-4.5 w-4.5 rounded-full bg-[#B82E36] text-white flex items-center justify-center">
+                <IconAtelierCheck size={10} strokeWidth={2.6} />
               </span>
             )}
 
-            <div className="mt-1">
+            <div className="mt-0.5">
               <GiftIllustration
                 slug={gift.slug}
                 accentColor={gift.accentColor}
@@ -52,7 +52,7 @@ export const GiftBoutiqueCatalog: React.FC<GiftBoutiqueCatalogProps> = ({
               />
             </div>
 
-            <span className="mt-1.5 font-editorial font-extrabold text-xs text-[#392B2A] leading-tight line-clamp-2">
+            <span className="mt-1.5 font-ui font-extrabold text-xs text-[#261A1A] leading-tight line-clamp-2">
               {gift.title}
             </span>
           </motion.button>

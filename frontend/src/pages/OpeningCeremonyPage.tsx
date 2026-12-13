@@ -7,7 +7,7 @@ import {
   StockingIllustration,
 } from '@/components/illustrations/ChristmasArt';
 import { GiftIllustration } from '@/components/illustrations/GiftIllustrations';
-import { CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
+import { FestiveButton } from '@/components/ui/UiPrimitives';
 import {
   IconAtelierArrowRight,
   IconAtelierBack,
@@ -88,21 +88,20 @@ export const OpeningCeremonyPage: React.FC<OpeningCeremonyPageProps> = ({
 
   return (
     <motion.div
-      className={`relative min-h-[86vh] flex flex-col justify-between pb-16 rounded-[28px] px-3 overflow-hidden transition-colors duration-500 ${
-        isMidnightStage ? 'ss-midnight-canvas' : ''
+      className={`relative min-h-[86vh] flex flex-col justify-between pb-16 rounded-[28px] px-4 overflow-hidden transition-colors duration-500 ${
+        isMidnightStage ? 'ss-night-stage' : ''
       }`}
     >
       {isMidnightStage && (
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 z-0 overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-52 z-0 overflow-hidden ss-fade-top-mask"
           aria-hidden="true"
         >
           <img
             src="/assets/christmas/backgrounds/starry-forest.png"
             alt=""
-            className="h-full w-full object-cover object-bottom opacity-60 scale-[1.04]"
+            className="h-full w-full object-cover object-bottom opacity-70 scale-[1.04]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#17243A] via-[#17243A]/35 to-transparent" />
         </div>
       )}
 
@@ -112,10 +111,10 @@ export const OpeningCeremonyPage: React.FC<OpeningCeremonyPageProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className={`inline-flex items-center gap-1.5 text-xs font-ui font-bold cursor-pointer min-h-[40px] px-3 rounded-full ${
+          className={`inline-flex items-center gap-1.5 text-xs font-ui font-bold cursor-pointer min-h-[40px] px-3.5 rounded-full ${
             isMidnightStage
-              ? 'bg-[#FFFCF6]/15 text-[#FFF4E4] border border-[#FFF4E4]/25'
-              : 'bg-[#FFFCF6]/90 text-[#642B36] border border-[#D8B498]'
+              ? 'bg-white/12 text-[#FFF6EC] border border-white/20'
+              : 'bg-white text-[#642B36] border border-[#EAD6C3]'
           }`}
         >
           <IconAtelierBack size={16} />
@@ -123,7 +122,7 @@ export const OpeningCeremonyPage: React.FC<OpeningCeremonyPageProps> = ({
         </button>
 
         {phase === 'reveal' && gifts.length > 0 && (
-          <span className="rounded-full bg-[#642B36] border border-[#8A4552] px-3.5 py-1 text-[11px] font-ui font-extrabold text-[#F5BD58] tabular-nums shadow-xs">
+          <span className="rounded-full bg-[#642B36] px-3.5 py-1 text-[11px] font-ui font-extrabold text-[#F5BD58] tabular-nums">
             {currentIndex + 1} из {gifts.length}
           </span>
         )}
@@ -144,17 +143,17 @@ export const OpeningCeremonyPage: React.FC<OpeningCeremonyPageProps> = ({
                 <StockingIllustration
                   variant={stocking.themeVariant}
                   giftCount={stocking.giftCount}
-                  size={204}
+                  size={196}
                 />
               </div>
               <div className="px-2">
-                <span className="inline-block rounded-full bg-[#642B36] border border-[#F5BD58]/40 px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#F5BD58]">
+                <span className="inline-block rounded-full bg-[#642B36] border border-[#F5BD58]/35 px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#F5BD58]">
                   Праздничное чудо
                 </span>
-                <h1 className="mt-2 font-editorial font-black text-3xl text-[#FFF4E4]">
+                <h1 className="mt-2 font-editorial font-black text-3xl text-[#FFF6EC]">
                   Пора открывать подарки
                 </h1>
-                <p className="mt-1.5 text-xs text-[#FFF4E4]/80 leading-relaxed">
+                <p className="mt-1.5 text-xs text-[#FFF6EC]/80 leading-relaxed">
                   В твоём носке бережно собраны все тёплые пожелания и маленькие сюрпризы.
                 </p>
               </div>
@@ -175,7 +174,7 @@ export const OpeningCeremonyPage: React.FC<OpeningCeremonyPageProps> = ({
               className="text-center space-y-6 py-8"
             >
               <div className="space-y-1">
-                <p className="font-editorial font-black text-3xl text-[#FFF4E4] drop-shadow-sm">
+                <p className="font-editorial font-black text-3xl text-[#FFF6EC]">
                   Открываем подарок...
                 </p>
                 <p className="text-xs font-semibold text-[#F5BD58] tracking-wide">
@@ -197,22 +196,20 @@ export const OpeningCeremonyPage: React.FC<OpeningCeremonyPageProps> = ({
               exit={{ opacity: 0, y: -12, scale: 0.96 }}
               transition={atelierSpring}
             >
-              <CozyCard className="relative overflow-hidden text-center space-y-4 pt-0 pb-6 shadow-[var(--shadow-atelier)]">
-                {/* Festive burgundy top ribbon header matching Screen 8 */}
-                <div className="relative -mx-5 bg-gradient-to-b from-[#743440] to-[#642B36] px-5 pt-5 pb-12 text-center border-b-2 border-[#D19E6E]">
-                  <p className="font-editorial font-black text-2xl text-[#FFF4E4] drop-shadow-xs">
+              <div className="ss-paper rounded-[28px] overflow-hidden text-center space-y-4 pb-6">
+                <div className="bg-gradient-to-b from-[#743440] to-[#642B36] px-5 pt-5 pb-12 text-center">
+                  <p className="font-editorial font-black text-2xl text-[#FFF6EC]">
                     Твой подарок!
                   </p>
                 </div>
 
-                {/* Golden radiant halo + revealed gift art */}
                 <motion.div
                   className="-mt-14 relative z-10 flex justify-center"
                   initial={{ scale: 0.68, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={atelierSpring}
                 >
-                  <div className="relative inline-flex items-center justify-center rounded-full bg-[#FFFCF6] p-3 border-2 border-[#F5BD58] shadow-[0_12px_28px_rgba(245,189,88,0.45)]">
+                  <div className="inline-flex items-center justify-center rounded-full bg-white p-3 border-2 border-[#F5BD58] shadow-[0_12px_28px_rgba(245,189,88,0.45)]">
                     <GiftIllustration
                       slug={currentGift.giftSlug}
                       accentColor={currentGift.giftAccentColor}
@@ -221,11 +218,11 @@ export const OpeningCeremonyPage: React.FC<OpeningCeremonyPageProps> = ({
                   </div>
                 </motion.div>
 
-                <div>
-                  <h2 className="font-editorial font-black text-3xl text-[#392B2A]">
+                <div className="px-5">
+                  <h2 className="font-editorial font-black text-3xl text-[#261A1A]">
                     {currentGift.giftTitle}
                   </h2>
-                  <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#FFF4E4] px-3.5 py-1 text-[11px] font-ui font-bold text-[#244A38] border border-[#D8B498]">
+                  <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#FFF6EC] px-3.5 py-1 text-[11px] font-ui font-bold text-[#244A38] border border-[#EAD6C3]">
                     <IconAtelierWaxSeal size={13} className="text-[#B82E36]" />
                     {currentGift.isAnonymous
                       ? 'Твой тайный Санта'
@@ -237,23 +234,25 @@ export const OpeningCeremonyPage: React.FC<OpeningCeremonyPageProps> = ({
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.16, duration: 0.35 }}
-                  className="rounded-[18px] bg-[#FFFCF6] border border-[#D8B498] p-4 text-sm text-[#392B2A] leading-relaxed whitespace-pre-wrap break-words"
+                  className="mx-5 rounded-[18px] bg-[#FFF6EC] border border-[#EAD6C3] p-4 text-sm text-[#261A1A] leading-relaxed whitespace-pre-wrap break-words"
                 >
                   {currentGift.message}
                 </motion.div>
 
-                <FestiveButton fullWidth onClick={handleNext}>
-                  {currentIndex + 1 >= gifts.length ? (
-                    <>
-                      Завершить просмотр <IconAtelierSpark size={16} />
-                    </>
-                  ) : (
-                    <>
-                      Следующий подарок <IconAtelierArrowRight size={16} />
-                    </>
-                  )}
-                </FestiveButton>
-              </CozyCard>
+                <div className="px-5">
+                  <FestiveButton fullWidth onClick={handleNext}>
+                    {currentIndex + 1 >= gifts.length ? (
+                      <>
+                        Завершить просмотр <IconAtelierSpark size={16} />
+                      </>
+                    ) : (
+                      <>
+                        Следующий подарок <IconAtelierArrowRight size={16} />
+                      </>
+                    )}
+                  </FestiveButton>
+                </div>
+              </div>
             </motion.div>
           )}
 
@@ -264,7 +263,7 @@ export const OpeningCeremonyPage: React.FC<OpeningCeremonyPageProps> = ({
               animate={{ opacity: 1, scale: 1 }}
               transition={atelierSmooth}
             >
-              <CozyCard className="text-center space-y-5">
+              <div className="ss-paper rounded-[28px] p-6 text-center space-y-5">
                 <div className="flex justify-center">
                   <StockingIllustration
                     variant={stocking.themeVariant}
@@ -274,13 +273,13 @@ export const OpeningCeremonyPage: React.FC<OpeningCeremonyPageProps> = ({
                   />
                 </div>
                 <div>
-                  <span className="inline-block rounded-full bg-[#244A38] px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#FFFCF6]">
+                  <span className="inline-block rounded-full bg-[#244A38] px-3.5 py-1 text-[11px] font-bold tracking-wide text-white">
                     Новогоднее тепло
                   </span>
-                  <h2 className="mt-2 font-editorial font-black text-2xl text-[#392B2A] leading-snug">
+                  <h2 className="mt-2 font-editorial font-black text-2xl text-[#261A1A] leading-snug">
                     Вот сколько тепла тебе подарили в этом году
                   </h2>
-                  <p className="mt-2 text-xs text-[#7C625D] leading-relaxed">
+                  <p className="mt-2 text-xs text-[#7A635E] leading-relaxed">
                     Все поздравления сохранены в истории подарков. Ты можешь создать милую открытку
                     благодарности.
                   </p>
@@ -294,7 +293,7 @@ export const OpeningCeremonyPage: React.FC<OpeningCeremonyPageProps> = ({
                     К коллекции подарков
                   </FestiveButton>
                 </div>
-              </CozyCard>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>

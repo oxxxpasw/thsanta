@@ -1,38 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --color-porcelain: #FFF4E4;
-  --color-ivory: #FFFCF6;
+  --color-porcelain: #FFF6EC;
+  --color-ivory: #FFFFFF;
   --color-champagne: #F5BD58;
   --color-burgundy: #642B36;
   --color-cherry: #B82E36;
   --color-forest: #244A38;
   --color-pine: #36704B;
-  --color-midnight: #17243A;
-  --color-graphite: #392B2A;
-  --color-muted: #7C625D;
+  --color-midnight: #131E33;
+  --color-graphite: #261A1A;
+  --color-muted: #7A635E;
 
-  --font-serif: "Nunito", "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: "Nunito Sans", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-
-  --shadow-atelier: 0 12px 28px -10px rgba(48, 20, 25, 0.22), 0 4px 10px -4px rgba(100, 43, 54, 0.14);
-  --shadow-plinth: 0 8px 24px rgba(48, 20, 25, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --shadow-burgundy: 0 10px 22px -8px rgba(184, 46, 54, 0.52);
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 :root {
   --ss-christmas-red: #B82E36;
   --ss-burgundy: #642B36;
-  --ss-snow-cream: #FFF4E4;
-  --ss-warm-white: #FFFCF6;
+  --ss-snow-cream: #FFF6EC;
+  --ss-warm-white: #FFFFFF;
   --ss-forest-green: #244A38;
   --ss-pine-green: #36704B;
   --ss-golden-yellow: #F5BD58;
-  --ss-midnight-blue: #17243A;
-  --ss-text: #392B2A;
-  --ss-radius-card: 22px;
+  --ss-midnight-blue: #131E33;
+  --ss-text: #261A1A;
+  --ss-muted: #7A635E;
+  --ss-border: #EAD6C3;
+  --ss-radius-card: 24px;
   --ss-radius-button: 999px;
-  --ss-shadow-card: 0 8px 24px rgba(48, 20, 25, 0.16);
+  --ss-shadow-card: 0 10px 30px -12px rgba(38, 26, 26, 0.12), 0 2px 8px -2px rgba(38, 26, 26, 0.06);
 
   --tg-safe-top: env(safe-area-inset-top, 0px);
   --tg-safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -70,93 +68,93 @@ body {
 
 .font-editorial {
   font-family: var(--font-serif);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .font-ui {
   font-family: var(--font-sans);
 }
 
-/* Warm storybook cream canvas */
-.atelier-canvas {
-  background-color: #FFF4E4;
+/* Crisp warm snow canvas */
+.ss-canvas {
+  background-color: #FFF6EC;
   background-image:
-    radial-gradient(circle at 50% -4%, rgba(245, 189, 88, 0.20), transparent 52%),
-    radial-gradient(circle at 90% 24%, rgba(184, 46, 54, 0.08), transparent 44%),
-    radial-gradient(circle at 12% 76%, rgba(54, 112, 75, 0.10), transparent 48%);
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(245, 189, 88, 0.14), transparent 70%),
+    radial-gradient(circle at 10% 85%, rgba(54, 112, 75, 0.06), transparent 45%);
 }
 
-/* Starry midnight festive canvas (Splash & Opening) */
-.ss-midnight-canvas {
-  background-color: #17243A;
-  background-image:
-    radial-gradient(circle at 50% 18%, rgba(245, 189, 88, 0.16), transparent 52%),
-    radial-gradient(circle at 20% 80%, rgba(54, 112, 75, 0.22), transparent 50%),
-    linear-gradient(180deg, #121D30 0%, #17243A 55%, #1E2E4A 100%);
+/* Deep Nordic winter sky stage */
+.ss-night-stage {
+  background: radial-gradient(circle at 50% 15%, #233759 0%, #152238 56%, #0E1728 100%);
+  color: #FFF6EC;
 }
 
-/* Storybook parchment card surface */
-.atelier-surface {
-  background: linear-gradient(180deg, #FFFCF6 0%, #FFF4E4 100%);
-  border: 1.5px solid rgba(196, 152, 120, 0.42);
-  box-shadow: var(--ss-shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+/* Clean crisp paper panel */
+.ss-paper {
+  background-color: #FFFFFF;
+  border: 1px solid var(--ss-border);
+  box-shadow: var(--ss-shadow-card);
 }
 
-/* Glossy crimson pill button matching primary-send-button-reference.png */
-.atelier-velvet-cta {
-  background: linear-gradient(180deg, #D93D45 0%, #B82E36 52%, #8F1E27 100%);
-  color: #FFFCF6;
-  border: 1.5px solid #7E1922;
+/* Tactile crimson pill CTA */
+.ss-cta-primary {
+  background: linear-gradient(180deg, #CC353E 0%, #B82E36 55%, #962028 100%);
+  color: #FFFFFF;
+  border: 1px solid #841921;
   box-shadow:
-    0 8px 18px -6px rgba(143, 30, 39, 0.56),
-    inset 0 2px 1px rgba(255, 224, 214, 0.45),
-    inset 0 -2px 3px rgba(72, 12, 18, 0.4);
+    0 10px 22px -8px rgba(150, 32, 40, 0.55),
+    inset 0 1px 0 rgba(255, 224, 218, 0.4);
 }
 
-/* Warm butter-cream pill button matching secondary-thanks-button-reference.png */
-.atelier-champagne-cta {
-  background: linear-gradient(180deg, #FFFDF8 0%, #FBE4C2 55%, #F2CE9D 100%);
-  color: #392B2A;
-  border: 1.5px solid #D19E6E;
+/* Tactile warm butter-cream secondary pill CTA */
+.ss-cta-secondary {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCE9CE 100%);
+  color: #261A1A;
+  border: 1px solid #DFBE9D;
   box-shadow:
-    0 6px 14px -6px rgba(57, 43, 42, 0.2),
-    inset 0 2px 1px rgba(255, 255, 255, 0.85),
-    inset 0 -2px 2px rgba(186, 134, 86, 0.25);
+    0 6px 16px -8px rgba(38, 26, 26, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* Deep burgundy wooden/enamel pill surface (countdown tiles & nav dock) */
-.ss-burgundy-panel {
-  background: linear-gradient(180deg, #743440 0%, #642B36 58%, #4E2029 100%);
-  border: 1.5px solid #8A4552;
+/* Deep plum-burgundy tile / dock */
+.ss-burgundy-tile {
+  background: linear-gradient(180deg, #743440 0%, #642B36 60%, #4E2029 100%);
+  border: 1px solid #85404E;
   box-shadow:
-    0 8px 20px -6px rgba(48, 20, 25, 0.42),
-    inset 0 1px 0 rgba(255, 228, 214, 0.22);
+    0 8px 18px -8px rgba(38, 26, 26, 0.45),
+    inset 0 1px 0 rgba(255, 230, 220, 0.18);
+}
+
+/* Mask for seamless village bottom edge */
+.ss-fade-top-mask {
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 100%);
 }
 
 .safe-area-top {
-  padding-top: calc(var(--tg-safe-top) + var(--tg-content-safe-top) + 18px);
+  padding-top: calc(var(--tg-safe-top) + var(--tg-content-safe-top) + 14px);
 }
 
 .safe-area-bottom {
   padding-bottom: calc(var(--tg-safe-bottom) + var(--tg-content-safe-bottom) + 12px);
 }
 
-@keyframes atelier-fabric-sway {
+@keyframes ss-gentle-float {
   0%, 100% {
-    transform: rotate(-1.8deg) translateY(0px);
+    transform: translateY(0px) rotate(-1.2deg);
   }
   50% {
-    transform: rotate(1.8deg) translateY(-4px);
+    transform: translateY(-4px) rotate(1.2deg);
   }
 }
 
-.animate-atelier-sway {
-  animation: atelier-fabric-sway 4.8s ease-in-out infinite;
-  transform-origin: 50% 8%;
+.animate-ss-float {
+  animation: ss-gentle-float 4.6s ease-in-out infinite;
+  transform-origin: 50% 10%;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-atelier-sway {
+  .animate-ss-float {
     animation: none !important;
   }
   *, *::before, *::after {

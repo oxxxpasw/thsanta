@@ -219,15 +219,15 @@ export function App() {
   if (appSettings.maintenanceMode && !user.isAdmin) {
     return (
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen atelier-canvas flex items-center justify-center p-6 text-center">
-          <div className="max-w-sm atelier-surface rounded-[22px] p-6 space-y-2.5">
-            <span className="text-[11px] font-bold tracking-wide text-[#7C625D]">
+        <div className="min-h-screen ss-canvas flex items-center justify-center p-6 text-center">
+          <div className="max-w-sm ss-paper rounded-[26px] p-6 space-y-2.5">
+            <span className="text-[11px] font-bold tracking-wide text-[#7A635E]">
               Новогоднее обновление
             </span>
-            <h1 className="font-editorial font-extrabold text-2xl text-[#392B2A]">
+            <h1 className="font-editorial font-black text-2xl text-[#261A1A]">
               Плановое обновление
             </h1>
-            <p className="text-xs text-[#7C625D] leading-relaxed">
+            <p className="text-xs text-[#7A635E] leading-relaxed">
               Приложение ненадолго закрыто на техническое обслуживание. Пожалуйста, загляните
               через несколько минут.
             </p>
@@ -239,7 +239,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip atelier-canvas text-[#392B2A]">
+      <div className="relative min-h-screen overflow-x-clip ss-canvas text-[#261A1A]">
         <SnowfallOverlay density="light" />
         <ToastBanner message={toast?.message ?? null} tone={toast?.tone} />
 

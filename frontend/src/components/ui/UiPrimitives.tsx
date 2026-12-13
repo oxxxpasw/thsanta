@@ -7,7 +7,7 @@ interface CardProps {
 }
 
 export const CozyCard: React.FC<CardProps> = ({ children, className = '' }) => (
-  <div className={`atelier-surface rounded-[22px] p-5 ${className}`}>{children}</div>
+  <div className={`ss-paper rounded-[24px] p-5 ${className}`}>{children}</div>
 );
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -26,19 +26,19 @@ export const FestiveButton: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
-    primary: 'atelier-velvet-cta hover:brightness-105 active:scale-[0.985]',
-    secondary: 'atelier-champagne-cta hover:brightness-[0.98] active:scale-[0.985]',
+    primary: 'ss-cta-primary hover:brightness-105 active:scale-[0.985]',
+    secondary: 'ss-cta-secondary hover:brightness-[0.98] active:scale-[0.985]',
     outline:
-      'bg-[#FFFCF6] text-[#392B2A] border-[1.5px] border-[#D8B498] hover:bg-[#FFF4E4] active:scale-[0.985]',
-    ghost: 'bg-transparent text-[#642B36] hover:bg-[#FFF4E4]/80 active:scale-[0.985]',
+      'bg-[#FFFFFF] text-[#261A1A] border border-[#DFBE9D] hover:bg-[#FFF6EC] active:scale-[0.985]',
+    ghost: 'bg-transparent text-[#642B36] hover:bg-[#FFFFFF]/70 active:scale-[0.985]',
     danger:
-      'bg-gradient-to-b from-[#D93D45] to-[#8F1E27] text-[#FFFCF6] border-[1.5px] border-[#7E1922] hover:brightness-105 active:scale-[0.985] shadow-sm',
+      'bg-gradient-to-b from-[#CC353E] to-[#962028] text-white border border-[#841921] hover:brightness-105 active:scale-[0.985] shadow-sm',
   };
 
   return (
     <button
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 min-h-[48px] font-ui font-bold text-sm tracking-[0.01em] transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+      className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 min-h-[48px] font-ui font-bold text-sm tracking-[0.005em] transition-all duration-150 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
         variants[variant]
       } ${fullWidth ? 'w-full' : ''} ${className}`}
       {...props}
@@ -56,21 +56,21 @@ export const FestiveButton: React.FC<ButtonProps> = ({
 
 export const AtelierDivider: React.FC<{ label?: string }> = ({ label }) => (
   <div className="flex items-center gap-3 my-1">
-    <span className="h-px flex-1 bg-[#D8B498]/70" />
+    <span className="h-px flex-1 bg-[#EAD6C3]" />
     {label ? (
-      <span className="text-[11px] font-extrabold tracking-wide text-[#7C625D]">
+      <span className="text-[11px] font-bold tracking-wide text-[#7A635E]">
         {label}
       </span>
     ) : (
       <span className="h-1.5 w-1.5 rounded-full bg-[#F5BD58]" />
     )}
-    <span className="h-px flex-1 bg-[#D8B498]/70" />
+    <span className="h-px flex-1 bg-[#EAD6C3]" />
   </div>
 );
 
 export const AtelierSkeleton: React.FC<{ className?: string }> = ({ className = 'h-24 w-full' }) => (
   <div
-    className={`animate-pulse rounded-[22px] bg-gradient-to-r from-[#FFF4E4] via-[#FFFCF6] to-[#FFF4E4] border border-[#D8B498]/60 ${className}`}
+    className={`animate-pulse rounded-[24px] bg-gradient-to-r from-[#F7E8D7] via-[#FFFFFF] to-[#F7E8D7] border border-[#EAD6C3] ${className}`}
     aria-hidden="true"
   />
 );
@@ -81,9 +81,9 @@ export const ToastBanner: React.FC<{
 }> = ({ message, tone = 'success' }) => {
   if (!message) return null;
   const tones = {
-    success: 'bg-[#244A38] text-[#FFFCF6] border border-[#36704B]',
-    error: 'bg-[#B82E36] text-[#FFFCF6] border border-[#7E1922]',
-    info: 'bg-[#642B36] text-[#FFFCF6] border border-[#8A4552]',
+    success: 'bg-[#244A38] text-white border border-[#36704B]',
+    error: 'bg-[#B82E36] text-white border border-[#841921]',
+    info: 'bg-[#131E33] text-[#FFF6EC] border border-[#2D3E5E]',
   };
   return (
     <motion.div

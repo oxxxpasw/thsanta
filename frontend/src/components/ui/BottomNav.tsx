@@ -35,13 +35,13 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   return (
     <nav
       aria-label="Основная навигация"
-      className="fixed bottom-0 inset-x-0 z-30 pointer-events-none safe-area-bottom px-3 pb-2"
+      className="fixed bottom-0 inset-x-0 z-30 pointer-events-none safe-area-bottom px-4 pb-2"
     >
-      <div className="pointer-events-auto mx-auto max-w-md ss-burgundy-panel rounded-full px-2.5 py-1.5 grid grid-cols-4 gap-1 shadow-[0_10px_28px_rgba(23,36,58,0.34)]">
+      <div className="pointer-events-auto mx-auto max-w-md ss-burgundy-tile rounded-full px-2 py-1.5 grid grid-cols-4 gap-1 shadow-[0_14px_34px_-8px_rgba(19,30,51,0.45)]">
         {NAV_ITEMS.map(({ id, label, Icon }) => {
           const active =
             currentScreen === id ||
-            ((id === 'profile') && (currentScreen === 'settings' || currentScreen === 'cards')) ||
+            (id === 'profile' && (currentScreen === 'settings' || currentScreen === 'cards')) ||
             (id === 'gifts' && currentScreen === 'opening');
 
           return (
@@ -53,25 +53,25 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                 onNavigate(id);
               }}
               className={`relative flex flex-col items-center justify-center py-1.5 px-1 min-h-[48px] rounded-full transition-colors cursor-pointer ${
-                active ? 'text-[#F5BD58]' : 'text-[#F5DFC8]/80 hover:text-[#FFFCF6]'
+                active ? 'text-[#F5BD58]' : 'text-[#F5DFC8]/75 hover:text-white'
               }`}
             >
               {active && (
                 <motion.span
-                  layoutId="atelier-nav-pill"
-                  className="absolute inset-0 rounded-full bg-[#FFFCF6]/12 border border-[#F5BD58]/35 -z-10"
+                  layoutId="ss-nav-pill"
+                  className="absolute inset-0 rounded-full bg-white/12 border border-[#F5BD58]/30 -z-10"
                   transition={atelierSpring}
                 />
               )}
               <div className="relative">
                 <Icon size={20} strokeWidth={active ? 2.2 : 1.7} />
                 {id === 'gifts' && giftCount > 0 && (
-                  <span className="absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#B82E36] text-[#FFFCF6] text-[10px] font-extrabold flex items-center justify-center tabular-nums border border-[#FFFCF6]">
+                  <span className="absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#B82E36] text-white text-[10px] font-extrabold flex items-center justify-center tabular-nums border border-[#FFF6EC]">
                     {giftCount > 99 ? '99+' : giftCount}
                   </span>
                 )}
               </div>
-              <span className="mt-0.5 text-[11px] font-ui font-bold tracking-wide">
+              <span className="mt-0.5 text-[10px] font-ui font-bold tracking-wide">
                 {label}
               </span>
             </button>

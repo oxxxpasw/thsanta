@@ -11,7 +11,7 @@ import type { AppSettings, FeedGiftItem, Stocking, UserProfile } from '@shared/t
 import { GiftFeedList } from '@/components/feed/GiftFeedList';
 import { AtelierHeroComposition } from '@/components/illustrations/ChristmasArt';
 import { CountdownCard } from '@/components/ui/CountdownCard';
-import { CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
+import { FestiveButton } from '@/components/ui/UiPrimitives';
 import {
   IconAtelierArrowRight,
   IconAtelierAt,
@@ -85,18 +85,18 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <motion.div
-      className="space-y-4 pb-28"
+      className="space-y-5 pb-28"
       variants={atelierStaggerContainer}
       initial="hidden"
       animate="visible"
     >
-      {/* Header with avatar and status pill */}
+      {/* Top Bar */}
       <motion.header
         variants={atelierItemVariants}
-        className="flex items-center justify-between gap-3 pt-2"
+        className="flex items-center justify-between gap-3 pt-1"
       >
         <div className="flex items-center gap-3 min-w-0">
-          <div className="h-11 w-11 shrink-0 rounded-full overflow-hidden border-2 border-[#D19E6E] bg-[#FFFCF6] shadow-xs">
+          <div className="h-10 w-10 shrink-0 rounded-full overflow-hidden border border-[#DFBE9D] bg-white">
             <img
               src={user.avatarUrl || '/assets/christmas/hero/reindeer-mascot.png'}
               alt={user.displayName}
@@ -104,20 +104,20 @@ export const HomePage: React.FC<HomePageProps> = ({
             />
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] font-bold tracking-wide text-[#7C625D]">
-              {openingReached ? 'Общая лента открыта' : 'Откроется 31 декабря'}
-            </p>
-            <h1 className="font-editorial font-extrabold text-2xl text-[#392B2A] leading-tight truncate">
+            <h1 className="font-editorial font-black text-2xl text-[#261A1A] leading-tight truncate">
               Привет, {user.displayName}!
             </h1>
+            <p className="text-[11px] font-semibold text-[#7A635E]">
+              {openingReached ? 'Общая лента открыта' : 'Праздник 31 декабря'}
+            </p>
           </div>
         </div>
 
         <span
-          className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-ui font-bold border ${
+          className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-ui font-bold ${
             submissionsActive
-              ? 'bg-[#244A38] text-[#FFFCF6] border-[#36704B]'
-              : 'bg-[#642B36] text-[#FFF4E4] border-[#8A4552]'
+              ? 'bg-[#244A38] text-white'
+              : 'bg-[#642B36] text-[#FFF6EC]'
           }`}
         >
           <span
@@ -129,51 +129,63 @@ export const HomePage: React.FC<HomePageProps> = ({
         </span>
       </motion.header>
 
-      {/* 1. Recipient Search immediately at the top */}
+      {/* 1. Primary Action Stage: Send to Anyone (Midnight Night Banner) */}
       {onSendToThreads && (
         <motion.section variants={atelierItemVariants}>
-          <CozyCard className="space-y-2.5 p-4">
-            <div className="flex items-center gap-2 text-[#392B2A]">
-              <IconAtelierAt size={17} className="text-[#B82E36]" />
-              <h2 className="font-editorial font-extrabold text-lg leading-none">
-                Кому отправить подарок?
-              </h2>
+          <div className="relative overflow-hidden rounded-[26px] ss-night-stage p-5 shadow-[0_14px_32px_-12px_rgba(19,30,51,0.55)]">
+            <img
+              src="/assets/christmas/backgrounds/starry-forest.png"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 scale-[1.05]"
+            />
+            <div className="relative z-10 space-y-3">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F5BD58]">
+                  <IconAtelierAt size={13} />
+                  Отправка любому пользователю
+                </span>
+                <h2 className="mt-1 font-editorial font-black text-2xl text-[#FFF6EC] leading-snug">
+                  Кому отправить подарок?
+                </h2>
+                <p className="mt-1 text-xs text-[#FFF6EC]/75 leading-relaxed">
+                  Введи @username из Threads — подарок сохранится до открытия 31 декабря.
+                </p>
+              </div>
+
+              <form onSubmit={handleThreadsSearch} className="flex gap-2">
+                <input
+                  type="text"
+                  value={threadsInput}
+                  onChange={(e) => setThreadsInput(e.target.value)}
+                  placeholder="@username"
+                  aria-label="Username в Threads"
+                  className="flex-1 min-h-[46px] rounded-full bg-white px-4 py-2.5 text-sm font-medium text-[#261A1A] placeholder:text-[#7A635E]/70 focus:outline-none focus:ring-2 focus:ring-[#F5BD58]"
+                />
+                <FestiveButton type="submit" className="px-5 min-h-[46px] shrink-0">
+                  <IconAtelierSearch size={16} />
+                  Найти
+                </FestiveButton>
+              </form>
+              {threadsError && (
+                <p className="text-xs font-semibold text-[#F5BD58]">{threadsError}</p>
+              )}
             </div>
-            <p className="text-xs text-[#7C625D] leading-relaxed">
-              До 31 декабря можно отправить подарок любому пользователю по @username из Threads.
-            </p>
-            <form onSubmit={handleThreadsSearch} className="flex gap-2">
-              <input
-                type="text"
-                value={threadsInput}
-                onChange={(e) => setThreadsInput(e.target.value)}
-                placeholder="@username"
-                aria-label="Username в Threads"
-                className="flex-1 min-h-[46px] rounded-full bg-[#FFFCF6] border-[1.5px] border-[#D8B498] px-4 py-2.5 text-sm text-[#392B2A] placeholder:text-[#7C625D]/70 focus:outline-none focus:border-[#B82E36]"
-              />
-              <FestiveButton type="submit" className="px-5 min-h-[46px] shrink-0">
-                <IconAtelierSearch size={16} />
-                Найти
-              </FestiveButton>
-            </form>
-            {threadsError && (
-              <p className="text-xs font-semibold text-[#B82E36]">{threadsError}</p>
-            )}
-          </CozyCard>
+          </div>
         </motion.section>
       )}
 
-      {/* 2. Countdown Plinth right under search */}
+      {/* 2. Countdown Clock right on the canvas */}
       <motion.section variants={atelierItemVariants}>
         <CountdownCard openingAt={appSettings.openingAt} />
       </motion.section>
 
-      {/* 3. Shared Public Feed Section */}
+      {/* 3. Shared Public Feed Bar */}
       <motion.section variants={atelierItemVariants} className="space-y-2.5">
         <div className="flex items-center justify-between px-1">
-          <div className="flex items-center gap-2">
-            <IconAtelierFeed size={16} className="text-[#B82E36]" />
-            <h2 className="font-editorial font-black text-lg text-[#392B2A]">
+          <div className="flex items-center gap-1.5">
+            <IconAtelierFeed size={15} className="text-[#B82E36]" />
+            <h2 className="font-editorial font-black text-lg text-[#261A1A]">
               Общая лента
             </h2>
           </div>
@@ -194,54 +206,49 @@ export const HomePage: React.FC<HomePageProps> = ({
             emptyText="В общей ленте появятся все новогодние поздравления."
           />
         ) : (
-          <CozyCard className="flex items-center justify-between gap-3 p-4">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="h-12 w-12 shrink-0 rounded-[16px] bg-[#642B36] border border-[#8A4552] flex items-center justify-center font-editorial font-black text-lg text-[#F5BD58] tabular-nums">
+          <button
+            type="button"
+            onClick={() => onNavigate('feed')}
+            className="w-full ss-paper rounded-[22px] p-3.5 flex items-center justify-between gap-3 text-left hover:border-[#B82E36]/45 transition-colors cursor-pointer"
+          >
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="h-12 min-w-[48px] px-2.5 shrink-0 rounded-[16px] bg-[#B82E36] text-white flex items-center justify-center font-ui font-extrabold text-lg tabular-nums shadow-xs">
                 {feedTotalCount}
               </div>
               <div className="min-w-0">
-                <p className="font-editorial font-extrabold text-sm text-[#392B2A]">
-                  Отправлено всем пользователям: {feedTotalCount} {pluralizeGifts(feedTotalCount)}
+                <p className="font-ui font-extrabold text-sm text-[#261A1A]">
+                  Всего отправлено: {feedTotalCount} {pluralizeGifts(feedTotalCount)}
                 </p>
-                <p className="text-[11px] text-[#7C625D] mt-0.5 leading-snug">
-                  31 декабря в ленте откроются все подарки для всех
+                <p className="text-xs text-[#7A635E] mt-0.5 leading-snug">
+                  31 декабря лента откроет всех для всех
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('feed')}
-              aria-label="Открыть общую ленту"
-              className="h-9 w-9 shrink-0 rounded-full bg-[#FFFCF6] border border-[#D8B498] flex items-center justify-center text-[#642B36] cursor-pointer"
-            >
-              <IconAtelierArrowRight size={15} />
-            </button>
-          </CozyCard>
+            <IconAtelierArrowRight size={17} className="shrink-0 text-[#7A635E]" />
+          </button>
         )}
       </motion.section>
 
-      {/* 4. Scenic Hero Stocking Stage */}
+      {/* 4. Personal Stocking Showcase */}
       <motion.section variants={atelierItemVariants}>
-        <CozyCard className="relative overflow-hidden text-center pt-5 pb-6">
+        <div className="ss-paper rounded-[26px] overflow-hidden text-center pb-5">
           <AtelierHeroComposition
             variant={stocking.themeVariant}
             giftCount={stocking.giftCount}
             isOpen={openingReached && Boolean(stocking.openedAt)}
           />
 
-          <div className="mt-2">
-            <p className="font-editorial font-black text-xl text-[#392B2A]">
+          <div className="px-5">
+            <h2 className="mt-1 font-editorial font-black text-2xl text-[#261A1A]">
               Твой секретный носок
-            </p>
-            <p className="font-ui text-xs text-[#7C625D] mt-0.5">
+            </h2>
+            <p className="text-[11px] font-semibold text-[#7A635E] mt-0.5">
               {APP_NAME} — {APP_TAGLINE}
             </p>
-          </div>
 
-          <div className="mt-3.5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF4E4] border border-[#D19E6E] px-4 py-2 shadow-2xs">
-              <IconAtelierGift size={16} className="text-[#B82E36]" />
-              <span className="font-ui font-extrabold text-xs text-[#392B2A]">
+            <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#FFF6EC] border border-[#EAD6C3] px-4 py-1.5">
+              <IconAtelierGift size={15} className="text-[#B82E36]" />
+              <span className="font-ui font-extrabold text-xs text-[#261A1A]">
                 {stocking.giftCount === 0
                   ? 'Пока 0 подарков — поделись ссылкой'
                   : `В носке ${stocking.giftCount} ${pluralizeGifts(stocking.giftCount)}`}
@@ -249,32 +256,32 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             {!openingReached && (
-              <p className="mt-2.5 text-xs font-medium text-[#7C625D] flex items-center justify-center gap-1.5">
-                <IconAtelierLock size={14} className="text-[#B82E36]" />
+              <p className="mt-2.5 text-xs text-[#7A635E] flex items-center justify-center gap-1.5">
+                <IconAtelierLock size={13} className="text-[#B82E36]" />
                 Пожелания надёжно запечатаны до 31 декабря
               </p>
             )}
-          </div>
 
-          <div className="mt-5 space-y-2.5">
-            {openingReached ? (
-              <FestiveButton fullWidth onClick={() => onNavigate('opening')}>
-                <IconAtelierSpark size={17} />
-                Открыть подарки ({stocking.giftCount})
+            <div className="mt-4 space-y-2.5">
+              {openingReached ? (
+                <FestiveButton fullWidth onClick={() => onNavigate('opening')}>
+                  <IconAtelierSpark size={17} />
+                  Открыть подарки ({stocking.giftCount})
+                </FestiveButton>
+              ) : null}
+
+              <FestiveButton fullWidth onClick={onShare}>
+                <IconAtelierShare size={17} />
+                Поделиться носком
               </FestiveButton>
-            ) : null}
 
-            <FestiveButton fullWidth onClick={onShare}>
-              <IconAtelierShare size={17} />
-              Поделиться носком
-            </FestiveButton>
-
-            <FestiveButton variant="secondary" fullWidth onClick={() => onNavigate('cards')}>
-              <IconAtelierCard size={17} />
-              Создать открытку
-            </FestiveButton>
+              <FestiveButton variant="secondary" fullWidth onClick={() => onNavigate('cards')}>
+                <IconAtelierCard size={17} />
+                Создать открытку
+              </FestiveButton>
+            </div>
           </div>
-        </CozyCard>
+        </div>
       </motion.section>
     </motion.div>
   );

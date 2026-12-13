@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import type { GiftItem } from '@shared/types/index.js';
 import { GiftIllustration } from '@/components/illustrations/GiftIllustrations';
 import { CartoonSealedLetterIllustration } from '@/components/illustrations/ChristmasArt';
-import { AtelierSkeleton, CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
+import { AtelierSkeleton, FestiveButton } from '@/components/ui/UiPrimitives';
 import {
   IconAtelierArrowRight,
   IconAtelierFlag,
@@ -96,54 +96,54 @@ export const MyGiftsPage: React.FC<MyGiftsPageProps> = ({ onOpenCeremony, onNoti
   if (!isOpenedPeriod) {
     return (
       <motion.div
-        className="space-y-4 pb-28 pt-4"
+        className="space-y-5 pb-28 pt-1"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={atelierSmooth}
       >
-        <div className="text-center">
-          <span className="text-[11px] font-bold tracking-wide text-[#7C625D]">
+        <div>
+          <span className="text-[11px] font-bold tracking-wide text-[#7A635E]">
             Ожидание праздника
           </span>
-          <h1 className="font-editorial font-black text-3xl text-[#392B2A] mt-0.5">
+          <h1 className="font-editorial font-black text-3xl text-[#261A1A] mt-0.5">
             Мои подарки
           </h1>
         </div>
 
-        <CozyCard className="text-center space-y-5">
+        <div className="ss-paper rounded-[26px] p-6 text-center space-y-5">
           <div className="flex justify-center pt-1">
-            <CartoonSealedLetterIllustration size={200} />
+            <CartoonSealedLetterIllustration size={190} />
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF4E4] border border-[#D19E6E] px-4 py-2">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF6EC] border border-[#EAD6C3] px-4 py-2">
             <IconAtelierLock size={15} className="text-[#B82E36]" />
-            <span className="font-ui font-extrabold text-xs text-[#392B2A]">
+            <span className="font-ui font-extrabold text-xs text-[#261A1A]">
               Запечатано: {sealedCount} {pluralizeGifts(sealedCount)}
             </span>
           </div>
 
-          <p className="text-xs text-[#7C625D] leading-relaxed px-2">
+          <p className="text-xs text-[#7A635E] leading-relaxed px-2">
             Все поздравления бережно спрятаны до праздника. Распаковка станет доступна{' '}
             <strong className="font-bold text-[#B82E36]">{formatUtcDateRu(openingAt)}</strong>.
           </p>
-        </CozyCard>
+        </div>
       </motion.div>
     );
   }
 
   return (
     <motion.div
-      className="space-y-4 pb-28 pt-4"
+      className="space-y-4 pb-28 pt-1"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={atelierSmooth}
     >
       <div className="flex items-end justify-between gap-2">
         <div>
-          <span className="text-[11px] font-bold tracking-wide text-[#7C625D]">
+          <span className="text-[11px] font-bold tracking-wide text-[#7A635E]">
             История подарков
           </span>
-          <h1 className="font-editorial font-black text-3xl text-[#392B2A] mt-0.5">
+          <h1 className="font-editorial font-black text-3xl text-[#261A1A] mt-0.5">
             Мои подарки ({gifts.length})
           </h1>
         </div>
@@ -174,8 +174,8 @@ export const MyGiftsPage: React.FC<MyGiftsPageProps> = ({ onOpenCeremony, onNoti
               onClick={() => setFilter(item.id)}
               className={`rounded-full px-4 py-2 text-xs font-ui font-bold border transition-colors cursor-pointer ${
                 filter === item.id
-                  ? 'bg-[#B82E36] text-[#FFFCF6] border-[#7E1922] shadow-xs'
-                  : 'bg-[#FFFCF6] text-[#7C625D] border-[#D8B498]'
+                  ? 'bg-[#B82E36] text-white border-[#841921]'
+                  : 'bg-white text-[#7A635E] border-[#EAD6C3]'
               }`}
             >
               {item.label}
@@ -185,19 +185,19 @@ export const MyGiftsPage: React.FC<MyGiftsPageProps> = ({ onOpenCeremony, onNoti
       )}
 
       {filteredGifts.length === 0 ? (
-        <CozyCard className="text-center space-y-3 py-10">
-          <div className="mx-auto h-12 w-12 rounded-full bg-[#FFF4E4] border border-[#D8B498] flex items-center justify-center text-[#642B36]">
+        <div className="ss-paper rounded-[26px] p-8 text-center space-y-3">
+          <div className="mx-auto h-12 w-12 rounded-full bg-[#FFF6EC] border border-[#EAD6C3] flex items-center justify-center text-[#642B36]">
             <IconAtelierGift size={22} />
           </div>
-          <p className="font-editorial font-extrabold text-xl text-[#392B2A]">
+          <p className="font-editorial font-extrabold text-xl text-[#261A1A]">
             {gifts.length === 0 ? 'Носок пока пустой' : 'В этом фильтре нет подарков'}
           </p>
-          <p className="text-xs text-[#7C625D]">
+          <p className="text-xs text-[#7A635E]">
             {gifts.length === 0
               ? 'Поделись персональной ссылкой с друзьями, чтобы собрать поздравления.'
               : 'Попробуй переключить фильтр просмотра.'}
           </p>
-        </CozyCard>
+        </div>
       ) : (
         <div className="space-y-2.5">
           {filteredGifts.map((gift) => (
@@ -207,7 +207,7 @@ export const MyGiftsPage: React.FC<MyGiftsPageProps> = ({ onOpenCeremony, onNoti
               whileTap={{ scale: 0.985 }}
               transition={atelierSpring}
               onClick={() => handleOpenGift(gift)}
-              className="w-full atelier-surface rounded-[22px] p-3.5 flex items-center gap-3.5 text-left hover:border-[#B82E36]/60 transition-colors cursor-pointer"
+              className="w-full ss-paper rounded-[22px] p-3.5 flex items-center gap-3.5 text-left hover:border-[#B82E36]/55 transition-colors cursor-pointer"
             >
               <GiftIllustration
                 slug={gift.giftSlug}
@@ -223,24 +223,24 @@ export const MyGiftsPage: React.FC<MyGiftsPageProps> = ({ onOpenCeremony, onNoti
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
                       gift.isOpened
-                        ? 'bg-[#FFF4E4] text-[#7C625D] border border-[#D8B498]'
-                        : 'bg-[#B82E36] text-[#FFFCF6]'
+                        ? 'bg-[#FFF6EC] text-[#7A635E] border border-[#EAD6C3]'
+                        : 'bg-[#B82E36] text-white'
                     }`}
                   >
                     {gift.isOpened ? 'Открыт' : 'Новый'}
                   </span>
                 </div>
 
-                <p className="font-editorial font-black text-base text-[#392B2A] truncate mt-0.5">
+                <p className="font-editorial font-black text-base text-[#261A1A] truncate mt-0.5">
                   {gift.giftTitle}
                 </p>
 
-                <p className="mt-0.5 text-xs text-[#7C625D] line-clamp-1">
+                <p className="mt-0.5 text-xs text-[#7A635E] line-clamp-1">
                   {gift.message}
                 </p>
               </div>
 
-              <IconAtelierArrowRight size={16} className="shrink-0 text-[#7C625D]" />
+              <IconAtelierArrowRight size={16} className="shrink-0 text-[#7A635E]" />
             </motion.button>
           ))}
         </div>
@@ -249,14 +249,14 @@ export const MyGiftsPage: React.FC<MyGiftsPageProps> = ({ onOpenCeremony, onNoti
       {/* Detailed gift modal */}
       {selectedGift && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#17243A]/55 backdrop-blur-xs p-5"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#131E33]/60 backdrop-blur-xs p-5"
           onClick={() => setSelectedGift(null)}
         >
           <motion.div
             initial={{ scale: 0.94, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={atelierSmooth}
-            className="w-full max-w-sm rounded-[22px] bg-[#FFF4E4] p-6 shadow-2xl border-[1.5px] border-[#D8B498] space-y-4"
+            className="w-full max-w-sm rounded-[26px] bg-white p-6 shadow-2xl border border-[#EAD6C3] space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex justify-center">
@@ -268,18 +268,18 @@ export const MyGiftsPage: React.FC<MyGiftsPageProps> = ({ onOpenCeremony, onNoti
             </div>
 
             <div className="text-center">
-              <h3 className="font-editorial font-black text-2xl text-[#392B2A]">
+              <h3 className="font-editorial font-black text-2xl text-[#261A1A]">
                 {selectedGift.giftTitle}
               </h3>
               <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#244A38]">
-                <IconAtelierWaxSeal size={14} />
+                <IconAtelierWaxSeal size={14} className="text-[#B82E36]" />
                 {selectedGift.isAnonymous
                   ? 'Твой тайный Санта'
                   : `От: ${selectedGift.senderDisplayName}`}
               </p>
             </div>
 
-            <div className="rounded-[18px] bg-[#FFFCF6] border border-[#D8B498] p-4 text-sm text-[#392B2A] leading-relaxed whitespace-pre-wrap break-words">
+            <div className="rounded-[18px] bg-[#FFF6EC] border border-[#EAD6C3] p-4 text-sm text-[#261A1A] leading-relaxed whitespace-pre-wrap break-words">
               {selectedGift.message}
             </div>
 
@@ -293,19 +293,19 @@ export const MyGiftsPage: React.FC<MyGiftsPageProps> = ({ onOpenCeremony, onNoti
                 onClick={() => setReportOpen((v) => !v)}
                 title="Пожаловаться на сообщение"
                 aria-label="Пожаловаться на подарок"
-                className="h-12 w-12 shrink-0 rounded-full bg-[#FFFCF6] border border-[#D8B498] text-[#642B36] flex items-center justify-center cursor-pointer"
+                className="h-12 w-12 shrink-0 rounded-full bg-[#FFF6EC] border border-[#EAD6C3] text-[#642B36] flex items-center justify-center cursor-pointer"
               >
                 <IconAtelierFlag size={18} />
               </button>
             </div>
 
             {reportOpen && (
-              <div className="rounded-[18px] bg-[#FFFCF6] p-3.5 space-y-2.5 border border-[#D8B498]">
-                <p className="text-xs font-bold text-[#392B2A]">Причина жалобы:</p>
+              <div className="rounded-[18px] bg-[#FFF6EC] p-3.5 space-y-2.5 border border-[#EAD6C3]">
+                <p className="text-xs font-bold text-[#261A1A]">Причина жалобы:</p>
                 <select
                   value={reportReason}
                   onChange={(e) => setReportReason(e.target.value)}
-                  className="w-full rounded-xl bg-[#FFF4E4] border border-[#D8B498] px-3 py-2 text-xs text-[#392B2A]"
+                  className="w-full rounded-xl bg-white border border-[#EAD6C3] px-3 py-2 text-xs text-[#261A1A]"
                 >
                   <option value="Спам или реклама">Спам или реклама</option>
                   <option value="Оскорбление или грубость">Оскорбление или грубость</option>

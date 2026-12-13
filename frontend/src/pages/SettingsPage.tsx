@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { DEFAULT_LIMITS } from '@shared/constants/index.js';
 import type { NotificationPreferences, Stocking, UserProfile } from '@shared/types/index.js';
-import { CozyCard, FestiveButton } from '@/components/ui/UiPrimitives';
+import { FestiveButton } from '@/components/ui/UiPrimitives';
 import {
   IconAtelierBack,
   IconAtelierCard,
@@ -107,7 +107,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
 
   return (
     <motion.div
-      className="space-y-4 pb-28 pt-4"
+      className="space-y-4 pb-28 pt-1"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={atelierSmooth}
@@ -117,26 +117,26 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           type="button"
           onClick={onBack}
           aria-label="Назад в профиль"
-          className="h-10 w-10 rounded-full bg-[#FFFCF6] border-[1.5px] border-[#D8B498] flex items-center justify-center text-[#642B36] cursor-pointer"
+          className="h-10 w-10 rounded-full bg-white border border-[#EAD6C3] flex items-center justify-center text-[#642B36] cursor-pointer"
         >
           <IconAtelierBack size={18} />
         </button>
         <div>
-          <span className="text-[11px] font-bold tracking-wide text-[#7C625D]">
+          <span className="text-[11px] font-bold tracking-wide text-[#7A635E]">
             Параметры профиля
           </span>
-          <h1 className="font-editorial font-black text-3xl text-[#392B2A] leading-none mt-0.5">
+          <h1 className="font-editorial font-black text-3xl text-[#261A1A] leading-none mt-0.5">
             Настройки
           </h1>
         </div>
       </div>
 
       {/* Display name */}
-      <CozyCard>
+      <div className="ss-paper rounded-[24px] p-5">
         <form onSubmit={handleSaveName} className="space-y-3">
           <label
             htmlFor="display-name-input"
-            className="font-editorial font-extrabold text-xl text-[#392B2A] block"
+            className="font-editorial font-extrabold text-xl text-[#261A1A] block"
           >
             Отображаемое имя
           </label>
@@ -147,7 +147,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               maxLength={DEFAULT_LIMITS.maxDisplayNameLength}
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="flex-1 min-h-[46px] rounded-full bg-[#FFFCF6] border-[1.5px] border-[#D8B498] px-4 py-2.5 text-sm text-[#392B2A] focus:outline-none focus:border-[#B82E36]"
+              className="flex-1 min-h-[46px] rounded-full bg-[#FFF6EC] border border-[#EAD6C3] px-4 py-2.5 text-sm text-[#261A1A] focus:outline-none focus:border-[#B82E36]"
             />
             <FestiveButton
               type="submit"
@@ -158,11 +158,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             </FestiveButton>
           </div>
         </form>
-      </CozyCard>
+      </div>
 
       {/* Stocking & Notifications */}
-      <CozyCard className="space-y-3">
-        <h2 className="font-editorial font-extrabold text-xl text-[#392B2A]">
+      <div className="ss-paper rounded-[24px] p-5 space-y-3">
+        <h2 className="font-editorial font-extrabold text-xl text-[#261A1A]">
           Приём и уведомления
         </h2>
         <ToggleRow
@@ -195,43 +195,43 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           disabled={saving}
           onChange={() => void handleTogglePref('notifyOpened')}
         />
-      </CozyCard>
+      </div>
 
       {/* Legal & Support */}
-      <CozyCard className="space-y-1">
+      <div className="ss-paper rounded-[24px] p-4 space-y-1">
         <button
           type="button"
           onClick={() => setDocModal('privacy')}
-          className="w-full flex items-center gap-3 rounded-2xl p-3 hover:bg-[#FFFCF6] text-left cursor-pointer"
+          className="w-full flex items-center gap-3 rounded-2xl p-3 hover:bg-[#FFF6EC] text-left cursor-pointer"
         >
           <IconAtelierShield size={18} className="text-[#244A38]" />
-          <span className="text-xs font-bold text-[#392B2A]">
+          <span className="text-xs font-bold text-[#261A1A]">
             Политика конфиденциальности
           </span>
         </button>
         <button
           type="button"
           onClick={() => setDocModal('terms')}
-          className="w-full flex items-center gap-3 rounded-2xl p-3 hover:bg-[#FFFCF6] text-left cursor-pointer"
+          className="w-full flex items-center gap-3 rounded-2xl p-3 hover:bg-[#FFF6EC] text-left cursor-pointer"
         >
           <IconAtelierCard size={18} className="text-[#642B36]" />
-          <span className="text-xs font-bold text-[#392B2A]">
+          <span className="text-xs font-bold text-[#261A1A]">
             Пользовательское соглашение
           </span>
         </button>
         <button
           type="button"
           onClick={() => setDocModal('support')}
-          className="w-full flex items-center gap-3 rounded-2xl p-3 hover:bg-[#FFFCF6] text-left cursor-pointer"
+          className="w-full flex items-center gap-3 rounded-2xl p-3 hover:bg-[#FFF6EC] text-left cursor-pointer"
         >
           <IconAtelierSpark size={18} className="text-[#B82E36]" />
-          <span className="text-xs font-bold text-[#392B2A]">Поддержка</span>
+          <span className="text-xs font-bold text-[#261A1A]">Поддержка</span>
         </button>
-      </CozyCard>
+      </div>
 
       {/* Delete account */}
-      <CozyCard className="border-[#B82E36]/35 space-y-3">
-        <h2 className="font-editorial font-extrabold text-xl text-[#392B2A]">
+      <div className="ss-paper rounded-[24px] p-5 border-[#B82E36]/35 space-y-3">
+        <h2 className="font-editorial font-extrabold text-xl text-[#261A1A]">
           Удаление аккаунта
         </h2>
         {!confirmDelete ? (
@@ -246,7 +246,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           </FestiveButton>
         ) : (
           <div className="space-y-2.5">
-            <p className="text-xs text-[#7C625D] leading-relaxed">
+            <p className="text-xs text-[#7A635E] leading-relaxed">
               Это действие необратимо: ваш профиль, персональная ссылка и полученные подарки будут
               удалены.
             </p>
@@ -260,25 +260,25 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             </div>
           </div>
         )}
-      </CozyCard>
+      </div>
 
       {docModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#17243A]/55 backdrop-blur-xs p-5"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#131E33]/60 backdrop-blur-xs p-5"
           onClick={() => setDocModal(null)}
         >
           <div
-            className="w-full max-w-sm rounded-[22px] bg-[#FFF4E4] border-[1.5px] border-[#D8B498] p-6 space-y-4 shadow-2xl"
+            className="w-full max-w-sm rounded-[24px] bg-white border border-[#EAD6C3] p-6 space-y-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-editorial font-black text-2xl text-[#392B2A]">
+            <h3 className="font-editorial font-black text-2xl text-[#261A1A]">
               {docModal === 'privacy'
                 ? 'Политика конфиденциальности'
                 : docModal === 'terms'
                   ? 'Пользовательское соглашение'
                   : 'Поддержка Secret Stocking'}
             </h3>
-            <p className="text-xs text-[#392B2A]/85 leading-relaxed">
+            <p className="text-xs text-[#261A1A]/85 leading-relaxed">
               {docModal === 'privacy' &&
                 'Secret Stocking хранит только минимальные данные профиля Telegram (ID, имя, username, аватар), настройки уведомлений и ваши подарки. Анонимные отправители никогда не раскрываются получателям в API и интерфейсе.'}
               {docModal === 'terms' &&
